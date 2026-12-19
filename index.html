@@ -103,6 +103,39 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .part-div{margin:48px 0 8px;padding:12px 16px;background:var(--blue-soft);border-left:4px solid var(--blue);border-radius:0 10px 10px 0}
 .part-div h2{margin:0;padding:0;border:0;font-size:20px;color:var(--blue)}
 .part-div p{margin:4px 0 0;font-size:14px;color:var(--zh)}
+/* GoodNotes-style ink canvas & floating toolbar */
+body.gn-grid{background-image:radial-gradient(var(--rule) 1.1px,transparent 1.1px);background-size:22px 22px}
+body.gn-grid .wrap{max-width:960px;padding-right:min(16vw,150px)}
+body.gn-lock-touch{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#ink-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:30;pointer-events:none;touch-action:auto}
+#ink-canvas.capture{pointer-events:auto;touch-action:none;cursor:crosshair}
+#ink-canvas.capture.era{cursor:cell}
+#gn-bar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom,12px));transform:translateX(-50%);z-index:60;
+  display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 20px);
+  padding:6px 10px;border-radius:16px;background:color-mix(in srgb,var(--sheet) 92%,transparent);
+  border:1px solid var(--rule);box-shadow:0 8px 28px rgba(0,0,0,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  font:500 13px var(--body);color:var(--ink);-webkit-user-select:none;user-select:none}
+#gn-bar.min{left:auto;right:max(14px,env(safe-area-inset-right,14px));transform:none;padding:6px 12px;border-radius:999px}
+#gn-bar.min .gn-full{display:none}
+#gn-bar:not(.min) .gn-fab{display:none}
+.gn-sep{width:1px;height:22px;background:var(--rule);margin:0 2px;flex-shrink:0}
+.gn-btn{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 9px;border:1px solid transparent;border-radius:10px;
+  background:transparent;color:var(--ink);font:500 12.5px var(--body);cursor:pointer;white-space:nowrap}
+.gn-btn:hover{background:var(--paper)}
+.gn-btn.on{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
+.gn-btn.warn-on{background:var(--amber-soft);color:var(--amber);border-color:var(--amber)}
+.gn-btn:disabled{opacity:.38;cursor:default}
+.gn-dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--rule);padding:0;cursor:pointer;flex-shrink:0;position:relative}
+.gn-dot.on{border-color:var(--ink);transform:scale(1.16);box-shadow:0 0 0 2px var(--sheet),0 0 0 3.5px var(--blue)}
+.gn-dot.auto{background:linear-gradient(135deg,#1b2333 50%,#f6f7fa 50%)}
+.gn-sz{width:26px;height:28px;padding:0;justify-content:center}
+.gn-sz i{display:block;border-radius:50%;background:currentColor}
+.gn-stat{font:500 11.5px var(--mono);color:var(--muted);padding:0 4px}
+#gn-toast{position:fixed;top:max(14px,env(safe-area-inset-top,14px));left:50%;transform:translateX(-50%);z-index:70;
+  padding:6px 14px;border-radius:999px;background:var(--ink);color:var(--sheet);font:500 13px var(--body);
+  opacity:0;pointer-events:none;transition:opacity .22s}
+#gn-toast.show{opacity:.92}
+@media print{#ink-canvas,#gn-bar,#gn-toast{display:none}}
 </style>
 </head>
 <body>
@@ -2457,6 +2490,466 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
     box.querySelector('p').textContent=cap?cap.textContent:'';box.addEventListener('click',ev=>{if(ev.target===box||ev.target.tagName==='BUTTON')close();});
     document.body.appendChild(box);box.querySelector('button').focus();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
+</script>
+
+<!-- GoodNotes-style vector ink overlay & floating toolbar -->
+<canvas id="ink-canvas" aria-hidden="true"></canvas>
+<div id="gn-toast" role="status" aria-live="polite"></div>
+<div id="gn-bar" role="toolbar" aria-label="GoodNotes 手寫筆記工具列">
+  <button type="button" class="gn-btn gn-fab" data-act="expand" title="展開手寫工具列">✏️ 手寫畫板</button>
+
+  <button type="button" class="gn-btn gn-full" data-tool="scroll" title="瀏覽與捲動頁面">🖐️ 捲動</button>
+  <button type="button" class="gn-btn gn-full on" data-tool="pen" title="鋼筆（支援 Apple Pencil 壓感）">✏️ 畫筆</button>
+  <button type="button" class="gn-btn gn-full" data-tool="hi" title="半透明螢光筆">🖍️ 螢光</button>
+  <button type="button" class="gn-btn gn-full" data-tool="era" title="筆畫橡皮擦（劃過即擦除）">🧹 橡皮</button>
+
+  <span class="gn-sep gn-full"></span>
+  <button type="button" class="gn-dot auto gn-full" data-col="auto" title="自動墨色（淺色黑／深色白）"></button>
+  <button type="button" class="gn-dot gn-full on" data-col="#d62828" style="background:#d62828" title="紅筆"></button>
+  <button type="button" class="gn-dot gn-full" data-col="#1d56d8" style="background:#1d56d8" title="藍筆"></button>
+  <button type="button" class="gn-dot gn-full" data-col="#1b8a5a" style="background:#1b8a5a" title="綠筆"></button>
+  <button type="button" class="gn-dot gn-full" data-col="#f5b700" style="background:#f5b700" title="黃螢光"></button>
+  <button type="button" class="gn-dot gn-full" data-col="#ec4899" style="background:#ec4899" title="粉螢光"></button>
+
+  <span class="gn-sep gn-full"></span>
+  <button type="button" class="gn-btn gn-sz gn-full" data-sz="1" title="細"><i style="width:4px;height:4px"></i></button>
+  <button type="button" class="gn-btn gn-sz gn-full on" data-sz="2" title="中"><i style="width:7px;height:7px"></i></button>
+  <button type="button" class="gn-btn gn-sz gn-full" data-sz="3" title="粗"><i style="width:11px;height:11px"></i></button>
+
+  <span class="gn-sep gn-full"></span>
+  <button type="button" class="gn-btn gn-full" data-act="pencilOnly" title="防手掌誤觸：只讓 Apple Pencil 書寫，手指專心捲動頁面">🍎 僅筆寫</button>
+  <button type="button" class="gn-btn gn-full" data-act="grid" title="切換點陣筆記紙與右側手寫留白">📝 筆記紙</button>
+  <button type="button" class="gn-btn gn-full" data-act="theme" title="切換淺色紙張／深色護眼">☀️</button>
+  <button type="button" class="gn-btn gn-full" data-act="hide" title="暫時隱藏／顯示所有筆跡">👁️</button>
+
+  <span class="gn-sep gn-full"></span>
+  <button type="button" class="gn-btn gn-full" data-act="undo" title="復原 (Ctrl+Z)">↩️</button>
+  <button type="button" class="gn-btn gn-full" data-act="redo" title="重做 (Ctrl+Y)">↪️</button>
+  <button type="button" class="gn-btn gn-full" data-act="export" title="匯出筆記 JSON 備份">💾</button>
+  <button type="button" class="gn-btn gn-full" data-act="import" title="匯入筆記 JSON">📂</button>
+  <button type="button" class="gn-btn gn-full" data-act="clear" title="清空全部筆跡">🗑️</button>
+  <span class="gn-stat gn-full" id="gn-cnt">0 筆</span>
+  <button type="button" class="gn-btn gn-full" data-act="min" title="收合工具列">－</button>
+  <input type="file" id="gn-file" accept=".json,application/json" style="display:none">
+</div>
+
+<script>
+(function(){
+  const STORE_KEY='biomaterials_final_ink_v1';
+  const PREF_KEY='biomaterials_final_pref_v1';
+  const canvas=document.getElementById('ink-canvas');
+  const ctx=canvas.getContext('2d');
+  const bar=document.getElementById('gn-bar');
+  const toastEl=document.getElementById('gn-toast');
+  const cntEl=document.getElementById('gn-cnt');
+  const fileIn=document.getElementById('gn-file');
+  const wrap=document.querySelector('.wrap');
+  const anchors=Array.from(wrap.children);
+
+  const isTouchCapable=window.matchMedia('(pointer: coarse)').matches;
+  const state={
+    tool:'pen',           // 'scroll' | 'pen' | 'hi' | 'era'
+    color:'#d62828',
+    penColor:'#d62828',
+    hiColor:'#f5b700',
+    size:2,               // 1 | 2 | 3
+    pencilOnly:isTouchCapable, // iPad default: Apple Pencil writes, finger scrolls!
+    grid:false,
+    hidden:false,
+    theme:'',             // '' | 'light' | 'dark'
+    strokes:[],           // {a:anchorIdx, t:'pen'|'hi', c:color, w:baseWidth, p:[[dx,dy,pr],...]}
+    undoStack:[],
+    redoStack:[]
+  };
+
+  let toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;toastEl.classList.add('show');
+    clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),1800);
+  }
+
+  function loadAll(){
+    try{
+      const raw=localStorage.getItem(STORE_KEY);
+      if(raw){const arr=JSON.parse(raw);if(Array.isArray(arr))state.strokes=arr;}
+    }catch(e){}
+    try{
+      const pr=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');
+      if(typeof pr.pencilOnly==='boolean')state.pencilOnly=pr.pencilOnly;
+      if(typeof pr.grid==='boolean')state.grid=pr.grid;
+      if(pr.theme==='light'||pr.theme==='dark')state.theme=pr.theme;
+      if(pr.min)bar.classList.add('min');
+    }catch(e){}
+  }
+  function saveStrokes(){
+    try{localStorage.setItem(STORE_KEY,JSON.stringify(state.strokes));}catch(e){toast('儲存空間不足，請先匯出 JSON 備份');}
+    cntEl.textContent=state.strokes.length+' 筆';
+  }
+  function savePrefs(){
+    try{localStorage.setItem(PREF_KEY,JSON.stringify({pencilOnly:state.pencilOnly,grid:state.grid,theme:state.theme,min:bar.classList.contains('min')}));}catch(e){}
+  }
+
+  function pushUndo(){
+    state.undoStack.push(JSON.stringify(state.strokes));
+    if(state.undoStack.length>60)state.undoStack.shift();
+    state.redoStack.length=0;
+    syncUI();
+  }
+
+  function resolveColor(c){
+    if(c!=='auto')return c;
+    const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+    return dark?'#edf1f8':'#1b2333';
+  }
+  function baseWidth(tool,sz){
+    if(tool==='hi')return sz===1?12:(sz===2?18:26);
+    return sz===1?1.8:(sz===2?3.0:5.2);
+  }
+
+  function findAnchor(clientY){
+    // Binary/linear search for closest .wrap child vertically
+    let best=0,bestDist=1e9;
+    for(let i=0;i<anchors.length;i++){
+      const r=anchors[i].getBoundingClientRect();
+      if(clientY>=r.top-4&&clientY<=r.bottom+4)return i;
+      const d=Math.min(Math.abs(clientY-r.top),Math.abs(clientY-r.bottom));
+      if(d<bestDist){bestDist=d;best=i;}
+    }
+    return best;
+  }
+
+  let dpr=1,vw=0,vh=0,rafId=0;
+  function resizeCanvas(){
+    dpr=Math.min(window.devicePixelRatio||1,2.5);
+    vw=window.innerWidth;vh=window.innerHeight;
+    canvas.width=Math.round(vw*dpr);
+    canvas.height=Math.round(vh*dpr);
+    canvas.style.width=vw+'px';
+    canvas.style.height=vh+'px';
+    scheduleRender();
+  }
+  function scheduleRender(){
+    if(!rafId)rafId=requestAnimationFrame(()=>{rafId=0;render();});
+  }
+
+  function drawStroke(st,ox,oy){
+    const pts=st.p;
+    if(!pts||pts.length===0)return;
+    ctx.save();
+    ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.strokeStyle=resolveColor(st.c);
+    if(st.t==='hi'){
+      ctx.globalAlpha=0.32;
+      ctx.lineWidth=st.w;
+      ctx.beginPath();
+      ctx.moveTo(ox+pts[0][0],oy+pts[0][1]);
+      if(pts.length===1){ctx.lineTo(ox+pts[0][0]+0.1,oy+pts[0][1]+0.1);}
+      else{
+        for(let i=1;i<pts.length-1;i++){
+          const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;
+          ctx.quadraticCurveTo(ox+pts[i][0],oy+pts[i][1],ox+mx,oy+my);
+        }
+        const last=pts[pts.length-1];
+        ctx.lineTo(ox+last[0],oy+last[1]);
+      }
+      ctx.stroke();
+    }else{
+      ctx.globalAlpha=1;
+      if(pts.length===1){
+        ctx.fillStyle=resolveColor(st.c);
+        ctx.beginPath();ctx.arc(ox+pts[0][0],oy+pts[0][1],st.w*0.55,0,Math.PI*2);ctx.fill();
+      }else{
+        // Check if real stylus pressure varies
+        let hasPr=false;
+        for(let i=0;i<pts.length;i++){const pr=pts[i][2];if(pr&&pr>0.01&&Math.abs(pr-0.5)>0.03){hasPr=true;break;}}
+        if(!hasPr){
+          ctx.lineWidth=st.w;
+          ctx.beginPath();
+          ctx.moveTo(ox+pts[0][0],oy+pts[0][1]);
+          for(let i=1;i<pts.length-1;i++){
+            const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;
+            ctx.quadraticCurveTo(ox+pts[i][0],oy+pts[i][1],ox+mx,oy+my);
+          }
+          const last=pts[pts.length-1];
+          ctx.lineTo(ox+last[0],oy+last[1]);
+          ctx.stroke();
+        }else{
+          // Smooth pressure-modulated segments
+          let px=ox+pts[0][0],py=oy+pts[0][1];
+          for(let i=1;i<pts.length;i++){
+            const cx=ox+pts[i][0],cy=oy+pts[i][1];
+            const mx=i<pts.length-1?(cx+ox+pts[i+1][0])/2:cx;
+            const my=i<pts.length-1?(cy+oy+pts[i+1][1])/2:cy;
+            const pr=Math.max(0.25,Math.min(1.6,(pts[i][2]||0.5)*1.55));
+            ctx.lineWidth=st.w*pr;
+            ctx.beginPath();ctx.moveTo(px,py);ctx.quadraticCurveTo(cx,cy,mx,my);ctx.stroke();
+            px=mx;py=my;
+          }
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  let activeStroke=null,activeAnchorRect=null,activePid=null,erasing=false,erasedAny=false,eraPos=null;
+
+  function render(){
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,vw,vh);
+    if(state.hidden)return;
+    // Cache bounding rects of anchors that actually have strokes
+    const rectCache=new Map();
+    const getRect=idx=>{
+      if(idx<0||idx>=anchors.length)idx=0;
+      if(!rectCache.has(idx))rectCache.set(idx,anchors[idx].getBoundingClientRect());
+      return rectCache.get(idx);
+    };
+    // Highlighters first, then pens (like GoodNotes!)
+    for(const pass of ['hi','pen']){
+      for(let i=0;i<state.strokes.length;i++){
+        const st=state.strokes[i];
+        if(st.t!==pass)continue;
+        const r=getRect(st.a);
+        if(r.bottom<-450||r.top>vh+450)continue;
+        drawStroke(st,r.left,r.top);
+      }
+    }
+    if(activeStroke&&activeAnchorRect){
+      drawStroke(activeStroke,activeAnchorRect.left,activeAnchorRect.top);
+    }
+    if(erasing&&eraPos){
+      ctx.save();
+      ctx.strokeStyle='#c42b2b';ctx.lineWidth=1.5;ctx.setLineDash([3,3]);
+      ctx.beginPath();ctx.arc(eraPos.x,eraPos.y,14,0,Math.PI*2);ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function distToSeg(px,py,x1,y1,x2,y2){
+    const dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy;
+    if(l2===0)return Math.hypot(px-x1,py-y1);
+    const t=Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/l2));
+    return Math.hypot(px-(x1+t*dx),py-(y1+t*dy));
+  }
+
+  function eraseAt(cx,cy){
+    const radius=15;
+    let hit=false;
+    for(let i=state.strokes.length-1;i>=0;i--){
+      const st=state.strokes[i];
+      const r=anchors[Math.min(Math.max(0,st.a),anchors.length-1)].getBoundingClientRect();
+      if(r.bottom<-200||r.top>vh+200)continue;
+      const pts=st.p;
+      for(let j=0;j<pts.length;j++){
+        const x1=r.left+pts[j][0],y1=r.top+pts[j][1];
+        const d=j+1<pts.length?distToSeg(cx,cy,x1,y1,r.left+pts[j+1][0],r.top+pts[j+1][1]):Math.hypot(cx-x1,cy-y1);
+        if(d<=radius+(st.t==='hi'?st.w*0.35:st.w*0.5)){
+          if(!erasedAny){pushUndo();erasedAny=true;}
+          state.strokes.splice(i,1);hit=true;break;
+        }
+      }
+    }
+    if(hit){saveStrokes();scheduleRender();}
+  }
+
+  function shouldDrawEvent(e){
+    if(state.tool==='scroll')return false;
+    if(e.target&&e.target.closest&&e.target.closest('#gn-bar,.lb,input,select,textarea'))return false;
+    if(e.pointerType==='pen')return true;
+    if(e.pointerType==='mouse')return e.button===0;
+    if(e.pointerType==='touch')return !state.pencilOnly;
+    return false;
+  }
+
+  // Prevent iPad Safari from scrolling or selecting text when Apple Pencil touches the page!
+  window.addEventListener('touchstart',e=>{
+    if(state.tool==='scroll')return;
+    if(e.target&&e.target.closest&&e.target.closest('#gn-bar'))return;
+    const t=e.changedTouches&&e.changedTouches[0];
+    if(t&&t.touchType==='stylus'){e.preventDefault();}
+  },{passive:false,capture:true});
+  window.addEventListener('touchmove',e=>{
+    if(activePid!==null||erasing){
+      const t=e.changedTouches&&e.changedTouches[0];
+      if(t&&(t.touchType==='stylus'||!state.pencilOnly))e.preventDefault();
+    }
+  },{passive:false,capture:true});
+
+  function onDown(e){
+    if(!shouldDrawEvent(e))return;
+    if(state.hidden){state.hidden=false;syncUI();}
+    e.preventDefault();
+    activePid=e.pointerId;
+    if(state.tool==='era'){
+      erasing=true;erasedAny=false;eraPos={x:e.clientX,y:e.clientY};
+      eraseAt(e.clientX,e.clientY);scheduleRender();
+      return;
+    }
+    const aIdx=findAnchor(e.clientY);
+    activeAnchorRect=anchors[aIdx].getBoundingClientRect();
+    const dx=+((e.clientX-activeAnchorRect.left).toFixed(1));
+    const dy=+((e.clientY-activeAnchorRect.top).toFixed(1));
+    const pr=+((e.pressure||0.5).toFixed(2));
+    activeStroke={a:aIdx,t:state.tool,c:state.color,w:baseWidth(state.tool,state.size),p:[[dx,dy,pr]]};
+    scheduleRender();
+  }
+
+  function onMove(e){
+    if(e.pointerId!==activePid)return;
+    if(erasing){
+      e.preventDefault();
+      eraPos={x:e.clientX,y:e.clientY};
+      eraseAt(e.clientX,e.clientY);scheduleRender();
+      return;
+    }
+    if(!activeStroke||!activeAnchorRect)return;
+    e.preventDefault();
+    const ce=e.getCoalescedEvents?e.getCoalescedEvents():null;
+    const evs=(ce&&ce.length)?ce:[e];
+    for(const ev of evs){
+      const dx=+((ev.clientX-activeAnchorRect.left).toFixed(1));
+      const dy=+((ev.clientY-activeAnchorRect.top).toFixed(1));
+      const last=activeStroke.p[activeStroke.p.length-1];
+      if(Math.hypot(dx-last[0],dy-last[1])<1.4)continue;
+      activeStroke.p.push([dx,dy,+((ev.pressure||0.5).toFixed(2))]);
+    }
+    scheduleRender();
+  }
+
+  function onUp(e){
+    if(e.pointerId!==activePid)return;
+    activePid=null;
+    if(erasing){erasing=false;eraPos=null;scheduleRender();return;}
+    if(activeStroke){
+      pushUndo();
+      state.strokes.push(activeStroke);
+      activeStroke=null;activeAnchorRect=null;
+      saveStrokes();scheduleRender();
+    }
+  }
+
+  window.addEventListener('pointerdown',onDown,{passive:false});
+  window.addEventListener('pointermove',onMove,{passive:false});
+  window.addEventListener('pointerup',onUp);
+  window.addEventListener('pointercancel',onUp);
+  window.addEventListener('scroll',scheduleRender,{passive:true});
+  window.addEventListener('resize',resizeCanvas);
+
+  function syncUI(){
+    bar.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===state.tool));
+    bar.querySelectorAll('[data-col]').forEach(b=>b.classList.toggle('on',b.dataset.col===state.color));
+    bar.querySelectorAll('[data-sz]').forEach(b=>b.classList.toggle('on',+b.dataset.sz===state.size));
+    const poBtn=bar.querySelector('[data-act="pencilOnly"]');
+    poBtn.classList.toggle('on',state.pencilOnly);
+    poBtn.textContent=state.pencilOnly?'🍎 僅筆寫':'👆 手指可畫';
+    bar.querySelector('[data-act="grid"]').classList.toggle('on',state.grid);
+    document.body.classList.toggle('gn-grid',state.grid);
+    const hBtn=bar.querySelector('[data-act="hide"]');
+    hBtn.classList.toggle('warn-on',state.hidden);
+    hBtn.textContent=state.hidden?'🙈':'👁️';
+    const thBtn=bar.querySelector('[data-act="theme"]');
+    if(state.theme){document.documentElement.dataset.theme=state.theme;}
+    else{delete document.documentElement.dataset.theme;}
+    const isDark=state.theme==='dark'||(!state.theme&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+    thBtn.textContent=isDark?'🌙':'☀️';
+    bar.querySelector('[data-act="undo"]').disabled=state.undoStack.length===0;
+    bar.querySelector('[data-act="redo"]').disabled=state.redoStack.length===0;
+    cntEl.textContent=state.strokes.length+' 筆';
+
+    // Canvas capture mode: capture directly when drawing with mouse or finger (when pencilOnly is OFF)
+    // When pencilOnly is ON, leave canvas pointer-events:none so finger scrolls normally while Apple Pencil still draws via window capture!
+    const needCapture=state.tool!=='scroll'&&(!isTouchCapable||!state.pencilOnly);
+    canvas.classList.toggle('capture',needCapture);
+    canvas.classList.toggle('era',needCapture&&state.tool==='era');
+    document.body.classList.toggle('gn-lock-touch',needCapture);
+    scheduleRender();
+  }
+
+  bar.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.tool){
+      state.tool=b.dataset.tool;
+      if(state.tool==='hi'){state.color=state.hiColor;}
+      else if(state.tool==='pen'){state.color=state.penColor;}
+      syncUI();
+      if(state.tool==='scroll')toast('捲動瀏覽模式');
+      else if(state.tool==='era')toast('筆畫橡皮擦：劃過即可擦除');
+      else if(isTouchCapable&&state.pencilOnly)toast('Apple Pencil 直接寫，手指正常捲動');
+      return;
+    }
+    if(b.dataset.col){
+      state.color=b.dataset.col;
+      if(state.tool==='hi')state.hiColor=state.color;
+      else{state.penColor=state.color;if(state.tool==='scroll'||state.tool==='era')state.tool='pen';}
+      syncUI();return;
+    }
+    if(b.dataset.sz){state.size=+b.dataset.sz;syncUI();return;}
+    const act=b.dataset.act;
+    if(act==='min'){bar.classList.add('min');savePrefs();return;}
+    if(act==='expand'){bar.classList.remove('min');savePrefs();return;}
+    if(act==='pencilOnly'){
+      state.pencilOnly=!state.pencilOnly;savePrefs();syncUI();
+      toast(state.pencilOnly?'已開啟防手掌誤觸（僅 Apple Pencil 寫，手指捲動）':'已允許手指與觸控筆皆可手寫');
+      return;
+    }
+    if(act==='grid'){state.grid=!state.grid;savePrefs();syncUI();resizeCanvas();toast(state.grid?'已開啟筆記點陣紙與留白':'已恢復精簡版面');return;}
+    if(act==='hide'){state.hidden=!state.hidden;syncUI();toast(state.hidden?'已暫時隱藏手寫筆記':'已顯示手寫筆記');return;}
+    if(act==='theme'){
+      const isDark=state.theme==='dark'||(!state.theme&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+      state.theme=isDark?'light':'dark';savePrefs();syncUI();
+      toast(state.theme==='light'?'已切換淺色筆記紙模式':'已切換深色護眼模式');return;
+    }
+    if(act==='undo'&&state.undoStack.length){
+      state.redoStack.push(JSON.stringify(state.strokes));
+      state.strokes=JSON.parse(state.undoStack.pop());
+      saveStrokes();syncUI();return;
+    }
+    if(act==='redo'&&state.redoStack.length){
+      state.undoStack.push(JSON.stringify(state.strokes));
+      state.strokes=JSON.parse(state.redoStack.pop());
+      saveStrokes();syncUI();return;
+    }
+    if(act==='clear'){
+      if(!state.strokes.length){toast('目前沒有手寫筆跡');return;}
+      if(!confirm('確定要清空本頁全部 '+state.strokes.length+' 筆手寫筆記嗎？（清空後仍可按 ↩️ 復原）'))return;
+      pushUndo();state.strokes=[];saveStrokes();syncUI();toast('已清空（可按 ↩️ 復原）');return;
+    }
+    if(act==='export'){
+      const blob=new Blob([JSON.stringify({v:1,date:new Date().toISOString(),strokes:state.strokes})],{type:'application/json'});
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+      a.download='biomaterials-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+      toast('已匯出 '+state.strokes.length+' 筆筆記備份');return;
+    }
+    if(act==='import'){fileIn.value='';fileIn.click();return;}
+  });
+
+  fileIn.addEventListener('change',e=>{
+    const f=e.target.files&&e.target.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      try{
+        const obj=JSON.parse(rd.result);
+        const arr=Array.isArray(obj)?obj:obj.strokes;
+        if(!Array.isArray(arr))throw new Error();
+        pushUndo();state.strokes=arr;saveStrokes();syncUI();
+        toast('已匯入 '+arr.length+' 筆筆記');
+      }catch(err){toast('匯入失敗：檔案格式不正確');}
+    };
+    rd.readAsText(f,'utf-8');
+  });
+
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){
+      if(state.undoStack.length){e.preventDefault();bar.querySelector('[data-act="undo"]').click();}
+    }else if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='y'||(e.shiftKey&&e.key.toLowerCase()==='z'))){
+      if(state.redoStack.length){e.preventDefault();bar.querySelector('[data-act="redo"]').click();}
+    }
+  });
+
+  loadAll();
+  syncUI();
+  resizeCanvas();
 })();
 </script>
 </body>
