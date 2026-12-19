@@ -91,6 +91,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .infobox .warn{color:var(--red);font-weight:600}
 .toc-g{font:700 13px var(--body);color:var(--muted);letter-spacing:.05em;margin:16px 0 6px;text-transform:uppercase}
 .pbadge{font:600 11.5px var(--body);background:var(--red-soft);color:var(--red);border:1px solid var(--red);border-radius:999px;padding:0 8px}
+.sbadge{font:600 11.5px var(--body);background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:0 8px}
+.qindex{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:16px 0 8px;font-size:13.5px}
+.qindex .qi-title{font:700 14px var(--body);color:var(--ink);margin:0 0 8px}
+.qindex .qi-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.qindex .qi-lab{font:600 12px var(--body);color:var(--muted);min-width:118px}
+.qindex a{display:inline-block;padding:3px 9px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--paper);font-size:12.5px}
+.qindex a:hover{border-color:var(--blue);color:var(--blue)}
+.qindex a.pq{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.qindex a.sq{border-color:var(--amber);color:var(--amber);background:var(--amber-soft)}
 .part-div{margin:48px 0 8px;padding:12px 16px;background:var(--blue-soft);border-left:4px solid var(--blue);border-radius:0 10px 10px 0}
 .part-div h2{margin:0;padding:0;border:0;font-size:20px;color:var(--blue)}
 .part-div p{margin:4px 0 0;font-size:14px;color:var(--zh)}
@@ -138,6 +147,36 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   <li><a href="#s12"><b>12</b>藥物傳輸系統（Ch12・含 4 題考古題）</a></li>
   <li><a href="#s13"><b>13</b>組織工程（Ch13・含 1 題考古題）</a></li>
 </ul>
+
+<div class="qindex">
+  <div class="qi-title">考前刷題快速索引（共 17 張考題／模擬題卡・點一下直接跳轉）</div>
+  <div class="qi-row">
+    <span class="qi-lab">板書例題（4 題）</span>
+    <a href="#ex-cal">§3 校正曲線數據</a>
+    <a href="#ex-bcc">§6 BCC 鐵 Bragg 繞射</a>
+    <a href="#ex-ams-mass">§10 ³⁵Cl／¹²CH₄／¹³CH₄</a>
+    <a href="#ex-res">§11 解析度 R = m/Δm</a>
+  </div>
+  <div class="qi-row">
+    <span class="qi-lab">歷屆考古題（6 題）</span>
+    <a class="pq" href="#pq-std-add">§3 外部標準＆標準添加法</a>
+    <a class="pq" href="#pq-cd">§12 控釋定義與重要性</a>
+    <a class="pq" href="#pq-fig1">§12 Fig.1 四種釋放曲線</a>
+    <a class="pq" href="#pq-pnipam">§12 PNIPAM 溫度響應</a>
+    <a class="pq" href="#pq-part">§12 三大微粒系統</a>
+    <a class="pq" href="#pq-te-chal">§13 組織工程三大挑戰</a>
+  </div>
+  <div class="qi-row">
+    <span class="qi-lab">板書模擬題（7 題）</span>
+    <a class="sq" href="#sim-s7">§7 光電・原子vs分子・放光</a>
+    <a class="sq" href="#sim-s8-flame">§8 火焰三區＆Mg/Ag/Cr</a>
+    <a class="sq" href="#sim-s8-atom">§8 四種霧化技術比較</a>
+    <a class="sq" href="#sim-s9">§9 單／雙光束＆Chopper</a>
+    <a class="sq" href="#sim-s10">§10 AMS 優缺點＆ICP-MS</a>
+    <a class="sq" href="#sim-s11-tof-mag">§11 TOF＆磁扇公式推導</a>
+    <a class="sq" href="#sim-s11-sum">§11 元素分析四法排序</a>
+  </div>
+</div>
 
 <!-- SECTIONS:START -->
 <!-- ============ 1 ============ -->
@@ -544,6 +583,39 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 
 <div class="key"><span class="lab">考試關鍵句</span>
 <p>A calibration (working) curve plots the response S against known concentrations; within the linear range S = mC + S<sub>bl</sub>, and an unknown is read from the line. The standard addition method spikes the standard solution into the sample itself to reduce the matrix effect: the plot S = mV<sub>s</sub> + b gives C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>), which equals −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub>, where the line extrapolated to S = 0 meets the V<sub>s</sub> axis.</p></div>
+
+<article class="q" id="pq-std-add">
+  <div class="qtag"><span class="pbadge">儀分考古題配對</span>儀分考卷一（一）(a)(b) 20%<span class="lv">★★★ 需推導</span></div>
+  <p class="qen">(a) Please carefully describe external standard method. (10%)<br>(b) Please carefully describe standard addition method. (10%)<span class="src">儀分考卷一原題，直接對應本節板書 09–11（校正曲線＋標準添加法推導）</span></p>
+
+  <div class="ans"><span class="lab">考卷寫法</span>
+    <p><b>答：(a) 外部標準法＝用獨立標準品做校正曲線 S = mC + S<sub>bl</sub>；(b) 標準添加法＝把標準品直接加進樣品消除基質效應，求 C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub></b></p>
+    <p>① <b>(a) External standard method（外部標準法／calibration curve）：</b>配製一系列已知濃度的標準溶液（含 blank），測其儀器響應 S，畫出 S vs C 校正曲線，在線性動態範圍（dynamic range）內滿足 <span class="eq">S = mC + S<sub>bl</sub></span>；量未知樣品的 S 後代入線性式反求濃度。缺點：若樣品基質（matrix）與標準品不同，會有基質效應誤差。</p>
+    <p>② <b>(b) Standard addition method（標準添加法）：</b>目的＝<b>reduce matrix effect（降低基質效應）</b>。取等體積樣品（V<sub>x</sub>, C<sub>x</sub>），分別添加（spiking）不同體積 V<sub>s</sub> 的已知標準液（C<sub>s</sub>）並定容至 V<sub>t</sub>，測響應 <span class="eq">S = k(V<sub>s</sub>C<sub>s</sub>/V<sub>t</sub>) + k(V<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>) = mV<sub>s</sub> + b</span>。</p>
+    <p>③ <b>求未知濃度 C<sub>x</sub>（兩式等價）：</b>由斜率 <span class="eq">m = kC<sub>s</sub>/V<sub>t</sub></span> 與截距 <span class="eq">b = kV<sub>x</sub>C<sub>x</sub>/V<sub>t</sub></span> 相除得 <span class="eq">C<sub>x</sub> = b·C<sub>s</sub>/(m·V<sub>x</sub>)</span>；或把直線外插至 S = 0 交橫軸於負值 (V<sub>s</sub>)<sub>0</sub>，得 <span class="eq">C<sub>x</sub> = −(V<sub>s</sub>)<sub>0</sub>·C<sub>s</sub>/V<sub>x</sub></span>。</p>
+    <p class="eng"><b>English:</b> (a) In the external standard method, a series of standard solutions of known concentrations (plus a blank) are measured separately from the sample to construct a calibration curve S = mC + S<sub>bl</sub>; the unknown concentration is read from its response within the linear dynamic range, assuming no matrix interference. (b) In the standard addition method, known volumes V<sub>s</sub> of standard solution (C<sub>s</sub>) are spiked directly into equal aliquots of the sample (V<sub>x</sub>, C<sub>x</sub>) and diluted to V<sub>t</sub> to reduce the matrix effect. Plotting S = k(V<sub>s</sub>C<sub>s</sub>/V<sub>t</sub>) + k(V<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>) = mV<sub>s</sub> + b yields C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>), or by extrapolating to S = 0 at (V<sub>s</sub>)<sub>0</sub>, C<sub>x</sub> = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub>.</p>
+  </div>
+
+  <div class="short"><span class="lab">簡答版</span>
+    <p class="zhm"><b>外部標準法是用獨立配製的標準溶液畫出校正曲線 <span class="eq">S = mC + S<sub>bl</sub></span> 再代入樣品訊號求濃度，但無法修正基質效應；標準添加法則是將已知標準液直接添加（spiking）進樣品中量測，使標準品與待測物處於相同基質以消除基質效應，由 <span class="eq">S = mV<sub>s</sub> + b</span> 推出 <span class="eq">C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub></span>。</b></p>
+    <p class="ens">English: The external standard method uses separate standards to build S = mC + S<sub>bl</sub> but suffers from matrix effects. The standard addition method spikes known standards directly into the sample to match the matrix and determines C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub>.</p>
+  </div>
+
+  <div class="basics"><h3>從零開始</h3>
+    <p class="step"><b>第 0 步：名詞。</b><b>Matrix effect（基質效應）</b>＝樣品裡除了待測物以外的雜質（鹽、蛋白質、溶劑）干擾訊號，讓同樣濃度在純水和在樣品裡量出的讀數不一樣。<b>Spiking（添加）</b>＝把已知濃度的標準液直接滴進樣品裡混勻。</p>
+    <p class="step"><b>第 1 步：生活比喻。</b>你想秤一顆蘋果（C<sub>x</sub>），但體重計踩在不同地毯上讀數會偏（基質效應）：① 外部標準法＝在磁磚地上放法碼校正體重計，再拿去地毯上秤蘋果（會偏！）；② 標準添加法＝把體重計一直放在同一塊地毯上，蘋果不拿開，依序往上加 100 g、200 g 法碼看讀數斜率，就能消掉地毯誤差。</p>
+    <p class="step"><b>第 2 步：推導記法。</b>總訊號 S = 標準貢獻 + 樣品貢獻 = k(V<sub>s</sub>C<sub>s</sub>/V<sub>t</sub>) + k(V<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>)。把 V<sub>s</sub> 當橫軸 x，前面係數就是斜率 m = kC<sub>s</sub>/V<sub>t</sub>，常數項就是截距 b = kV<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>；兩式一除 k 和 V<sub>t</sub> 全部消掉，馬上得到 <b>C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>)</b>。</p>
+    <div class="mapback"><b>對回考卷寫法：</b>(a) 寫出配標準品畫 S = mC + S<sub>bl</sub> 與線性範圍；(b) 寫出目的（reduce matrix effect）、spiking 步驟、畫一張往負 x 軸外插的簡圖，並把兩行推導寫完。<br><b>English:</b> Standard addition spikes known standards into the sample to eliminate matrix effects, giving C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub>.</div>
+  </div>
+
+  <p class="advlab">進階解說（看懂上面再讀）</p>
+  <div class="why">
+    <h4>考試加分小技巧</h4>
+    <p>考卷寫 (b) 時，強烈建議隨手畫出本節上方那張「S vs V<sub>s</sub> 直線外插到負 x 軸 (V<sub>s</sub>)<sub>0</sub>」的小圖，並標上截距 b 與斜率 m，圖文並茂最容易拿滿 10 分。</p>
+  </div>
+  <div class="key"><span class="lab">考試關鍵句</span><p>External standards construct S = mC + S<sub>bl</sub> using separate solutions; standard addition spikes standards directly into the sample to cancel matrix effects, yielding C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub>.</p></div>
+  <p class="note">出處：儀分考卷一（一）(a)(b)；板書 09–11（§3-1、§3-2）。</p>
+</article>
 
 <!-- ============ 4 ============ -->
 <h2 id="s4">4　電磁波譜與光譜方法<small>Electromagnetic spectrum &amp; spectroscopic methods</small></h2>
@@ -1008,6 +1080,32 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <p>Absorption excites a particle from the ground state to a higher excited state (ΔE = ε₂ − ε₁ = hν); atoms give sharp line spectra, whereas molecules give broad bands because E = E<sub>electron</sub> + E<sub>vibration</sub> + E<sub>rotation</sub>.</p>
 <p>In emission, excited particles relax to a lower energy state by releasing photons (hν = ε₁ − ε₀); excitation by particle bombardment produces X-ray emission, heat produces UV/vis/IR emission, and electromagnetic radiation produces fluorescence.</p></div>
 
+<article class="q" id="sim-s7">
+  <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§7 量子性質・吸收與放光<span class="lv">★★ 懂一個觀念</span></div>
+  <p class="qen">(a) State the two key rules of the photoelectric effect.<br>(b) Why do atomic absorption spectra show sharp narrow lines while molecular absorption spectra show broad bands?<br>(c) List three excitation methods for emission of radiation and the resulting radiation type.<span class="src">依 12/02 板書 f1–f5 整理的高機率簡答題</span></p>
+
+  <div class="ans"><span class="lab">考卷寫法</span>
+    <p><b>答：(a) 門檻看頻率 hν &gt; work function、數量看光強度；(b) 原子只有電子能階→窄線，分子多了振動與轉動副能階→寬帶；(c) 粒子轟擊→X-ray、加熱→UV/vis/IR、電磁輻射→fluorescence</b></p>
+    <p>① <b>(a) Photoelectric effect：</b>(1) <b>hν &gt; work function ⇒ e⁻ emission</b>（光子能量須大於功函數才會打出電子）；(2) <b>no. of electrons ∝ intensity of radiation (independent of frequency)</b>（電子數正比於光強度，與頻率無關）。</p>
+    <p>② <b>(b) Atomic vs Molecular：</b>原子只有少數離散電子能階（E₀、E₁、E₂），吸收對應固定 ΔE = hν → <b>尖銳窄線（sharp lines）</b>；分子總能量 <span class="eq">E = E<sub>electron</sub> + E<sub>vibration</sub> + E<sub>rotation</sub></span>，每個電子能階都帶有大量密集的振動／轉動副能階，大量細線疊加成<b>連續寬帶（broad bands）</b>。</p>
+    <p>③ <b>(c) Emission excitation methods：</b>particle bombardment → <b>X-ray emission</b>；heat → <b>UV, vis. and IR</b>；electromagnetic radiation → <b>fluorescence</b>。</p>
+    <p class="eng"><b>English:</b> (a) Electrons are emitted only when hν &gt; work function, and the number of emitted electrons is proportional to radiation intensity (independent of frequency). (b) Atoms possess only discrete electronic levels, giving sharp absorption lines; molecules have additional vibrational and rotational sublevels (E = E<sub>electron</sub> + E<sub>vibration</sub> + E<sub>rotation</sub>), whose closely spaced transitions overlap into broad bands. (c) Particle bombardment → X-ray emission; heat → UV, visible, and IR emission; electromagnetic radiation → fluorescence.</p>
+  </div>
+
+  <div class="short"><span class="lab">簡答版</span>
+    <p class="zhm"><b>光電效應必須滿足 <span class="eq">hν &gt; work function</span> 才會打出電子，且電子數只與光強度成正比、與頻率無關。原子只有離散電子能階故呈窄線光譜，分子因具有 <span class="eq">E = E<sub>electron</sub> + E<sub>vibration</sub> + E<sub>rotation</sub></span> 許多副能階疊加而呈寬帶。放光的三種激發法分別為粒子轟擊（X-ray）、加熱（UV/vis/IR）與電磁輻射（螢光）。</b></p>
+    <p class="ens">English: Photoelectric emission requires hν &gt; work function and electron count scales with intensity. Atoms yield sharp lines whereas molecules yield broad bands (E = E<sub>e</sub> + E<sub>v</sub> + E<sub>r</sub>). Emission is excited by particle bombardment (X-ray), heat (UV/vis/IR), or electromagnetic radiation (fluorescence).</p>
+  </div>
+
+  <div class="basics"><h3>從零開始</h3>
+    <p class="step"><b>第 0 步：名詞。</b><b>Work function（功函數）</b>＝電子脫離金屬表面的「過路費」；<b>Intensity（強度）</b>＝每秒打過來的光子顆數。</p>
+    <p class="step"><b>第 1 步：生活比喻。</b>① 光電效應像投幣販賣機：每枚硬幣面額（hν）必須超過售價（work function）才掉飲料，硬幣丟越多枚（強度越大）掉越多瓶。② 原子像「鋼琴只按兩個單音（窄線）」，分子像「整組手掌連同合音一起壓下去（寬帶）」。</p>
+    <div class="mapback"><b>對回考卷寫法：</b>(a) 背兩條規則，(b) 寫出 E = E<sub>electron</sub> + E<sub>vibration</sub> + E<sub>rotation</sub>，(c) 記住 3 組配對。<br><b>English:</b> hν &gt; work function; e⁻ count ∝ intensity; atomic sharp lines vs molecular broad bands; bombardment/heat/EM → X-ray/UV-vis-IR/fluorescence.</div>
+  </div>
+  <div class="key"><span class="lab">考試關鍵句</span><p>Atomic absorption produces narrow line spectra from discrete electronic transitions, whereas molecular absorption produces broad bands because electronic levels are split by vibrational and rotational sublevels.</p></div>
+  <p class="note">出處：板書 f1–f5（§7-1、§7-3、§7-5）。</p>
+</article>
+
 <!-- ============ 8 ============ -->
 <h2 id="s8">8　原子吸收光譜：樣品霧化技術<small>AAS &amp; sample atomization techniques</small></h2>
 
@@ -1267,6 +1365,60 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <p>Electrothermal atomization accepts liquid, slurry, and solid samples and gives high sensitivity (~1 s residence time; detection limit 10⁻¹⁰–10⁻¹³ g), but its main disadvantage is slow sample throughput.</p>
 <p>Cold-vapor atomization is used only for Hg: organic Hg compounds are oxidized by HNO₃ to Hg²⁺ and reduced by SnCl₂ to volatile elemental Hg⁰ at room temperature.</p></div>
 
+<article class="q" id="sim-s8-flame">
+  <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§8-1 火焰構造與 Mg / Ag / Cr 剖面<span class="lv">★★ 懂一個觀念</span></div>
+  <p class="qen">Describe the three zones of a flame in AAS, and explain why the absorbance–height profiles of Mg, Ag, and Cr have completely different shapes.<span class="src">依板書 f7–f8 整理的高機率畫圖／解釋題</span></p>
+
+  <div class="ans"><span class="lab">考卷寫法</span>
+    <p><b>答：① 火焰三區（最常用中層 interzonal region）；② Mg 中間有峰（約 2.5 cm）、Ag 一路上升（不易氧化）、Cr 一路下降（極易氧化成 CrOₓ）</b></p>
+    <p>① <b>火焰三區：</b>(1) <b>primary combustion zone（初級燃燒區）</b>：溫度不均，seldom used（少用）；(2) <b>interzonal region（區間帶）</b>：rich in <b>free atoms</b>，<b>most used</b>（最常用）；(3) <b>secondary combustion zone（次級燃燒區）</b>：遇外界空氣，rich in <b>molecular oxides</b>（分子氧化物）。</p>
+    <p>② <b>Mg（鐘形峰，約 2.5 cm 最高）：</b>往上升時樣品逐漸霧化成自由原子，在 interzonal region 達到 <b>free Mg atom is rich</b>；再往上進次級燃燒區被空氣氧化，自由原子減少→吸光度下降。</p>
+    <p>③ <b>Ag（紅虛線，一路上升）：</b>Ag <b>is not readily oxidized</b>（不易氧化），越往上霧化越完全、自由原子累積越多→吸光度持續上升。</p>
+    <p>④ <b>Cr（綠虛線，一路下降）：</b>Cr <b>is easy to oxidize (CrOₓ produce)</b>（極易形成穩定氧化物 CrOₓ），一離開底部就立刻氧化→自由原子隨高度一路下降。</p>
+    <p class="eng"><b>English:</b> ① A flame has three zones: the primary combustion zone (seldom used), the interzonal region (rich in free atoms, most used), and the secondary combustion zone (rich in molecular oxides). ② Mg peaks in the interzonal region (~2.5 cm) where free Mg atoms are richest, then drops as oxides form higher up. ③ Ag increases continuously with height because it is not readily oxidized. ④ Cr decreases continuously with height because it is easily oxidized to form stable oxides (CrOₓ).</p>
+  </div>
+
+  <div class="short"><span class="lab">簡答版</span>
+    <p class="zhm"><b>火焰分三區：底層初級燃燒區少用、中層區間帶（interzonal region）富含自由原子最常用、外層次級燃燒區富含分子氧化物。</b>因此隨高度增加：<b>Mg</b> 在中層區間帶自由原子最多形成峰，再往上被氧化而下降；<b>Ag</b> 不易氧化所以一路上升；<b>Cr</b> 極易氧化成 CrOₓ 所以一路下降。</p>
+    <p class="ens">English: The interzonal region is rich in free atoms and is most used. With height, Mg peaks in the interzonal region before oxidizing, Ag rises continuously (hard to oxidize), and Cr falls continuously (readily forms CrOₓ).</p>
+  </div>
+
+  <div class="basics"><h3>從零開始</h3>
+    <p class="step"><b>第 0 步：核心原理。</b>AAS <b>只吸自由原子（free atoms）</b>，一旦原子跟氧氣結合成氧化物分子（如 MgO、CrOₓ），吸光度就馬上消失。</p>
+    <p class="step"><b>第 1 步：生活比喻。</b>火焰像往上烤的烤爐：越往上「解凍成自由原子」越徹底（加分），但越靠近頂部外界空氣越多、越容易「烤焦氧化」（扣分）。① <b>Ag</b> 不怕烤焦（抗氧王者）→ 越高越高分；② <b>Cr</b> 碰空氣秒焦（CrOₓ）→ 越高越低分；③ <b>Mg</b> 兩邊拉鋸 → 中間 2.5 cm 剛剛好最高分！</p>
+    <div class="mapback"><b>對回考卷寫法：</b>先列三區名稱與關鍵詞（free atoms / molecular oxides），再對三個元素各寫一句「是否容易氧化」加上趨勢，建議順手畫上 0–2.5–5 cm 的三條線小圖。<br><b>English:</b> Mg peaks in the interzonal region; Ag rises (not readily oxidized); Cr drops (easily oxidized to CrOₓ).</div>
+  </div>
+  <div class="key"><span class="lab">考試關鍵句</span><p>In AAS flame profiles, Mg peaks in the interzonal region where free atoms are richest, Ag increases continuously because it is not readily oxidized, and Cr decreases continuously because it readily forms oxides (CrOₓ).</p></div>
+  <p class="note">出處：板書 f7、f8（§8-1）。</p>
+</article>
+
+<article class="q" id="sim-s8-atom">
+  <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§8-2～8-4 四種 AAS 霧化技術比較<span class="lv">★★ 懂一個觀念</span></div>
+  <p class="qen">Compare the four sample atomization techniques in AAS: (1) flame, (2) electrothermal (graphite furnace), (3) hydride, and (4) cold-vapor atomization.<span class="src">依板書 f9–f12 整理的高機率比較題</span></p>
+
+  <div class="ans"><span class="lab">考卷寫法</span>
+    <p><b>答：火焰最穩但靈敏度差（10⁻⁴ s）；電熱最靈敏（1 s, 10⁻¹⁰–10⁻¹³ g）但速度慢；氫化物用 NaBH₄；冷蒸氣專測 Hg 免加熱</b></p>
+    <p>① <b>Flame atomization（火焰）：</b>優點＝<b>reproducible behavior</b>（再現性佳）；缺點＝大液滴流掉導致 <b>sample efficiency poor</b>、停留時間僅 <b>10⁻⁴ s</b> 故 <b>sensitivity poor</b>（靠拉長燃燒頭光徑 b 依 A = εbc 增敏）。</p>
+    <p>② <b>Electrothermal atomization（電熱／石墨爐）：</b>可測 <b>liquid, slurry, solid</b>；停留時間約 <b>1 s（high sensitivity）</b>，偵測極限 <b>10⁻¹⁰–10⁻¹³ g</b>；缺點（板書紅圈）＝<b>sample throughput = slow</b>。</p>
+    <p>③ <b>Hydride atomization（氫化物）：</b>樣品＋<b>NaBH₄</b> 產生揮發性氫化物，由惰性氣體帶入燃燒頭加熱分解成自由原子。</p>
+    <p>④ <b>Cold-vapor atomization（冷蒸氣）：</b><b>only for Hg</b>；<span class="eq">organic Hg —(HNO₃)→ Hg²⁺ —(SnCl₂)→ Hg⁰</span>，室溫即可氣化吹入吸收管，免加熱。</p>
+    <p class="eng"><b>English:</b> ① Flame atomization offers reproducible behavior but poor sample efficiency and poor sensitivity (~10⁻⁴ s residence time). ② Electrothermal atomization handles liquids, slurries, and solids with high sensitivity (~1 s, DL 10⁻¹⁰–10⁻¹³ g), but has slow sample throughput. ③ Hydride atomization reacts the sample with NaBH₄ to form volatile hydrides that are thermally decomposed in a heated tube. ④ Cold-vapor atomization is used only for Hg: HNO₃ oxidizes organic Hg to Hg²⁺ and SnCl₂ reduces it to volatile Hg⁰ at room temperature.</p>
+  </div>
+
+  <div class="short"><span class="lab">簡答版</span>
+    <p class="zhm"><b>火焰法再現性好但樣品效率與靈敏度差（原子停留 10⁻⁴ s）；電熱石墨爐可測液／漿／固體且靈敏度極高（停留 1 s、偵測極限 10⁻¹⁰–10⁻¹³ g），但缺點是分析通量慢；氫化物法用 NaBH₄ 產生氣態氫化物再加熱分解；冷蒸氣法專用於汞（Hg），依序以 HNO₃ 與 SnCl₂ 轉成室溫氣態 Hg⁰ 直接測吸光。</b></p>
+    <p class="ens">English: Flame AAS is reproducible but insensitive (10⁻⁴ s); electrothermal AAS is highly sensitive (1 s, 10⁻¹⁰–10⁻¹³ g) for liquids/slurries/solids but slow; hydride uses NaBH₄ + heating; cold-vapor is exclusively for Hg (HNO₃ → Hg²⁺ → SnCl₂ → Hg⁰).</p>
+  </div>
+
+  <div class="basics"><h3>從零開始</h3>
+    <p class="step"><b>第 0 步：關鍵對比。</b>火焰 vs 電熱最愛考「為什麼電熱靈敏度高 1000 倍以上？」→ 兩個原因：① 樣品全放進管子沒有 90% 浪費掉；② 原子留在光路裡的時間從 <b>10⁻⁴ 秒</b>拉長到 <b>1 秒</b>！</p>
+    <p class="step"><b>第 1 步：冷蒸氣法反應鏈必背。</b>寫這題只要把 <span class="eq">organic Hg →(HNO₃) Hg²⁺ →(SnCl₂) Hg⁰</span> 寫出來並註明 <b>only for Hg</b>，就是考卷最亮眼的分數點。</p>
+    <div class="mapback"><b>對回考卷寫法：</b>四種方法各抓 2 個關鍵詞：Flame（reproducible / poor 10⁻⁴ s）、Electrothermal（1 s, 10⁻¹⁰–10⁻¹³ g / throughput slow）、Hydride（NaBH₄ + heated tube）、Cold-vapor（only for Hg, HNO₃ → SnCl₂ → Hg⁰）。<br><b>English:</b> Flame = reproducible/poor sensitivity; electrothermal = high sensitivity/slow throughput; hydride = NaBH₄; cold-vapor = only for Hg.</div>
+  </div>
+  <div class="key"><span class="lab">考試關鍵句</span><p>Electrothermal atomization achieves much higher sensitivity than flame atomization (~1 s vs ~10⁻⁴ s residence time) at the cost of slow sample throughput, while cold-vapor atomization (HNO₃ then SnCl₂ to form Hg⁰) is specific to mercury.</p></div>
+  <p class="note">出處：板書 f9–f12（§8-2、§8-3、§8-4）。</p>
+</article>
+
 <!-- ============ 9 ============ -->
 <h2 id="s9">9　原子吸收光譜儀器<small>Atomic absorption instruments</small></h2>
 
@@ -1385,6 +1537,32 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <div class="key"><span class="lab">考試關鍵句</span>
 <p>Atomic absorption instruments use line radiation sources such as hollow cathode lamps (HCL) or electrodeless discharge lamps (EDL).</p>
 <p>In a double-beam AA spectrophotometer, a rotating chopper splits the lamp beam alternately into a reference beam and a sample beam passing through the atomizer, and is synchronized with a lock-in amplifier to compensate for lamp drift and reject flame emission.</p></div>
+
+<article class="q" id="sim-s9">
+  <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§9 AAS 光源與單／雙光束儀器<span class="lv">★★ 懂一個觀念</span></div>
+  <p class="qen">List the two radiation sources used in AAS, and compare single-beam vs double-beam AA instruments. What is the function of synchronizing the chopper with the lock-in amplifier?<span class="src">依板書 f13–f15 整理的高機率構造／原理題</span></p>
+
+  <div class="ans"><span class="lab">考卷寫法</span>
+    <p><b>答：① 光源＝HCL 與 EDL；② 單光束（lamp → atomizer → monochromator → shutter → PMT → readout）；③ 雙光束加 chopper 與 lock-in amplifier 同步→消除燈源漂移與火焰自身發光背景</b></p>
+    <p>① <b>Radiation sources：</b><b>hollow cathode lamp (HCL)</b> 與 <b>electrodeless discharge lamp (EDL)</b>（發出極窄線光譜以配合原子吸收窄線）。</p>
+    <p>② <b>Single-beam：</b><span class="eq">lamp →(I₀)→ atomizer →(I)→ monochromator (grating) → shutter → PMT → readout</span>（構造簡單，但須分開量 I₀ 與 I，易受燈源漂移影響）。</p>
+    <p>③ <b>Double-beam 與同步鎖相：</b>燈光經旋轉扇形鏡 <b>chopper</b> 交替分成「繞過火焰的參考光」與「穿過火焰的樣品光」，合光後進 monochromator 與 PMT，再送到與 chopper <b>synchronized（同步）</b>的 <b>lock-in amplifier</b>。功用：(1) 即時取樣品光／參考光比值，<b>消除燈源強度漂移</b>；(2) 只放大跟 chopper 同頻率的 AC 調變訊號，<b>濾除火焰本身的連續發光背景（DC）</b>。</p>
+    <p class="eng"><b>English:</b> ① AAS uses line sources: hollow cathode lamps (HCL) and electrodeless discharge lamps (EDL). ② A single-beam instrument follows lamp → atomizer → monochromator → shutter → PMT → readout. ③ In a double-beam instrument, a rotating chopper alternates the beam between a reference path and the sample flame, and is synchronized with a lock-in amplifier to compensate for lamp intensity drift and reject continuous background emission from the flame.</p>
+  </div>
+
+  <div class="short"><span class="lab">簡答版</span>
+    <p class="zhm"><b>AAS 使用中空陰極燈（HCL）或無極放電燈（EDL）作為窄線光源。單光束構造簡單但須先後量空白與樣品；雙光束利用旋轉切光器（chopper）交替分出參考光與樣品光，並與鎖相放大器（lock-in amplifier）同步，可同時補償燈源飄移並濾除火焰本身的連續發光背景。</b></p>
+    <p class="ens">English: AAS employs HCL or EDL line sources. Unlike single-beam designs, double-beam AAS uses a rotating chopper synchronized with a lock-in amplifier to alternate reference and sample beams, canceling lamp drift and rejecting flame emission.</p>
+  </div>
+
+  <div class="basics"><h3>從零開始</h3>
+    <p class="step"><b>第 0 步：名詞。</b><b>Chopper（切光器）</b>＝一半鏡面、一半挖空的旋轉圓盤，轉動時像電風扇葉片一樣把光「一閃一閃」切開。<b>Lock-in amplifier（鎖相放大器）</b>＝只聽得見「跟切光器同節拍」的訊號、把其他不閃爍的雜訊全部無視的放大器。</p>
+    <p class="step"><b>第 1 步：生活比喻。</b>在吵雜的夜市（一直發亮的火焰）辨認朋友的訊號：朋友拿手電筒按固定節拍開關（chopper 切出的 AC 光），你戴上只感應這個節拍的耳機（synchronized lock-in amplifier），就能完全忽略夜市持續的背景燈光！</p>
+    <div class="mapback"><b>對回考卷寫法：</b>① 寫 HCL &amp; EDL；② 列出單光束方塊順序；③ 寫出 chopper + synchronized lock-in amplifier 的兩大好處（lamp drift + flame emission）。<br><b>English:</b> Synchronizing the chopper with the lock-in amplifier corrects for lamp drift and rejects continuous flame emission.</div>
+  </div>
+  <div class="key"><span class="lab">考試關鍵句</span><p>Synchronizing the rotating chopper with a lock-in amplifier in double-beam AAS compensates for lamp intensity drift and eliminates continuous background emission from the flame.</p></div>
+  <p class="note">出處：板書 f13–f15（§9-1、§9-2、§9-3）。</p>
+</article>
 
 <!-- ============ 10 ============ -->
 <h2 id="s10">10　原子質譜（AMS）與 ICP-MS<small>Atomic mass spectrometry &amp; ICP-MS</small></h2>
@@ -1550,6 +1728,33 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <div class="key"><span class="lab">考試關鍵句</span>
 <p>Compared to atomic optical methods, atomic mass spectrometry (AMS) offers 3 orders of magnitude lower detection limits (ppm to ppb), simple spectra, and measurable isotopic ratios, at the cost of 2–3× higher instrument price and higher drift.</p>
 <p>An ICP-MS consists of an argon ICP torch (atomization and ionization), a sample cone interface to vacuum, ion lenses, a quadrupole mass analyzer, and an electron multiplier detector.</p></div>
+
+<article class="q" id="sim-s10">
+  <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§10 AMS 優缺點、步驟與 ICP-MS 構造<span class="lv">★★ 懂一個觀念</span></div>
+  <p class="qen">(a) Compare atomic mass spectrometry (AMS) with atomic optical methods (advantages and disadvantages).<br>(b) List the four general steps of AMS and the main structural components of ICP-MS.<span class="src">依 12/16 板書 IMG_6473–6484 整理的高機率簡答／構造題</span></p>
+
+  <div class="ans"><span class="lab">考卷寫法</span>
+    <p><b>答：(a) 優點＝偵測極限低 3 個數量級、譜線簡單、可測同位素比；缺點＝貴 2–3 倍、飄移高、有化學干擾；(b) 四步驟＋ICP-MS 六組件</b></p>
+    <p>① <b>(a) Advantages（AMS 優點）：</b>(1) <b>Detection limit: 3 orders lower (ppm → ppb)</b>；(2) <b>Spectra: simple and easy to interpret</b>；(3) <b>Atomic isotopic ratio: measurable</b>。</p>
+    <p>② <b>(a) Disadvantages（AMS 缺點）：</b>(1) <b>Instrumental cost: 2–3 times higher</b>；(2) <b>Instrumental drift: high</b>；(3) <b>Interference: no spectral interference, but chemical interference exists</b>（照板書原句）。</p>
+    <p>③ <b>(b) Four steps of AMS：</b><b>atomization → ionization</b>（in ICP atomizer）→ <b>separating ions by m/z</b>（in mass analyzer）→ <b>counting ion number or current at each m/z</b>（in transducer）。</p>
+    <p>④ <b>(b) ICP-MS structure：</b>Ar + sample → <b>RF torch (ICP)</b> → <b>sample cone</b>（進真空腔 vacuum）→ <b>ion lenses</b> → <b>quadrupole</b> → <b>electron multiplier</b>。</p>
+    <p class="eng"><b>English:</b> (a) Compared with atomic optical methods, AMS has 3-orders-lower detection limits (ppm to ppb), simple easy-to-interpret spectra, and measurable isotopic ratios; its disadvantages are 2–3× higher cost, high instrumental drift, and chemical interference (with minimal spectral interference). (b) The four steps are atomization, ionization (in ICP), separation by m/z (mass analyzer), and ion/current counting (transducer). An ICP-MS comprises an Ar ICP torch with RF coils, a sample cone into vacuum, ion lenses, a quadrupole mass analyzer, and an electron multiplier.</p>
+  </div>
+
+  <div class="short"><span class="lab">簡答版</span>
+    <p class="zhm"><b>AMS 相比原子光譜有三大優點：偵測極限低 3 個數量級（ppm → ppb）、圖譜簡單易讀、能量測同位素比；三大缺點是價格貴 2–3 倍、儀器飄移高、仍有化學干擾。操作流程依序為霧化→離子化（ICP）→依 m/z 分離（質量分析器）→計數離子或電流（轉換器），ICP-MS 構造由左到右為 RF 電漿火炬→取樣錐（抽真空）→離子透鏡→四極柱→電子倍增管。</b></p>
+    <p class="ens">English: AMS offers 3-order lower detection limits (ppb), simple spectra, and isotopic-ratio capability, but costs 2–3× more, suffers high drift, and has chemical interference. ICP-MS runs atomization/ionization (RF Ar torch) → vacuum sample cone → ion lenses → quadrupole (m/z separation) → electron multiplier (ion counting).</p>
+  </div>
+
+  <div class="basics"><h3>從零開始</h3>
+    <p class="step"><b>第 0 步：為什麼同位素比只有 AMS 能測？</b>同位素的電子排列幾乎完全一樣（光譜幾乎分不開），但中子數不同、質量不同（如 ¹²C vs ¹³C），質譜儀直接秤 m/z 所以一眼分開！</p>
+    <p class="step"><b>第 1 步：ICP-MS 構造口訣。</b>「<b>火炬燒 → 錐口抽真空 → 透鏡聚焦 → 四極柱篩選 → 倍增管放大</b>」，對應英文：torch (ICP) → sample cone (vacuum) → ion lenses → quadrupole → electron multiplier。</p>
+    <div class="mapback"><b>對回考卷寫法：</b>優缺點各背 3 點，構造按左到右 5 個零件畫方塊圖並標紅字名稱即可。<br><b>English:</b> Advantages: 3-order lower DL, simple spectra, isotopic ratios. Components: ICP torch → sample cone → ion lenses → quadrupole → electron multiplier.</div>
+  </div>
+  <div class="key"><span class="lab">考試關鍵句</span><p>AMS achieves ppb-level detection limits (3 orders lower than optical methods), simple spectra, and isotopic ratio measurement, using an ICP torch, vacuum sample cone, ion lenses, quadrupole, and electron multiplier.</p></div>
+  <p class="note">出處：12/16 板書 IMG_6473、6476、6477、6484（§10-1、§10-2、§10-4）。</p>
+</article>
 
 <!-- ============ 11 ============ -->
 <h2 id="s11">11　質量分析器、EMT 與元素分析總結<small>Mass analyzers, EMT &amp; elemental analysis summary</small></h2>
@@ -1808,6 +2013,60 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 <p>Mass resolution is R = m / Δm. The three core vacuum components of a mass spectrometer are the ionization source, mass analyzer, and ion transducer (discrete or continuous dynode EMT).</p>
 <p>In a time-of-flight (TOF) analyzer, v = √(2zV/m) and transit time t = L / √(2V/(m/z)), so lighter ions arrive first. In a magnetic-sector analyzer, balancing mv²/r = Hzv yields m/z = H²r² / 2V.</p>
 <p>Comparing ① Flame AAS, ② graphite AAS, ③ ICP-AES, and ④ ICP-MS: chemical interference dominates in ① and ② while spectral interference dominates in ③; cost ranks ④ &gt; ③ &gt; ② &gt; ①, and speed ranks ④ = ③ &gt; ① &gt; ②.</p></div>
+
+<article class="q" id="sim-s11-tof-mag">
+  <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§11-3～11-4 TOF 與磁扇公式推導<span class="lv">★★★ 需推導</span></div>
+  <p class="qen">(a) Derive the transit time equation for a time-of-flight (TOF) mass analyzer. Which ions reach the detector first?<br>(b) Derive the m/z equation for a magnetic-sector mass analyzer and explain how different m/z ions are scanned.<span class="src">12/16 板書紅字推導重點（並與儀分 Ch7 q15、q17 完全相通）</span></p>
+
+  <div class="ans"><span class="lab">考卷寫法</span>
+    <p><b>答：(a) TOF：<span class="eq">t = L / √(2V/(m/z)) = L√((m/z)/2V)</span>，m/z 越小越先到；(b) 磁扇：<span class="eq">m/z = H²r²/(2V)</span>，固定 r 掃描磁場 H 或電壓 V</b></p>
+    <p>① <b>共同起點（電場加速）：</b>所有離子經加速電壓 V 獲得動能 <span class="eq">K.E. = z·V = ½mv²</span> ⇒ <span class="eq">v = √(2zV/m)</span>。</p>
+    <p>② <b>(a) TOF 飛行時間：</b>離子飛過長度 L 的無電場漂移管（drift tube）：<span class="eq">t = L / v = L / √(2zV/m) = L / √(2V / (m/z))</span>。因 t ∝ √(m/z)，<b>m/z 越小（越輕或帶電越多）速度越快，先抵達偵測器</b>。</p>
+    <p>③ <b>(b) Magnetic-sector 力平衡：</b>進入磁場 H 後，離心力 = 磁場向心力：<span class="eq">mv²/r = Hzv</span> ⇒ <span class="eq">v = Hzr/m</span>。</p>
+    <p>④ <b>消去 v 得磁扇式：</b>將 v 代入 ½mv² = zV ⇒ ½m(H²z²r²/m²) = zV ⇒ <span class="eq">r = (1/H)√(2Vm/z)</span> ⇒ <b><span class="eq">m/z = H²r² / (2V)</span></b>。因為管路半徑 r 固定，掃描磁場 H（或加速電壓 V）即可讓不同 m/z 依序通過狹縫打到 EMT。</p>
+    <p class="eng"><b>English:</b> ① Ions accelerated through voltage V gain kinetic energy K.E. = zV = ½mv², giving v = √(2zV/m). ② (a) In TOF, the transit time through a field-free drift tube of length L is t = L/v = L/√(2V/(m/z)); ions with smaller m/z travel faster and arrive first. ③ (b) In a magnetic-sector analyzer, balancing centrifugal and magnetic forces gives mv²/r = Hzv, so v = Hzr/m. Substituting into ½mv² = zV yields r = (1/H)√(2Vm/z) and m/z = H²r²/(2V). At fixed radius r, scanning H or V brings different m/z ions to the EMT detector.</p>
+  </div>
+
+  <div class="short"><span class="lab">簡答版</span>
+    <p class="zhm"><b>兩種分析器都從離子加速動能 <span class="eq">½mv² = zV</span> 出發，得 <span class="eq">v = √(2zV/m)</span>。TOF 直接代進 <span class="eq">t = L/v</span> 推出 <span class="eq">t = L/√(2V/(m/z))</span>，m/z 越小飛越快先抵達；磁扇則再令離心力等於磁場向心力 <span class="eq">mv²/r = Hzv</span>，消去 v 後推出 <span class="eq">m/z = H²r²/(2V)</span>，固定半徑 r 掃描磁場 H 或電壓 V 即可分離各離子。</b></p>
+    <p class="ens">English: From ½mv² = zV, TOF gives t = L/v = L/√(2V/(m/z)) (lighter ions arrive first). For a magnetic sector, combining mv²/r = Hzv with ½mv² = zV eliminates v to give m/z = H²r²/(2V); scanning H or V at fixed r selects each m/z.</p>
+  </div>
+
+  <div class="basics"><h3>從零開始</h3>
+    <p class="step"><b>第 0 步：記號提醒。</b>板書裡 <b>H</b> = 磁場強度（物理課本常寫 B，意義完全相同），<b>V</b> = 加速電壓，<b>z</b> = 離子電荷，<b>r</b> = 彎曲管路半徑，<b>L</b> = 漂移管長度。</p>
+    <p class="step"><b>第 1 步：生活比喻。</b>① <b>TOF 像起跑線短跑</b>：大家吃同樣一碗能量飯（相同 K.E. = zV），體重輕（m/z 小）的人衝得快、最先衝過終點線 L。② <b>磁扇像高速公路過彎</b>：固定彎道半徑 r，太輕（路徑 A）會往內側撞壁、太重會往外側飛出去，只有剛剛好滿足 <b>m/z = H²r²/2V</b> 的車能完美過彎進終點 EMT！</p>
+    <p class="step"><b>第 2 步：推導防卡關秘訣。</b>考場上只要記住兩條出發點公式：① <b>½mv² = zV</b>、② <b>mv²/r = Hzv</b>。TOF 只用 ① 配 t = L/v；磁扇把 ② 兩邊先消掉一個 v 得 v = Hzr/m，再平方代回 ①，兩行就推出 <b>m/z = H²r²/(2V)</b>！</p>
+    <div class="mapback"><b>對回考卷寫法：</b>先寫 ½mv² = zV → v = √(2zV/m)；(a) 寫 t = L/v 並圈出 m/z；(b) 寫 mv²/r = Hzv → 消 v → 框出 m/z = H²r²/(2V)。<br><b>English:</b> ½mv² = zV → TOF: t = L/√(2V/(m/z)); magnetic sector (+ mv²/r = Hzv) → m/z = H²r²/(2V).</div>
+  </div>
+  <div class="key"><span class="lab">考試關鍵句</span><p>Starting from ½mv² = zV, TOF transit time is t = L/√(2V/(m/z)) (smaller m/z arrives first), and balancing mv²/r = Hzv in a magnetic sector yields m/z = H²r²/(2V).</p></div>
+  <p class="note">出處：12/16 板書 IMG_6489、6491（§11-3、§11-4）；可對照儀分 Ch7 q15、q17。</p>
+</article>
+
+<article class="q" id="sim-s11-sum">
+  <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§11-5 四種元素分析法總比較<span class="lv">★ 記結論</span></div>
+  <p class="qen">Compare the four elemental analysis methods—① Flame AAS, ② graphite AAS, ③ ICP-AES, and ④ ICP-MS—in terms of (a) main interference, (b) instrumental cost, and (c) analysis speed.<span class="src">12/16 壓軸總結板書 IMG_6493，極適合考排序／簡答題</span></p>
+
+  <div class="ans"><span class="lab">考卷寫法</span>
+    <p><b>答：(a) 干擾：chemical → ①, ②；spectral → ③ (AES)　(b) 成本：④ &gt; ③ &gt; ② &gt; ①　(c) 速度：④ = ③ &gt; ① &gt; ②</b></p>
+    <p>① <b>(a) Main interference（主要干擾）：</b><b>chemical interference → ① Flame AAS, ② graphite AAS</b>（火焰／石墨爐溫度較低，樣品基質易形成難解離化合物）；<b>spectral interference → ③ ICP-AES</b>（電漿高溫激發出極多發射譜線容易重疊）。</p>
+    <p>② <b>(b) Instrumental cost（成本高低）：</b><b>④ ICP-MS &gt; ③ ICP-AES &gt; ② graphite AAS &gt; ① Flame AAS</b>（質譜系統＋高真空最貴，火焰 AAS 最便宜）。</p>
+    <p>③ <b>(c) Analysis speed（分析速度）：</b><b>④ ICP-MS = ③ ICP-AES &gt; ① Flame AAS &gt; ② graphite AAS</b>（ICP 可同時測多元素最快；石墨爐每次要經歷乾燥→灰化→原子化→冷卻，速度最慢）。</p>
+    <p class="eng"><b>English:</b> ① Interference: chemical interference dominates in ① Flame AAS and ② graphite AAS, whereas spectral interference dominates in ③ ICP-AES. ② Cost: ④ ICP-MS &gt; ③ ICP-AES &gt; ② graphite AAS &gt; ① Flame AAS. ③ Speed: ④ ICP-MS = ③ ICP-AES &gt; ① Flame AAS &gt; ② graphite AAS (graphite AAS is slowest due to its stepwise heating program).</p>
+  </div>
+
+  <div class="short"><span class="lab">簡答版</span>
+    <p class="zhm"><b>四種元素分析法排序必背：干擾方面，① Flame AAS 與 ② graphite AAS 以化學干擾（chemical）為主，③ ICP-AES 以光譜干擾（spectral）為主；成本由高到低為 <span class="eq">④ &gt; ③ &gt; ② &gt; ①</span>；分析速度由快到慢為 <span class="eq">④ = ③ &gt; ① &gt; ②</span>（石墨爐最慢）。</b></p>
+    <p class="ens">English: Chemical interference dominates in Flame/graphite AAS (①, ②) and spectral interference in ICP-AES (③); cost ranks ④ &gt; ③ &gt; ② &gt; ① and speed ranks ④ = ③ &gt; ① &gt; ②.</p>
+  </div>
+
+  <div class="basics"><h3>從零開始</h3>
+    <p class="step"><b>第 0 步：先記編號順序。</b>由最基本到最高階：① Flame AAS → ② graphite AAS → ③ ICP-AES → ④ ICP-MS。</p>
+    <p class="step"><b>第 1 步：三行口訣秒背。</b>① <b>價格照編號倒過來</b>：④ &gt; ③ &gt; ② &gt; ①（越新越貴）。② <b>速度只有②墊底</b>：ICP 兩兄弟並列最快（④ = ③），再來是火焰 ①，最後是慢慢加熱的石墨爐 ②（④ = ③ &gt; ① &gt; ②）。③ <b>干擾看字尾</b>：AAS（①②）→ chemical；AES（③）→ spectral！</p>
+    <div class="mapback"><b>對回考卷寫法：</b>直接把老師板書的三行結論寫出來，每行補一句原因就無敵。<br><b>English:</b> Interference: chemical (①, ②), spectral (③); cost: ④ &gt; ③ &gt; ② &gt; ①; speed: ④ = ③ &gt; ① &gt; ②.</div>
+  </div>
+  <div class="key"><span class="lab">考試關鍵句</span><p>For ① Flame AAS, ② graphite AAS, ③ ICP-AES, and ④ ICP-MS: chemical interference dominates in ① and ② while spectral interference dominates in ③; cost is ④ &gt; ③ &gt; ② &gt; ①, and speed is ④ = ③ &gt; ① &gt; ②.</p></div>
+  <p class="note">出處：12/16 板書 IMG_6493（§11-5 Summary of elemental analysis）。</p>
+</article>
 
 <!-- ============ 12 ============ -->
 <h2 id="s12">12　藥物傳輸系統（參考書 Ch12＋考古題）<small>Drug delivery systems · Agrawal Ch.12</small></h2>
