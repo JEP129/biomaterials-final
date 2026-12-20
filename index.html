@@ -161,13 +161,23 @@ html:has(#reader[open]){overflow:hidden}
 #reader.large{width:96vw}
 #reader [hidden]{display:none}
 #gn-bar{max-height:45dvh;overflow:auto}
-@media(max-width:600px){
- body{padding-inline:12px}
- .wrap{padding-top:18px}
- h1{font-size:24px;line-height:1.4}
+/* Ink is stored in CSS pixels. Keep the original line breaks across zoom levels. */
+.wrap{container-type:inline-size;text-size-adjust:none;-webkit-text-size-adjust:none}
+.wrap h1{font-size:clamp(26px,4.5cqw,34px)}
+@container (max-width:576px){
+ .wrap h1{font-size:24px;line-height:1.4}
  h2 small,h3 small{display:block;margin:4px 0}
  .fig,article.q,.basics,.ans,.short,.infobox{padding:10px}
  .tbl table{min-width:460px;overflow-wrap:normal}
+}
+@media screen{
+ body .wrap.ink-page{width:var(--page-width);max-width:none;padding-right:0}
+ body.gn-grid .wrap.ink-page{width:calc(var(--page-width) + 150px);padding-right:150px;max-width:none}
+ .paper-view{overflow-x:auto}
+}
+@media(max-width:600px){
+ body{padding-inline:12px}
+ .wrap{padding-top:18px}
  body.gn-grid .wrap{padding-right:0}
  #study,.actions{gap:5px;padding:6px}
  #study :is(button,select),#reader button{padding:8px 6px;font-size:13px}
@@ -188,7 +198,7 @@ html:has(#reader[open]){overflow:hidden}
 <div id="content"></div>
 </dialog>
 
-<div class="wrap">
+<main class="paper-view"><div class="wrap">
 <h1>生醫材料期末考<span class="guide">§1–§13 完整教學筆記 · 點圖可放大</span></h1>
 <p class="sub">11/25–12/16 全部課堂板書（Holler &amp; Nieman <i>Principles of Instrumental Analysis</i>）＋ 參考書 Ch12–13（Agrawal <i>Introduction to Biomaterials</i>）與歷屆期末考古題詳解。</p>
 
@@ -2509,7 +2519,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 <div class="key"><span class="lab">本章總複習關鍵句</span>
 <p>Tissue engineering combines living cells (autologous, allogenic, syngenic, xenogenic; stem cells) with 3D porous biodegradable scaffolds and bioreactors (SF, RWV, HF, DP), while facing three core challenges: vascularization, scaffold scale-up, and controlled growth-factor delivery.</p></div>
 <!-- FINAL:END -->
-</div>
+</div></main>
 
 <script>
 (function(){
@@ -2644,6 +2654,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <button type="button" class="gn-btn gn-full" data-act="pencilOnly" title="防手掌誤觸：只讓 Apple Pencil 書寫，手指專心捲動頁面">🍎 僅筆寫</button>
   <button type="button" class="gn-btn gn-full" data-act="grid" title="切換點陣筆記紙與右側手寫留白">📝 筆記紙</button>
   <button type="button" class="gn-btn gn-full" data-act="theme" title="切換淺色紙張／深色護眼">☀️</button>
+  <button type="button" class="gn-btn gn-full" data-act="align" title="舊筆跡錯位時，將視窗調回當初大小再按此鍵">校正頁寬</button>
   <button type="button" class="gn-btn gn-full" data-act="hide" title="暫時隱藏／顯示所有筆跡">👁️</button>
 
   <span class="gn-sep gn-full"></span>
@@ -2705,7 +2716,20 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
       if(pr.min!==false)bar.classList.add('min');
     }catch(e){}
   }
+  // Preserve a common content width through undo, import and reload.
+  // Legacy strokes have no width, so use the layout in which they first open.
+  function syncPage(){
+    const first=state.strokes[0];
+    if(first&&!first.pageWidth){
+      const style=getComputedStyle(wrap);
+      const width=parseFloat(style.width)-parseFloat(style.paddingRight);
+      for(const stroke of state.strokes)stroke.pageWidth=width;
+    }
+    if(first)wrap.style.setProperty('--page-width',first.pageWidth+'px');
+    wrap.classList.toggle('ink-page',!!first);
+  }
   function saveStrokes(){
+    syncPage();
     try{localStorage.setItem(STORE_KEY,JSON.stringify(state.strokes));}catch(e){toast('儲存空間不足，請先匯出 JSON 備份');}
     cntEl.textContent=state.strokes.length+' 筆';
   }
@@ -2745,7 +2769,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   let dpr=1,vw=0,vh=0,rafId=0;
   function resizeCanvas(){
     dpr=Math.min(window.devicePixelRatio||1,2.5);
-    vw=window.innerWidth;vh=window.innerHeight;
+    vw=document.documentElement.clientWidth;vh=document.documentElement.clientHeight;
     canvas.width=Math.round(vw*dpr);
     canvas.height=Math.round(vh*dpr);
     canvas.style.width=vw+'px';
@@ -2817,9 +2841,19 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 
   let activeStroke=null,activeAnchorRect=null,activePid=null,erasing=false,erasedAny=false,eraPos=null;
 
+  const panes=Array.from(wrap.querySelectorAll('.tbl,.eqblock'));
+  function inkFrame(st,r){
+    const pane=panes[st.pane];
+    if(!pane)return r;
+    const clip=pane.getBoundingClientRect();
+    return {left:r.left+st.scrollX-pane.scrollLeft,top:r.top,clip};
+  }
+
   function render(){
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,vw,vh);
+    const origin=canvas.getBoundingClientRect();
+    ctx.translate(-origin.left,-origin.top);
     if(state.hidden)return;
     // Cache bounding rects of anchors that actually have strokes
     const rectCache=new Map();
@@ -2835,7 +2869,13 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
         if(st.t!==pass)continue;
         const r=getRect(st.a);
         if(r.bottom<-450||r.top>vh+450)continue;
-        drawStroke(st,r.left,r.top);
+        const frame=inkFrame(st,r);
+        if(frame.clip){
+          const {left,top,width,height}=frame.clip;
+          ctx.save();ctx.beginPath();ctx.rect(left,top,width,height);ctx.clip();
+        }
+        drawStroke(st,frame.left,frame.top);
+        if(frame.clip)ctx.restore();
       }
     }
     if(activeStroke&&activeAnchorRect){
@@ -2861,7 +2901,8 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
     let hit=false;
     for(let i=state.strokes.length-1;i>=0;i--){
       const st=state.strokes[i];
-      const r=anchors[Math.min(Math.max(0,st.a),anchors.length-1)].getBoundingClientRect();
+      const r=inkFrame(st,anchors[st.a].getBoundingClientRect());
+      if(r.clip&&(cx<r.clip.left||cx>r.clip.right||cy<r.clip.top||cy>r.clip.bottom))continue;
       if(r.bottom<-200||r.top>vh+200)continue;
       const pts=st.p;
       for(let j=0;j<pts.length;j++){
@@ -2900,7 +2941,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   },{passive:false,capture:true});
 
   function onDown(e){
-    if(!shouldDrawEvent(e))return;
+    if(activePid!==null||!shouldDrawEvent(e))return;
     if(state.hidden){state.hidden=false;syncUI();}
     e.preventDefault();
     activePid=e.pointerId;
@@ -2914,7 +2955,13 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
     const dx=+((e.clientX-activeAnchorRect.left).toFixed(1));
     const dy=+((e.clientY-activeAnchorRect.top).toFixed(1));
     const pr=+((e.pressure||0.5).toFixed(2));
-    activeStroke={a:aIdx,t:state.tool,c:state.color,w:baseWidth(state.tool,state.size),p:[[dx,dy,pr]]};
+    activeStroke={pageWidth:state.strokes[0]?.pageWidth,a:aIdx,t:state.tool,c:state.color,w:baseWidth(state.tool,state.size),p:[[dx,dy,pr]]};
+    const pane=panes.findIndex(el=>{
+      if(el.scrollWidth<=el.clientWidth)return false;
+      const r=el.getBoundingClientRect();
+      return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+    });
+    if(pane>=0)Object.assign(activeStroke,{pane,scrollX:panes[pane].scrollLeft});
     scheduleRender();
   }
 
@@ -2956,7 +3003,11 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   window.addEventListener('pointermove',onMove,{passive:false});
   window.addEventListener('pointerup',onUp);
   window.addEventListener('pointercancel',onUp);
-  window.addEventListener('scroll',scheduleRender,{passive:true});
+  window.addEventListener('scroll',scheduleRender,{passive:true,capture:true});
+  window.visualViewport?.addEventListener('resize',scheduleRender);
+  window.visualViewport?.addEventListener('scroll',scheduleRender);
+  document.fonts.ready.then(scheduleRender);
+  new ResizeObserver(scheduleRender).observe(wrap);
   window.addEventListener('resize',resizeCanvas);
 
   function syncUI(){
@@ -3017,6 +3068,14 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
       return;
     }
     if(act==='grid'){state.grid=!state.grid;savePrefs();syncUI();resizeCanvas();toast(state.grid?'已開啟筆記點陣紙與留白':'已恢復精簡版面');return;}
+    if(act==='align'){
+      if(!state.strokes.length){toast('寫下第一筆時會自動記住頁寬');return;}
+      if(!confirm('請先將視窗調回原本書寫時的大小。要用目前視窗重新設定所有筆跡的頁寬嗎？可按復原還原。'))return;
+      pushUndo();
+      wrap.classList.remove('ink-page');
+      for(const st of state.strokes)delete st.pageWidth;
+      saveStrokes();syncUI();toast('已重新記住頁寬');return;
+    }
     if(act==='hide'){state.hidden=!state.hidden;syncUI();toast(state.hidden?'已暫時隱藏手寫筆記':'已顯示手寫筆記');return;}
     if(act==='theme'){
       const isDark=state.theme==='dark'||(!state.theme&&window.matchMedia('(prefers-color-scheme:dark)').matches);
@@ -3054,7 +3113,9 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
       try{
         const obj=JSON.parse(rd.result);
         const arr=Array.isArray(obj)?obj:obj.strokes;
-        if(!Array.isArray(arr))throw new Error();
+        if(!Array.isArray(arr)||arr.some(st=>!st||!Number.isInteger(st.a)||!anchors[st.a]||
+          !Array.isArray(st.p)||st.p.some(pt=>!Array.isArray(pt)||!Number.isFinite(pt[0])||!Number.isFinite(pt[1]))||
+          (st.pageWidth!=null&&(!Number.isFinite(st.pageWidth)||st.pageWidth<=0||st.pageWidth>960))))throw new Error();
         pushUndo();state.strokes=arr;saveStrokes();syncUI();
         toast('已匯入 '+arr.length+' 筆筆記');
       }catch(err){toast('匯入失敗：檔案格式不正確');}
@@ -3072,6 +3133,8 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 
   loadAll();
   syncUI();
+  if(state.strokes.length&&!state.strokes[0].pageWidth)saveStrokes();
+  else syncPage();
   resizeCanvas();
 })();
 </script>
