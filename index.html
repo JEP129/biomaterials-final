@@ -184,6 +184,27 @@ html:has(#reader[open]){overflow:hidden}
  #content{padding:10px}
 }
 @media print{#study,#reader{display:none}.fig,.ans,.short{break-inside:avoid}}
+.plain{border:1px solid var(--rule);border-left:4px solid var(--teach);border-radius:10px;background:var(--sheet);padding:14px 16px;margin:14px 0;line-height:1.75;font-size:15px}
+.plain strong,.plain summary{color:var(--teach);font-weight:700}
+.plain dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:5px 16px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+.plain dl div{display:flex;gap:9px;align-items:baseline;font-size:14px}
+.plain dt{flex:none;font-weight:600;color:var(--blue)}
+.plain dd{margin:0;color:var(--zh)}
+.plain sub{line-height:0}
+.worked table{font-variant-numeric:tabular-nums}
+.worked :is(th,td){padding:6px 3px;text-align:center}
+.worked details{background:var(--teach-soft);padding:9px;border-radius:8px}
+.worked summary{cursor:pointer}
+#reader .plain{margin:12px 0}
+#gn-bar{touch-action:manipulation;transform-origin:bottom center}
+#gn-bar.min{transform-origin:bottom right}
+#gn-bar [data-tool="era"]{min-width:76px}
+@media(pointer:coarse){#gn-bar [data-tool]{min-height:40px}}
+.help-key,#content summary{font:600 14px var(--body);border:1px solid var(--teach);border-radius:7px;background:var(--teach-soft);padding:5px 9px;cursor:pointer;color:var(--teach)}
+.help-key{margin-left:auto}
+#content details{margin-top:10px}
+#gn-bar{overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+#gn-bar [data-tool="era"].on{background:var(--red-soft);border-color:var(--red);color:var(--red)}
 </style>
 </head>
 <body>
@@ -273,6 +294,7 @@ html:has(#reader[open]){overflow:hidden}
 <!-- ============ 1 ============ -->
 <!-- ============ 1 ============ -->
 <h2 id="s1">1　分析化學分類與儀器組成<small>Classification &amp; components of instrumental analysis</small></h2>
+<aside class="plain" id="hint-275"><strong>樣品進去，儀器最後報的是什麼？</strong><p>定性問「裡面有誰」，定量問「有多少」。拿含鐵的水來說，先找鐵會吸收的那條光，再看光被吸收多少。儀器只給讀數，還要用已知濃度的水樣做對照，才能換算含鐵量。</p><dl><div><dt>analyte</dt><dd>想量的成分，例如鐵</dd></div><div><dt>sample</dt><dd>整份水樣</dd></div><div><dt>matrix</dt><dd>水樣中其餘成分</dd></div><div><dt>response</dt><dd>儀器讀值</dd></div></dl></aside>
 
 <h3>1-1　古典方法 vs 儀器方法</h3>
 <p>課本：<i>Principles of Instrumental Analysis</i>，作者 Holler and Nieman，Chapter 1 Introduction。板書先把分析化學（analytical chemistry）分成兩大類。</p>
@@ -385,6 +407,7 @@ html:has(#reader[open]){overflow:hidden}
    CV = s/x̄ × 100% = RSD × 100%
 4. variance
    s²</div>
+<aside class="plain" id="hint-387"><strong>連量五次，數字散不散？</strong><p>先算平均。每次讀數減平均，有正有負，直接加會抵消，所以先平方再加。用同一批資料估了平均值，五個差值中只剩四個能自由變動，所以除以 4。最後開根號，單位就回到原讀數。</p><dl><div><dt>N</dt><dd>總次數</dd></div><div><dt>i</dt><dd>第幾次，從 1 到 N</dd></div><div><dt>x<sub>i</sub></dt><dd>第 i 次讀數</dd></div><div><dt>x̄</dt><dd>所有讀數的平均</dd></div><div><dt>Σ</dt><dd>把指定各項加起來</dd></div><div><dt>²、√</dt><dd>平方、開平方根</dd></div><div><dt>s²</dt><dd>樣本變異數</dd></div><div><dt>s</dt><dd>樣本標準差</dd></div><div><dt>RSD</dt><dd>s 除以平均值</dd></div><div><dt>CV</dt><dd>本頁把 RSD 寫成百分比</dd></div></dl></aside>
 <p><b>代入小數字看看</b><span class="sup">補充</span>：同一個樣品量 5 次，讀數 10.2、10.4、10.1、10.3、10.0。</p>
 <div class="tbl"><table>
   <tr><th>步驟</th><th>算式</th><th>結果</th></tr>
@@ -427,6 +450,7 @@ html:has(#reader[open]){overflow:hidden}
 <div class="eqblock">E<sub>a</sub> = E<sub>r</sub> + E<sub>s</sub>
 E<sub>r</sub> = random error 隨機誤差
 E<sub>s</sub> = systematic (determinate) error 系統誤差，又稱可決定誤差</div>
+<aside class="plain" id="hint-429"><strong>每次都量到 103，真值卻是 100</strong><p>讀數很集中，代表精密度好。但每次都多 3，重測十次取平均還是 103。要找出固定偏差的原因。</p><dl><div><dt>E<sub>a</sub></dt><dd>整體誤差，這裡保留正負</dd></div><div><dt>E<sub>r</sub></dt><dd>r 是 random，隨機起伏</dd></div><div><dt>E<sub>s</sub></dt><dd>s 是 systematic，固定方向的偏差</dd></div><div><dt>a、r、s</dt><dd>下標是分類標籤</dd></div></dl></aside>
 <div class="tbl"><table>
   <tr><th></th><th>random error<span class="zh">隨機誤差</span></th><th>systematic error<span class="zh">系統誤差</span></th></tr>
   <tr><td>符號</td><td>E<sub>r</sub></td><td>E<sub>s</sub></td></tr>
@@ -461,7 +485,8 @@ E<sub>s</sub> = systematic (determinate) error 系統誤差，又稱可決定誤
   s<sub>bl</sub> = standard deviation of the blank 空白的標準差
 
 detection limit：c<sub>m</sub> = (S<sub>m</sub> − S̄<sub>bl</sub>) / m        m = slope 校正曲線的斜率</div>
-<p>把 S<sub>m</sub> 代入，分子就是 k·s<sub>bl</sub>，所以 c<sub>m</sub> = k·s<sub>bl</sub> / m。意思是：把「最小可辨訊號」除以斜率，換回濃度。<span class="sup">補充</span></p>
+<aside class="plain" id="hint-463"><strong>空白也會跳動，跳多少才算有測到？</strong><p>假設空白平均 5、標準差 2，題目給 k 為 3。讀數至少要到 5＋3×2＝11。若每 1 ppm 增加 3 格，扣掉背景後是 6 格，所以最低可辨濃度為 6÷3＝2 ppm。</p><dl><div><dt>S</dt><dd>大寫，訊號</dd></div><div><dt>s</dt><dd>小寫，標準差</dd></div><div><dt>bl</dt><dd>blank，空白</dd></div><div><dt>S̄<sub>bl</sub></dt><dd>空白訊號平均</dd></div><div><dt>s<sub>bl</sub></dt><dd>空白的標準差</dd></div><div><dt>k</dt><dd>門檻取幾倍標準差</dd></div><div><dt>S<sub>m</sub></dt><dd>最低可辨訊號</dd></div><div><dt>c<sub>m</sub></dt><dd>最低可辨濃度</dd></div><div><dt>下標 m</dt><dd>minimum，最低</dd></div><div><dt>單獨的 m</dt><dd>校正線斜率</dd></div></dl></aside>
+<p>把 S<sub>m</sub> 代入，分子就是 k·s<sub>bl</sub>，所以 c<sub>m</sub> = k·s<sub>bl</sub> / m。意思是：把「最小可辨訊號扣掉空白平均後的差值」除以斜率，換回濃度。<span class="sup">補充</span></p>
 <p>k 通常取 3（IUPAC 的常用建議）。<span class="sup">補充</span>板書沒有給 k 的數值。</p>
 
 <h3>2-(e)　動態範圍 dynamic range</h3>
@@ -482,6 +507,7 @@ detection limit：c<sub>m</sub> = (S<sub>m</sub> − S̄<sub>bl</sub>) / m      
   <p class="cap">動態範圍 = 從能定量的最低濃度，到訊號開始偏離直線的最高濃度。LOQ（limit of quantitation 定量極限）與 LOL（limit of linearity 線性極限）是常見名稱。<span class="sup">補充</span></p>
 </div>
 <p>板書：<b>dynamic range</b> ⇒ useful range of an analytical method.（動態範圍 ⇒ 一個分析方法的有用範圍。）在這個範圍內，訊號和濃度成正比，可以直接用校正曲線讀濃度。<span class="sup">補充</span></p>
+<aside class="plain" id="hint-484"><strong>看到、量準、還能用直線，是三件事</strong><p>從低濃度往上看，先能辨別有沒有，再能可靠地報出數字。繼續加濃，訊號可能開始彎，此時就不能沿原直線硬算。</p><dl><div><dt>LOD</dt><dd>偵測極限</dd></div><div><dt>LOQ</dt><dd>定量極限</dd></div><div><dt>LOL</dt><dd>線性上限</dd></div><div><dt>ppm</dt><dd>百萬分之一</dd></div></dl></aside>
 <p>下一節的例題用一組真實的數據，示範怎麼從曲線看出動態範圍的上限。</p>
 
 <div class="key"><span class="lab">考試關鍵句</span>
@@ -543,6 +569,7 @@ detection limit：c<sub>m</sub> = (S<sub>m</sub> − S̄<sub>bl</sub>) / m      
 <p>校正曲線（calibration curve，又叫 working curve）：先配幾瓶已知濃度 C 的標準溶液，測出儀器訊號 S（response），畫成 S 對 C 的圖。未知樣品量到 S，就能從線上讀回 C。板書的數據表（blank 加四個濃度）和圖都是這個意思。</p>
 <div class="eqblock">S = m·C + S<sub>bl</sub>
 m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線在 y 軸上的截距</div>
+<aside class="plain" id="hint-545"><strong>外標法先問「每加 1 ppm，讀數多幾格？」</strong><p>空白就有 5 格，樣品讀到 1000 格，真正多出 995 格。每 1 ppm 約多 19 格，所以 995÷19 約為 52.4 ppm。校正題用實測空白 5 做估算，只用 0 到 100 ppm 的四點一起擬合得到的截距 10.2 是另一個估計值。</p><dl><div><dt>S</dt><dd>儀器訊號</dd></div><div><dt>C</dt><dd>濃度，橫軸</dd></div><div><dt>m</dt><dd>斜率，訊號格數／ppm</dd></div><div><dt>S<sub>bl</sub></dt><dd>沒有待測物時的讀數，bl 指空白</dd></div><div><dt>ppm</dt><dd>稀水溶液中約為 mg/L</dd></div></dl></aside>
 <p>斜率 m 越大，濃度差一點訊號就差很多，方法越靈敏。<span class="sup">補充</span></p>
 
 <!-- example card -->
@@ -617,9 +644,25 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <p class="note">出處：板書 09。</p>
 </article>
 
-<h3>3-2　標準添加法（standard addition method）：降低基質效應</h3>
-<p>基質效應（matrix effect）：樣品裡其他成分（基質，matrix）會讓分析物的訊號變大或變小。<span class="sup">補充</span>就像同一個人說話，在安靜教室和吵鬧夜市聽起來音量不一樣。用純溶液畫的校正曲線，量不出這種差別，讀出的濃度就不準。</p>
-<p>板書的做法：不要另外配純標準溶液，而是把標準溶液直接加進樣品裡（spiking）。標準品和分析物待在同一個基質，受到一樣的影響。</p>
+<h3 id="standard-addition">3-2　標準添加法（standard addition method）：降低基質效應</h3>
+<aside class="plain worked" id="standard-demo">
+<strong>想知道果汁裡原本有多少糖，為什麼還要加糖？</strong>
+<p>假設儀器在糖水裡和果汁裡，對同樣多的糖會給出不同讀數。直接拿糖水的刻度去量果汁，就可能估錯。那就用同一批果汁做實驗，先看<b>加進已知量的糖，讀數會增加多少</b>，再倒推原本有多少。</p>
+<p><b>先認下標</b>　C 看濃度，V 看體積。右下角的 x 指原樣，s 指標準液，t 指最後總量。V<sub>s</sub> C<sub>s</sub> 就是「加幾毫升 × 每毫升有幾毫克」。</p>
+<strong>① 分三杯，只有加的糖量不同</strong>
+<p>教學假設值。每杯取 V<sub>x</sub>＝10 mL 果汁。標準糖液濃度 C<sub>s</sub>＝5 mg/mL。加完標準液後各自補水到 V<sub>t</sub>＝20 mL。讀數 S 已扣除背景。</p>
+<table><thead><tr><th>杯子</th><th>標準液 V<sub>s</sub></th><th>補水</th><th>訊號 S</th></tr></thead><tbody><tr><td>甲</td><td>0 mL</td><td>10 mL</td><td>20 格</td></tr><tr><td>乙</td><td>1 mL</td><td>9 mL</td><td>30 格</td></tr><tr><td>丙</td><td>2 mL</td><td>8 mL</td><td>40 格</td></tr></tbody></table>
+<p>每杯總量都一樣，果汁也都占一半。甲杯雖然沒加標準液，裡面還有果汁，所以<b>甲杯不是空白</b>。</p>
+<strong>② 從甲、乙兩杯讀出刻度</strong>
+<p>多加 1 mL 標準液，讀數從 20 變 30。這多出的 10 格就是斜率 m＝10 格/mL。丙杯再多 10 格，和這個刻度一致。沒加時的 20 格就是截距 b。</p>
+<strong>③ 把原本的 20 格換回糖量</strong>
+<p>20 格 ÷ 每毫升 10 格 ＝ <b>相當於 2 mL 標準液</b>。每毫升有 5 mg 糖，所以甲杯原本有 2×5＝10 mg 糖。</p>
+<p>這 10 mg 都來自原先取的 10 mL 果汁。原汁濃度 <b>C<sub>x</sub>＝10 mg ÷ 10 mL＝1 mg/mL</b>。如果除以 20 mL，得到的 0.5 mg/mL 是加水後甲杯的濃度。</p>
+<details><summary>換你算　若三杯讀數改成 30、40、50 格呢？</summary><p>每多加 1 mL 仍多 10 格。原本 30 格相當於 3 mL 標準液，含糖 3×5＝15 mg。除以原汁 10 mL，答案是 1.5 mg/mL。橫軸截距為 −3 mL。</p></details>
+<p class="zh">這套算法假設訊號在線性範圍內、背景已扣除，而且原有與加入的待測物受到相同影響。若每杯最後體積不同，就不能直接套用下方的直線式。</p>
+</aside>
+<p><b>基質效應（matrix effect）</b>就是果汁裡其他成分改變了儀器對糖的反應。上面三杯用同樣的果汁做刻度，能降低這種影響。</p>
+<p><b>標準添加（spiking）</b>就是把已知濃度的標準液加到原樣裡。下面看老師的圖時，橫軸每往右一步，想成多加 1 mL。縱軸往上多少，就是多量到幾格。</p>
 <div class="fig">
   <svg viewBox="0 0 650 120" role="img" aria-label="標準添加法流程：標準溶液加入樣品，量儀器訊號，畫校正曲線 S = m Vs + b">
     <rect class="s-blue" x="5" y="25" width="130" height="62" rx="8"/>
@@ -637,40 +680,49 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   </svg>
   <p class="cap">流程：把標準溶液分次加進同一種樣品 → 量每瓶的訊號 S → 以 S 對加入體積 Vs 作圖，得直線 S = m·Vs + b。</p>
 </div>
-<p>各符號：Vs = 加入的標準溶液體積；Cs = 標準溶液濃度；Vx = 樣品體積；Cx = 樣品裡未知的濃度；Vt = 混合後總體積；k = 比例常數（訊號對濃度的靈敏度）。<span class="sup">補充</span>每瓶要稀釋到同一個 Vt，m 和 b 才是固定的。<span class="sup">補充</span></p>
+<p>各符號：V<sub>s</sub> = 加入的標準溶液體積；C<sub>s</sub> = 標準溶液濃度；V<sub>x</sub> = 樣品體積；C<sub>x</sub> = 樣品裡未知的濃度；V<sub>t</sub> = 混合後總體積；k = 比例常數（訊號對濃度的靈敏度）。<span class="sup">補充</span>每瓶要稀釋到同一個 V<sub>t</sub>，m 和 b 才是固定的。<span class="sup">補充</span></p>
 
 <h4 style="font:600 15px var(--body);margin:16px 0 4px">推導（照板書）</h4>
 <div class="eqblock">① 訊號 = 標準貢獻 + 樣品貢獻
-   S = k·VsCs/Vt (standard) + k·VxCx/Vt (sample)
+   S = k·V<sub>s</sub>C<sub>s</sub>/V<sub>t</sub> (standard) + k·V<sub>x</sub>C<sub>x</sub>/V<sub>t</sub> (sample)
 
-② 實驗畫出直線 S = m·Vs + b，對照 ① 的係數：
-   m = k·Cs/Vt
-   b = k·VxCx/Vt
+② 實驗畫出直線 S = m·V<sub>s</sub> + b，對照 ① 的係數：
+   m = k·C<sub>s</sub>/V<sub>t</sub>
+   b = k·V<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>
 
-③ 兩式相除，k 和 Vt 消掉：
-   b/m = VxCx/Cs
-   ⇒ Cx = b·Cs/(m·Vx)</div>
+③ 兩式相除，k 和 V<sub>t</sub> 消掉：
+   b/m = V<sub>x</sub>C<sub>x</sub>/C<sub>s</sub>
+   ⇒ C<sub>x</sub> = b·C<sub>s</sub>/(m·V<sub>x</sub>)</div>
+<aside class="plain" id="hint-652"><strong>把長式子拆成「原本就有」和「後來才加」</strong><p>先看 V×C，體積乘濃度就是待測物的量。兩份量加起來，除以最後總體積，才是儀器看到的濃度。再乘 k 變讀數。只有 V<sub>s</sub> 每瓶在變，跟著它一起乘的那串就是斜率，剩下固定的就是截距。</p><dl><div><dt>V<sub>x</sub>、C<sub>x</sub></dt><dd>原樣取幾 mL、原樣濃度</dd></div><div><dt>V<sub>s</sub>、C<sub>s</sub></dt><dd>標準液加幾 mL、標準液濃度</dd></div><div><dt>V<sub>t</sub></dt><dd>t 指 total，每瓶定容後的總體積</dd></div><div><dt>k</dt><dd>每單位濃度換成幾格訊號</dd></div><div><dt>S</dt><dd>扣背景後的訊號</dd></div><div><dt>m</dt><dd>每多加 1 mL 標準液增加幾格</dd></div><div><dt>b</dt><dd>原樣在定容後貢獻幾格</dd></div></dl></aside>
 <div class="fig">
-  <svg viewBox="0 0 400 230" style="max-width:460px" role="img" aria-label="標準添加法的直線往左外插到 S = 0，與 x 軸交在負的 Vs 值，標為 (Vs)0">
-    <path class="s-mut" d="M60 185H385M200 185V20"/>
-    <text x="206" y="18" class="m">S</text><text x="380" y="204" class="m" text-anchor="end">Vs</text>
-    <path class="s-ok" d="M200 125L370 23"/>
-    <path class="s-ok dash" d="M200 125L100 185"/>
-    <circle class="atom" cx="200" cy="125" r="3.5"/><circle class="atom" cx="240" cy="101" r="3.5"/>
-    <circle class="atom" cx="280" cy="77" r="3.5"/><circle class="atom" cx="320" cy="53" r="3.5"/><circle class="atom" cx="360" cy="29" r="3.5"/>
-    <circle cx="100" cy="185" r="4.5" style="fill:var(--red)"/>
-    <text x="190" y="118" class="b" text-anchor="end">b</text>
-    <text x="210" y="148" class="sm m">Vs = 0（只有樣品）</text>
-    <text x="100" y="206" class="r" text-anchor="middle">(Vs)₀（負值）</text>
-    <text x="64" y="170" class="sm m">S = 0</text>
+  <svg viewBox="0 0 400 230" style="max-width:460px" role="img" aria-label="甲乙丙三杯分別加 0、1、2 mL，訊號依序為 20、30、40 格。延長到訊號為零時，橫軸是 −2 mL。">
+    <path class="s-mut" d="M24 185H388M195 185V28"/>
+    <text x="195" y="18" class="m" text-anchor="middle">訊號 S（格）</text>
+    <text x="384" y="222" class="m" text-anchor="end">標準液體積 Vₛ（mL）</text>
+    <path class="s-mut dash" opacity=".55" d="M195 89H260V185M195 57H325V185"/>
+    <path class="s-ok" d="M195 121L325 57"/>
+    <path class="s-ok dash" d="M195 121L65 185"/>
+    <circle class="atom" cx="195" cy="121" r="4"/><circle class="atom" cx="260" cy="89" r="4"/><circle class="atom" cx="325" cy="57" r="4"/>
+    <circle cx="65" cy="185" r="4.5" style="fill:var(--red)"/>
+    <g text-anchor="middle">
+      <text x="195" y="202">0</text><text x="260" y="202">1</text><text x="325" y="202">2</text>
+      <text x="65" y="205" class="r">−2</text>
+      <text x="66" y="166" class="r">S = 0</text>
+    </g>
+    <g text-anchor="end"><text x="184" y="61">40</text><text x="184" y="93">30</text><text x="184" y="119" class="b">b = 20</text></g>
+    <text x="207" y="139" class="b">甲（沒加標準液）</text>
+    <text x="270" y="105" class="b">乙</text><text x="336" y="61" class="b">丙</text>
+    <text x="24" y="76" class="m">虛線是倒推</text>
+    <text x="24" y="96" class="m">實線連接三杯讀數</text>
   </svg>
-  <p class="cap">直線往左延長到 S = 0，與 x 軸相交的點就是 (Vs)₀。它在負的一側，長度正好對應樣品裡本來就有的分析物量。</p>
+  <p class="cap">甲杯在縱軸的 20 格。沿虛線往左，每退 1 mL 就少 10 格，退 2 mL 到達橫軸。紅點是 (V<sub>s</sub>)₀＝−2 mL。</p>
 </div>
 <div class="eqblock">S = 0 時（直線外插到 x 軸）：
-   k·VsCs/Vt + k·VxCx/Vt = 0
-   ⇒ Cx = −(Vs)₀·Cs/Vx  #
-（(Vs)₀ 是負值，所以前面的負號讓 Cx 為正）</div>
-<p>兩種寫法是同一個結果：S = 0 時 (Vs)₀ = −b/m，代回去得 Cx = (b/m)·Cs/Vx = b·Cs/(m·Vx)。<span class="sup">補充</span></p>
+   k·V<sub>s</sub>C<sub>s</sub>/V<sub>t</sub> + k·V<sub>x</sub>C<sub>x</sub>/V<sub>t</sub> = 0
+   ⇒ C<sub>x</sub> = −(V<sub>s</sub>)₀·C<sub>s</sub>/V<sub>x</sub>
+（(V<sub>s</sub>)₀ 是負值，所以前面的負號讓 C<sub>x</sub> 為正）</div>
+<aside class="plain" id="hint-672"><strong>兩個零，先看哪個軸是零</strong><p>直線 S＝10V<sub>s</sub>＋20。令 V<sub>s</sub>＝0，讀到 S＝20，這瓶有樣品。反過來令 S＝0，解出 V<sub>s</sub>＝−2 mL，意思是往左退 2 mL 才回到零。用這段長度算原樣含量，不用真的抽掉液體。</p><dl><div><dt>(V<sub>s</sub>)₀</dt><dd>訊號為零時的橫軸讀值，帶負號</dd></div><div><dt>−(V<sub>s</sub>)₀</dt><dd>b÷m，等效標準液體積</dd></div><div><dt>C<sub>s</sub></dt><dd>標準液濃度</dd></div><div><dt>V<sub>x</sub></dt><dd>原樣取用體積</dd></div><div><dt>C<sub>x</sub></dt><dd>原樣濃度，等效體積乘 C<sub>s</sub> 再除以 V<sub>x</sub></dd></div></dl></aside>
+<p>兩種寫法是同一個結果：S = 0 時 (V<sub>s</sub>)₀ = −b/m，代回去得 C<sub>x</sub> = (b/m)·C<sub>s</sub>/V<sub>x</sub> = b·C<sub>s</sub>/(m·V<sub>x</sub>)。<span class="sup">補充</span></p>
 
 <div class="key"><span class="lab">考試關鍵句</span>
 <p>A calibration (working) curve plots the response S against known concentrations; within the linear range S = mC + S<sub>bl</sub>, and an unknown is read from the line. The standard addition method spikes the standard solution into the sample itself to reduce the matrix effect: the plot S = mV<sub>s</sub> + b gives C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>), which equals −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub>, where the line extrapolated to S = 0 meets the V<sub>s</sub> axis.</p></div>
@@ -680,7 +732,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <p class="qen">(a) Please carefully describe external standard method. (10%)<br>(b) Please carefully describe standard addition method. (10%)<span class="src">儀分考卷一原題，直接對應本節板書 09–11（校正曲線＋標準添加法推導）</span></p>
 
   <div class="ans"><span class="lab">考卷寫法</span>
-    <p><b>答：(a) 外部標準法＝用獨立標準品做校正曲線 S = mC + S<sub>bl</sub>；(b) 標準添加法＝把標準品直接加進樣品消除基質效應，求 C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub></b></p>
+    <p><b>答：(a) 外部標準法＝用獨立標準品做校正曲線 S = mC + S<sub>bl</sub>；(b) 標準添加法＝把標準品直接加進樣品降低基質效應，求 C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub></b></p>
     <p>① <b>(a) External standard method（外部標準法／calibration curve）：</b>配製一系列已知濃度的標準溶液（含 blank），測其儀器響應 S，畫出 S vs C 校正曲線，在線性動態範圍（dynamic range）內滿足 <span class="eq">S = mC + S<sub>bl</sub></span>；量未知樣品的 S 後代入線性式反求濃度。缺點：若樣品基質（matrix）與標準品不同，會有基質效應誤差。</p>
     <p>② <b>(b) Standard addition method（標準添加法）：</b>目的＝<b>reduce matrix effect（降低基質效應）</b>。取等體積樣品（V<sub>x</sub>, C<sub>x</sub>），分別添加（spiking）不同體積 V<sub>s</sub> 的已知標準液（C<sub>s</sub>）並定容至 V<sub>t</sub>，測響應 <span class="eq">S = k(V<sub>s</sub>C<sub>s</sub>/V<sub>t</sub>) + k(V<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>) = mV<sub>s</sub> + b</span>。</p>
     <p>③ <b>求未知濃度 C<sub>x</sub>（兩式等價）：</b>由斜率 <span class="eq">m = kC<sub>s</sub>/V<sub>t</sub></span> 與截距 <span class="eq">b = kV<sub>x</sub>C<sub>x</sub>/V<sub>t</sub></span> 相除得 <span class="eq">C<sub>x</sub> = b·C<sub>s</sub>/(m·V<sub>x</sub>)</span>；或把直線外插至 S = 0 交橫軸於負值 (V<sub>s</sub>)<sub>0</sub>，得 <span class="eq">C<sub>x</sub> = −(V<sub>s</sub>)<sub>0</sub>·C<sub>s</sub>/V<sub>x</sub></span>。</p>
@@ -688,15 +740,15 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   </div>
 
   <div class="short"><span class="lab">簡答版</span>
-    <p class="zhm"><b>外部標準法是用獨立配製的標準溶液畫出校正曲線 <span class="eq">S = mC + S<sub>bl</sub></span> 再代入樣品訊號求濃度，但無法修正基質效應；標準添加法則是將已知標準液直接添加（spiking）進樣品中量測，使標準品與待測物處於相同基質以消除基質效應，由 <span class="eq">S = mV<sub>s</sub> + b</span> 推出 <span class="eq">C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub></span>。</b></p>
+    <p class="zhm"><b>外部標準法是用獨立配製的標準溶液畫出校正曲線 <span class="eq">S = mC + S<sub>bl</sub></span> 再代入樣品訊號求濃度，但無法修正基質效應；標準添加法則是將已知標準液直接添加（spiking）進樣品中量測，使標準品與待測物處於相同基質以降低基質效應，由 <span class="eq">S = mV<sub>s</sub> + b</span> 推出 <span class="eq">C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub></span>。</b></p>
     <p class="ens">English: The external standard method uses separate standards to build S = mC + S<sub>bl</sub> but suffers from matrix effects. The standard addition method spikes known standards directly into the sample to match the matrix and determines C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub>.</p>
   </div>
 
   <div class="basics"><h3>從零開始</h3>
     <p class="step"><b>第 0 步：名詞。</b><b>Matrix effect（基質效應）</b>＝樣品裡除了待測物以外的雜質（鹽、蛋白質、溶劑）干擾訊號，讓同樣濃度在純水和在樣品裡量出的讀數不一樣。<b>Spiking（添加）</b>＝把已知濃度的標準液直接滴進樣品裡混勻。</p>
-    <p class="step"><b>第 1 步：生活比喻。</b>你想秤一顆蘋果（C<sub>x</sub>），但體重計踩在不同地毯上讀數會偏（基質效應）：① 外部標準法＝在磁磚地上放法碼校正體重計，再拿去地毯上秤蘋果（會偏！）；② 標準添加法＝把體重計一直放在同一塊地毯上，蘋果不拿開，依序往上加 100 g、200 g 法碼看讀數斜率，就能消掉地毯誤差。</p>
-    <p class="step"><b>第 2 步：推導記法。</b>總訊號 S = 標準貢獻 + 樣品貢獻 = k(V<sub>s</sub>C<sub>s</sub>/V<sub>t</sub>) + k(V<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>)。把 V<sub>s</sub> 當橫軸 x，前面係數就是斜率 m = kC<sub>s</sub>/V<sub>t</sub>，常數項就是截距 b = kV<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>；兩式一除 k 和 V<sub>t</sub> 全部消掉，馬上得到 <b>C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>)</b>。</p>
-    <div class="mapback"><b>對回考卷寫法：</b>(a) 寫出配標準品畫 S = mC + S<sub>bl</sub> 與線性範圍；(b) 寫出目的（reduce matrix effect）、spiking 步驟、畫一張往負 x 軸外插的簡圖，並把兩行推導寫完。<br><b>English:</b> Standard addition spikes known standards into the sample to eliminate matrix effects, giving C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub>.</div>
+    <p class="step"><b>第 1 步　先說兩種方法差在哪。</b>外標法用另外配好的溶液做刻度。標添法把同一份原樣分成幾杯，每杯加不同量的標準液，再補到相同總體積。這樣就能在樣品自己的環境裡量出刻度。</p>
+    <p class="step"><b>第 2 步　把單位寫出來。</b>截距 b 是沒加標準液時的訊號（格）。斜率 m 是每多加 1 mL 增加的訊號（格/mL）。所以 b÷m 得到等效標準液體積（mL）。乘標準液濃度 C<sub>s</sub> 得到原有的量，再除原樣體積 V<sub>x</sub>，就得到原樣濃度 C<sub>x</sub>。</p>
+    <div class="mapback"><b>對回考卷寫法：</b>(a) 寫出配標準品畫 S = mC + S<sub>bl</sub> 與線性範圍；(b) 寫出目的（reduce matrix effect）、spiking 步驟、畫一張往負 x 軸外插的簡圖，並把兩行推導寫完。<br><b>English:</b> Standard addition spikes known standards into the sample to reduce matrix effects, giving C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub>.</div>
   </div>
 
   <p class="advlab">進階解說（看懂上面再讀）</p>
@@ -743,6 +795,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <li>可見光（visible）只佔一小段，約 400–780 nm<span class="sup">補充</span>；紫外線（UV）在它的短波長一側，紅外線（IR）在長波長一側。</li>
   <li>Å（埃，angstrom）是 4-2 表用的長度單位：1 Å = 0.1 nm = 10⁻¹⁰ m<span class="sup">補充</span>。</li>
 </ul>
+<aside class="plain" id="hint-745"><strong>一個光子能帶多少能量？</strong><p>波長縮短一半，頻率變兩倍，單個光子的能量也變兩倍。看到題目問「哪一個能量較大」，先比較波長就好。</p><dl><div><dt>E</dt><dd>每個光子的能量</dd></div><div><dt>h</dt><dd>普朗克常數</dd></div><div><dt>c</dt><dd>真空光速</dd></div><div><dt>λ</dt><dd>波長，讀 lambda</dd></div><div><dt>ν</dt><dd>頻率，讀 nu</dd></div><div><dt>nm</dt><dd>10⁻⁹ m</dd></div><div><dt>Å</dt><dd>10⁻¹⁰ m</dd></div><div><dt>μm</dt><dd>10⁻⁶ m</dd></div></dl></aside>
 
 <h3>4-2　常見的電磁輻射光譜方法：Common spectroscopic methods based on electromagnetic radiation</h3>
 <div class="tbl"><table>
@@ -805,6 +858,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <div class="eqblock">y = A sin(ωt + φ)
 φ = 0　：y = A sin ωt
 φ = π/2：y = A sin(ωt + π/2) = A cos ωt</div>
+<aside class="plain" id="hint-807"><strong>把波想成一個上下移動的點</strong><p>A 決定能到多高，ω 決定跑多快，φ 決定按下碼表時從哪裡開始。代入 t＝0 試試，φ＝0 時在中線，φ＝π/2 時已經在最高點。</p><dl><div><dt>y</dt><dd>當下位移</dd></div><div><dt>A</dt><dd>振幅</dd></div><div><dt>sin、cos</dt><dd>正弦、餘弦</dd></div><div><dt>ω</dt><dd>角頻率，每秒轉幾弧度</dd></div><div><dt>t</dt><dd>經過時間</dd></div><div><dt>φ</dt><dd>初相位</dd></div><div><dt>π</dt><dd>半圈對應的弧度</dd></div><div><dt>A₁、A₂</dt><dd>第 1、2 道波的振幅</dd></div><div><dt>|A₁ − A₂|</dt><dd>兩個振幅相減後取絕對值</dd></div></dl></aside>
 <div class="tbl"><table>
   <tr><th>Symbol<span class="zh">符號</span></th><th>Name<span class="zh">名稱</span></th><th>Meaning<span class="zh">意義</span></th></tr>
   <tr><td>A</td><td>amplitude<span class="zh">振幅</span></td><td>波峰離中線（0）的高度；越大，波越強。</td></tr>
@@ -887,6 +941,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 </table></div>
 
 <h3>6-2　Bragg 定律：下層多走的路 = 2d sinθ</h3>
+<aside class="plain" id="hint-889"><strong>哪兩段路要加？</strong><p>下層光線進去多走 SQ，出來多走 QT。兩段各長 d sinθ，加起來正好是整數個波長時，波峰對波峰。差半個波長的奇數倍時，波峰對波谷，等振幅才會完全抵消。</p><dl><div><dt>S、Q、T</dt><dd>圖上的位置，SQ 和 QT 是線段</dd></div><div><dt>d<sub>hkl</sub></dt><dd>相鄰 (hkl) 晶面的垂直距離</dd></div><div><dt>h、k、l</dt><dd>三個晶面指數</dd></div><div><dt>a、b、c</dt><dd>晶胞三條邊長</dd></div><div><dt>θ</dt><dd>光線與晶面的夾角</dd></div><div><dt>2θ</dt><dd>入射方向與繞射方向的夾角</dd></div><div><dt>n</dt><dd>繞射級數，一階取 1</dd></div><div><dt>λ</dt><dd>入射波長</dd></div><div><dt>d₂₂₀</dt><dd>把 h、k、l 依序換成 2、2、0，分母為 √8</dd></div><div><dt>BCC</dt><dd>體心立方晶格</dd></div><div><dt>sin⁻¹</dt><dd>由正弦值反查角度，計算機用 DEG 度數模式</dd></div></dl></aside>
 <div class="fig">
   <svg viewBox="0 -8 520 268" role="img" aria-label="兩層原子面反射 X 光，下層光多走 SQ 加 QT">
     <text x="20" y="20" class="b">X-ray</text>
@@ -907,7 +962,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <p class="cap">從上層原子 P 對光 2 畫垂線到 S、T。直角三角形 PSQ 的斜邊是 d，θ 的對邊 SQ = d sinθ；QT 同理。</p>
 </div>
 <div class="eqblock">建設性：nλ = SQ + QT = d·sinθ + d·sinθ = <b>2d<sub>hkl</sub>·sinθ</b>
-破壞性：nλ ≠ SQ + QT
+兩波完全抵消需等振幅且路徑差為半波長的奇數倍
 立方晶（cubic, a = b = c）：d<sub>hkl</sub> = a / √(h² + k² + l²)</div>
 
 <div class="key"><span class="lab">考試關鍵句</span>
@@ -982,6 +1037,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <h2 id="s7">7　輻射的量子性質、吸收與放光<small>Quantum-mechanical properties of radiation</small></h2>
 
 <p>這節對應課本 Ch6：光不只像波（第 5、6 節），也像一顆一顆帶能量的粒子「光子（photon）」，能量是 <span class="eq">E = hν</span>。<span class="sup">補充</span>板書依序整理三個現象：① 光電效應、② 輻射吸收、③ 輻射放光。</p>
+<aside class="plain" id="hint-984"><strong>把亮度和單顆光子的能量分開看</strong><p>每個電子要拿到足夠能量才能離開材料。固定頻率時，把光調亮會送來更多光子，但每顆能量一樣。若每顆都不夠，在這裡的單光子模型中就打不出電子。</p><dl><div><dt>h</dt><dd>普朗克常數</dd></div><div><dt>ν</dt><dd>光的頻率</dd></div><div><dt>hν</dt><dd>單一光子能量</dd></div><div><dt>e⁻</dt><dd>電子，負號表示負電</dd></div><div><dt>work function</dt><dd>電子離開表面所需的最低能量</dd></div><div><dt>∝</dt><dd>其他條件固定時成正比</dd></div></dl></aside>
 
 <h3>7-1　① 光電效應 photoelectric effect</h3>
 <div class="fig">
@@ -1027,6 +1083,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 </ul>
 
 <h3>7-2　② 輻射吸收 absorption of radiation（回答筆記上的「emision?」）</h3>
+<aside class="plain" id="hint-1029"><strong>吸收看往上跳，放光看往下跳</strong><p>只看兩層相差多少。往上跳需要吸收能量，往下跳若放出光子，光子帶走這段能量差。間隔越大，對應波長越短。</p><dl><div><dt>ε₁、ε₂</dt><dd>圖中的低、高能階</dd></div><div><dt>ΔE</dt><dd>高能量減低能量</dd></div><div><dt>hν</dt><dd>光子能量</dd></div><div><dt>h</dt><dd>普朗克常數</dd></div><div><dt>ν</dt><dd>頻率</dd></div><div><dt>λ</dt><dd>波長</dd></div><div><dt>ε₀</dt><dd>基態能量。放光圖從 ε₁ 降到 ε₀</dd></div><div><dt>Eₑ、Eᵥ、Eᵣ</dt><dd>電子、振動、轉動能量的簡寫</dd></div></dl></aside>
 <div class="fig">
   <svg viewBox="0 0 580 210" role="img" aria-label="基態 ε1 與激發態 ε2 能階圖：吸收光子從 ε1 跳到 ε2，放光則是從 ε2 掉回 ε1 放出 hν">
     <defs>
@@ -1122,6 +1179,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <p class="cap">原子只有電子能階 → 光譜是少數幾條尖銳窄線（能量大的躍遷 II 在短波長）。分子多了振動與轉動能階 → 許多緊密細線疊成連續寬帶。</p>
 </div>
 <div class="eqblock">E = E<sub>electron</sub> + E<sub>vibration</sub> + E<sub>rotation</sub></div>
+<aside class="plain" id="hint-1124"><strong>同一次電子跳躍，為什麼分子能吸收好幾種波長？</strong><p>分子還能振動、轉動。同一大層裡有很多小層，可走的路多，許多靠近的吸收線就擠成一條帶。</p><dl><div><dt>E₀</dt><dd>基態能量</dd></div><div><dt>E₁、E₂</dt><dd>較高能階</dd></div><div><dt>I、II</dt><dd>圖中兩種跳法</dd></div><div><dt>E</dt><dd>分子能量</dd></div><div><dt>electron、vibration、rotation</dt><dd>下標依次指電子、振動、轉動的能量</dd></div></dl></aside>
 <ul>
   <li><b>為什麼 (II) 在短波長？</b>因為 <span class="eq">E = hc/λ</span>，躍遷 (II) 從 E₀ → E₂ 的能量差比 (I) E₀ → E₁ 大，所以波長 λ 較短。<span class="sup">補充</span></li>
   <li><b>板書圈起 vibration 旁寫：</b><span class="eq">IR, Raman</span>（紅外光譜與拉曼光譜看的都是分子的振動能階）。</li>
@@ -1129,6 +1187,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 </ul>
 
 <h3>7-4　(d) 磁場誘導的吸收：NMR</h3>
+<aside class="plain" id="hint-1131"><strong>NMR 的 400 在說什麼？</strong><p>外加磁場使自旋能階分開。射頻光子的能量剛好等於兩層的差，才會發生共振。400 MHz 指這台儀器上氫核的共振頻率。</p><dl><div><dt>NMR</dt><dd>核磁共振</dd></div><div><dt>¹H</dt><dd>質量數為 1 的氫</dd></div><div><dt>ΔE</dt><dd>能階差</dd></div><div><dt>ν</dt><dd>共振頻率</dd></div><div><dt>MHz</dt><dd>每秒一百萬次</dd></div><div><dt>ESR</dt><dd>電子自旋共振</dd></div><div><dt>B₀</dt><dd>外加的靜磁場，0 標示主磁場</dd></div></dl></aside>
 <div class="fig">
   <svg viewBox="0 0 540 140" role="img" aria-label="外加磁場使原子核自旋能階分裂出能階差 ΔE，吸收無線電波即為核磁共振 NMR">
     <defs><marker id="ar7n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker></defs>
@@ -1203,6 +1262,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <p>板書開頭列出兩種原子光譜：<b>atomic absorption spectrometry (AAS)</b>（原子吸收光譜）與 <b>atomic fluorescence spectrometry (AFS)</b>（原子螢光光譜；板書簡寫 fluorence）。要做原子光譜，第一步都必須先把樣品打散成氣態「自由原子（free atoms）」，這個步驟叫<b>霧化／原子化（atomization）</b>。<span class="sup">補充</span>板書介紹四種霧化技術：① 火焰、② 電熱（石墨爐）、③ 氫化物、④ 冷蒸氣。</p>
 
 <h3>8-1　① 火焰霧化：火焰種類與結構</h3>
+<aside class="plain" id="hint-1205"><strong>火焰哪一段吸光最強？</strong><p>先要把樣品變成自由原子，接著還要看原子會不會又跟氧結合。沿火焰往上看，哪裡待測元素的自由基態原子最多，哪裡通常吸光最強。</p><dl><div><dt>AAS</dt><dd>原子吸收光譜法</dd></div><div><dt>A</dt><dd>吸光度</dd></div><div><dt>Mg</dt><dd>鎂</dd></div><div><dt>Ag</dt><dd>銀</dd></div><div><dt>Cr</dt><dd>鉻</dd></div><div><dt>cm</dt><dd>公分</dd></div><div><dt>C₂H₂</dt><dd>乙炔，兩個碳、兩個氫</dd></div><div><dt>N₂O、O₂、H₂</dt><dd>一氧化二氮、氧氣、氫氣。右下數字是原子個數</dd></div></dl></aside>
 <p><b>(a) Flame type 火焰種類</b>（燃料 fuel ＋ 助燃劑 oxidant 決定溫度）：</p>
 <div class="tbl"><table>
   <tr><th>Fuel<span class="zh">燃料</span></th><th>Oxidant<span class="zh">助燃劑</span></th><th>Temp (°C) 板書數值</th><th>備註<span class="sup">補充</span></th></tr>
@@ -1329,8 +1389,10 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <li><b>(f) sample efficiency（樣品效率）：</b><b>poor</b>（差；約 90% 以上的大液滴在霧化室直接流進廢液桶<span class="sup">補充</span>）。</li>
   <li><b>(g) sensitivity（靈敏度）：</b><b>poor（10⁻⁴ s）</b>（原子飛過火焰只停留約 10⁻⁴ 秒，吸光時間極短）。</li>
 </ul>
+<aside class="plain" id="hint-1331"><strong>火焰為什麼做得又長又窄？</strong><p>讓光沿長邊穿過，途中遇到更多能吸光的原子。在公式適用範圍內，濃度一樣、光程加倍，吸光度也加倍。</p><dl><div><dt>A</dt><dd>吸光度</dd></div><div><dt>ε</dt><dd>該波長的莫耳吸光係數</dd></div><div><dt>b</dt><dd>光穿過樣品的距離</dd></div><div><dt>c</dt><dd>吸光物種濃度</dd></div><div><dt>10⁻⁴ s</dt><dd>萬分之一秒</dd></div></dl></aside>
 
 <h3>8-3　② 電熱霧化 electrothermal atomization（石墨爐）</h3>
+<aside class="plain" id="hint-1333"><strong>石墨爐的尖峰怎麼讀？</strong><p>一次放入一小份樣品，加熱後在短時間產生大量自由原子。等原子離開，訊號就降回去。看左圖的加熱過程，再看右圖的峰高怎麼隨濃度變化。</p><dl><div><dt>t</dt><dd>時間</dd></div><div><dt>A</dt><dd>吸光度</dd></div><div><dt>H</dt><dd>峰高</dd></div><div><dt>I</dt><dd>光強</dd></div><div><dt>conc.</dt><dd>濃度</dd></div><div><dt>standard</dt><dd>已知濃度的標準液</dd></div></dl></aside>
 <div class="fig figrow">
   <div>
     <svg viewBox="0 0 320 190" role="img" aria-label="電熱霧化器石墨管：樣品放在管內，光束穿過管子進分光光度計，有內部氣流與外部保護氣流">
@@ -1450,6 +1512,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <li><b>③ Hydride atomization（氫化物霧化）：</b>將樣品加入還原劑 <span class="eq">NaBH₄</span>，在錐形瓶中產生揮發性氫化物（適合 As、Sb、Sn、Se、Bi、Pb 等元素<span class="sup">補充</span>），以惰性氣體帶入加熱管（Burner head）分解成自由原子後測吸光。</li>
   <li><b>④ Cold-vapor atomization（冷蒸氣霧化）：</b><b>only for Hg</b>（唯一在室溫就有足夠蒸氣壓的金屬<span class="sup">補充</span>）。步驟：<span class="eq">organic Hg compounds —(HNO₃ 氧化)→ Hg²⁺ —(SnCl₂ 還原)→ Hg⁰</span>，由惰性氣體吹入室溫吸收管，以 HCL 光源量測後送到 transducer。</li>
 </ul>
+<aside class="plain" id="hint-1452"><strong>上標看電荷，下標數原子</strong><p>Hg²⁺ 得到兩個電子變成 Hg⁰，這個 0 表示電中性。SnCl₂ 的 2 寫在右下，表示一個化學式單位有兩個氯。</p><dl><div><dt>Hg</dt><dd>汞</dd></div><div><dt>HNO₃</dt><dd>硝酸</dd></div><div><dt>SnCl₂</dt><dd>氯化亞錫</dd></div><div><dt>NaBH₄</dt><dd>硼氫化鈉</dd></div><div><dt>HCl</dt><dd>鹽酸</dd></div><div><dt>hν</dt><dd>入射光子的能量</dd></div></dl></aside>
 
 <div class="key"><span class="lab">考試關鍵句</span>
 <p>In flame atomization, the interzonal region is rich in free atoms and is most commonly used, whereas the secondary combustion zone is rich in molecular oxides. Flame atomizers give reproducible behavior but have poor sample efficiency and poor sensitivity (residence time ~10⁻⁴ s).</p>
@@ -1524,6 +1587,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 </table></div>
 
 <h3>9-2　② 分光光度計：(a) 單光束 single-beam instrument</h3>
+<aside class="plain" id="hint-1526"><strong>光走一趟，剩下多少？</strong><p>光先穿過原子，再挑出要看的波長，最後把光轉成電訊號。原子吸收越多，穿出的光越少。例如果原先 100 格只剩 10 格，透過率為 0.1，吸光度為 1。</p><dl><div><dt>I₀</dt><dd>入射光強，0 指通過樣品前</dd></div><div><dt>I</dt><dd>透射光強</dd></div><div><dt>T</dt><dd>透過率 I/I₀</dd></div><div><dt>A</dt><dd>吸光度 log₁₀(I₀/I)</dd></div><div><dt>PMT</dt><dd>光電倍增管</dd></div><div><dt>HCL</dt><dd>中空陰極燈</dd></div><div><dt>EDL</dt><dd>無電極放電燈</dd></div></dl></aside>
 <div class="fig">
   <svg viewBox="0 0 650 155" role="img" aria-label="單光束原子吸收光譜儀流程：燈源發出 I0 經過霧化器成為 I，進入含光柵的單光器、快門、光電倍增管 PMT 到讀出裝置">
     <defs><marker id="ar9" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>
@@ -1562,6 +1626,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 </div>
 
 <h3>9-3　(b) 雙光束 double-beam instrument</h3>
+<aside class="plain" id="hint-1564"><strong>多一條參考光路有什麼用？</strong><p>假設燈突然暗一半，樣品光和參考光都減半，相除後的比例沒變。若只有樣品吸收變強，樣品光才會相對變弱。</p><dl><div><dt>I₀</dt><dd>參考光強</dd></div><div><dt>I</dt><dd>樣品光強</dd></div><div><dt>I/I₀</dt><dd>剩下的光所占比例</dd></div><div><dt>chopper</dt><dd>切換兩條光路的切光器</dd></div><div><dt>PMT</dt><dd>光電倍增管</dd></div></dl></aside>
 <div class="fig">
   <svg viewBox="0 0 650 245" role="img" aria-label="雙光束原子吸收光譜儀：光源經旋轉切光器 chopper 交替分為上方參考光與下方樣品光，合光後進單光器與 PMT，再送到與 chopper 同步的鎖相放大器">
     <defs>
@@ -1678,6 +1743,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 </table></div>
 
 <h3>10-2　(II) ① 原子質譜的四個步驟</h3>
+<aside class="plain" id="hint-1680"><strong>先把原子變成帶電粒子，再分開數</strong><p>霧滴先去掉溶劑，接著產生原子，再讓原子帶電。電場和磁場能改變帶電粒子的運動，後面的分析器就能按質荷比分開它們。</p><dl><div><dt>AMS</dt><dd>本課指原子質譜</dd></div><div><dt>ICP</dt><dd>感應耦合電漿</dd></div><div><dt>MS</dt><dd>質譜</dd></div><div><dt>Ar</dt><dd>氬</dd></div><div><dt>RF</dt><dd>射頻</dd></div><div><dt>m/z</dt><dd>離子質量除以電荷數</dd></div></dl></aside>
 <div class="fig">
   <svg viewBox="0 0 650 150" role="img" aria-label="原子質譜四步驟：樣品在 ICP 霧化器內完成霧化與離子化，再由質量分析器依質荷比 m/z 分離，最後由轉換器計數離子或電流">
     <defs><marker id="ar10" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>
@@ -1712,7 +1778,8 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <div class="eqblock">定義：¹²₆C = 12 amu  ⇒  1 mole ¹²₆C = 12.000 g
 ∴ 1 amu = 1 Da = (1/12) × (一顆中性 ¹²₆C 原子的質量)
   = (1/12) × [ (12 g ¹²₆C / mole ¹²₆C) / (6.0221 × 10²³ atoms / mole ¹²₆C) ]
-  = 1.66054 × 10⁻²⁴ g/atom = <b>1.66054 × 10⁻²⁷ kg / atom ¹²₆C</b></div>
+  = 1.66054 × 10⁻²⁴ g/atom = <b>1.66054 × 10⁻²⁷ kg（1 Da）</b></div>
+<aside class="plain" id="hint-1715"><strong>¹²₆C 和 ¹²CH₄ 的數字怎麼念？</strong><p>左上看哪種同位素，左下看有幾個質子，右下數原子。¹²CH₄ 是一個碳 12 配四個氫。把一顆碳 12 的質量分成十二份，每份就是 1 Da。</p><dl><div><dt>¹²</dt><dd>質量數，質子數加中子數</dd></div><div><dt>₆</dt><dd>原子序，質子數</dd></div><div><dt>₄</dt><dd>氫原子個數</dd></div><div><dt>Da、amu</dt><dd>本題的原子質量單位</dd></div><div><dt>mol</dt><dd>莫耳</dd></div><div><dt>g、kg</dt><dd>克、公斤</dd></div></dl></aside>
 <p>注意單位換算：分子寫 12 g 算出來是 1.66054 × 10⁻²⁴ g，再乘 10⁻³ 換成 kg 就是板書紅字的 <span class="eq">1.66054 × 10⁻²⁷ kg</span>。<span class="sup">補充</span></p>
 
 <!-- Teacher's worked example card -->
@@ -1755,7 +1822,8 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 </article>
 
 <p><b>(b) Chemical atomic weight or average atomic weight（化學／平均原子量）：</b>週期表上查到的值，是把所有同位素依「自然豐度（fraction abundance）」加權平均：</p>
-<div class="eqblock">A = Σ<sub>i=1</sub><sup>n</sup> A<sub>n</sub> P<sub>n</sub>     （A<sub>n</sub> = atomic mass in amu；P<sub>n</sub> = fraction abundances，總和 = 1 或 100%）</div>
+<div class="eqblock">A = Σ<sub>i=1</sub><sup>n</sup> A<sub>i</sub> P<sub>i</sub>     （A<sub>i</sub> = atomic mass in amu；P<sub>i</sub> = fraction abundances，總和 = 1 或 100%）</div>
+<aside class="plain" id="hint-1758"><strong>哪種同位素多，平均就靠近誰</strong><p>假設兩種質量為 10 和 11，分別占 80% 和 20%。算 10×0.8＋11×0.2＝10.2。用小數時兩個比例加起來要等於 1。</p><dl><div><dt>A</dt><dd>加權平均質量</dd></div><div><dt>Σ</dt><dd>全部加起來</dd></div><div><dt>i</dt><dd>目前算到第幾種</dd></div><div><dt>n</dt><dd>共有幾種同位素</dd></div><div><dt>A<sub>i</sub></dt><dd>第 i 種的質量</dd></div><div><dt>P<sub>i</sub></dt><dd>第 i 種所占比例</dd></div></dl></aside>
 <p>板書紅字舉例說明總和為 100%：¹²C = 99%、¹³C = 0.8%、¹⁴C = 0.2% → 合計 100%（實際自然界約為 ¹²C ≈ 98.9%、¹³C ≈ 1.1%、¹⁴C 極微量<span class="sup">補充</span>）。</p>
 
 <h3>10-4　AMS 的類型與 ICP-MS 構造</h3>
@@ -1856,6 +1924,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <p>板書定義：<b>ion resolution</b> = the ion separation power for a mass define（把兩個質量很接近的離子峰分開的能力）。</p>
 <div class="eqblock">R = m / Δm
 m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可分辨峰的質量差）</div>
+<aside class="plain" id="hint-1858"><strong>兩座峰靠得越近，儀器就要越能分</strong><p>先算兩峰差多少，再拿峰的位置除以這個差。100 附近兩峰差 0.1，需要 100÷0.1＝1000。差縮小成 0.01，要求就高十倍。</p><dl><div><dt>R</dt><dd>解析能力，無單位</dd></div><div><dt>m</dt><dd>選來計算的峰位置</dd></div><div><dt>Δ</dt><dd>兩個數的差</dd></div><div><dt>Δm</dt><dd>兩峰可分辨的最小間隔</dd></div><div><dt>m/z</dt><dd>質荷比</dd></div></dl></aside>
 
 <article class="q" id="ex-res">
   <div class="qtag">例題（12/16 板書）<span class="lv">★ 記結論</span></div>
@@ -1891,6 +1960,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 </article>
 
 <h3>11-2　(b) 質譜儀的基本組成與 ③ 離子轉換器（EMT）</h3>
+<aside class="plain" id="hint-1893"><strong>離子只有一點點，怎麼讀出電訊號？</strong><p>離子撞出電子，電子再去撞下一段表面，每次撞擊都能產生更多電子。分立式用一片片電極，連續式讓電子沿管壁一路撞。</p><dl><div><dt>EMT</dt><dd>電子倍增管</dd></div><div><dt>dynode</dt><dd>受撞擊後放出次級電子的電極</dd></div><div><dt>vacuum</dt><dd>真空，減少飛行途中碰撞</dd></div></dl></aside>
 <div class="fig">
   <svg viewBox="0 0 650 155" role="img" aria-label="質譜儀基本組成：進樣系統進入真空腔內的離子化、質量分析器與離子轉換器，輸出至訊號處理器繪出 I 對 m/z 質譜圖">
     <defs><marker id="ar11" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>
@@ -2029,11 +2099,12 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
       <text x="188" y="136" text-anchor="middle" class="sm m">把連續離子束「橫向脈衝」推進漂移管</text>
     </svg>
   </div>
-  <p class="cap">所有離子吃下相同加速電壓 V（相同動能），飛進無電場的漂移管（長度 L）：越輕（m/z 越小）跑越快，先抵達 ion-transducer（板書寫 ion-transduer）。</p>
+  <p class="cap">所有離子吃下相同加速電壓 V（電荷量相同時，動能才相同），飛進無電場的漂移管（長度 L）：越輕（m/z 越小）跑越快，先抵達 ion-transducer（板書寫 ion-transduer）。</p>
 </div>
 <div class="eqblock">① 加速獲得動能：K.E. = z · V = ½ m v²   ⇒   v = √(2 z V / m)
 ② 飛過長度 L 的漂移管時間（transit time）：
    <b>t = L / v = L / √( 2V / (m/z) ) = L · √( (m/z) / 2V )</b></div>
+<aside class="plain" id="hint-2036"><strong>TOF 就是計時。路一樣長，誰先到？</strong><p>先用電壓算速度，再用路程除以速度。固定電壓和路長，質荷比變成 4 倍，時間只變 2 倍，因為它在根號內。只有電荷量相同時，才可以直接比誰比較輕。</p><dl><div><dt>K.E.</dt><dd>動能</dd></div><div><dt>m</dt><dd>離子質量</dd></div><div><dt>V</dt><dd>加速電壓</dd></div><div><dt>v</dt><dd>速度，小寫</dd></div><div><dt>L</dt><dd>漂移管長度</dd></div><div><dt>t</dt><dd>飛行時間</dd></div><div><dt>z</dt><dd>電荷數，板書的 zV 省略 e</dd></div><div><dt>e</dt><dd>基本電荷量，完整動能寫 zeV</dd></div><div><dt>m/z</dt><dd>質荷比</dd></div><div><dt>V<sub>applied</sub></dt><dd>外加的加速電壓，applied 指施加的</dd></div></dl></aside>
 <p>核心結論：<b>m/z 越小 → v 越大 → 飛行時間 t 越短</b>，因此靠抵達偵測器的時間差就能分出不同 m/z。（註：嚴格物理單位寫 <span class="eq">K.E. = zeV</span>，板書照課本習慣把電子電量 e 併入電荷 z 寫成 <span class="eq">z·V</span>。<span class="sup">補充</span>）</p>
 
 <h3>11-4　(c) 磁扇質量分析器 magnetic-sector mass analyzer</h3>
@@ -2081,6 +2152,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 ② 磁場力平衡：離心力 mv² / r = 向心力 H z v   ⇒   v = H z r / m
 ③ 把 ①② 相等（消去 v）：
    r = (1 / H) · √(2 V m / z)   ⇒   <b>m / z = H² r² / (2V)</b></div>
+<aside class="plain" id="hint-2083"><strong>磁扇看轉彎。誰剛好彎進出口？</strong><p>磁力讓速度方向改變，提供轉彎所需的向心力。先把兩式裡的速度消掉。出口和電壓固定，磁場調成兩倍，能通過的質荷比變四倍。</p><dl><div><dt>H</dt><dd>板書用來表示磁場的符號，這裡對應 B</dd></div><div><dt>r</dt><dd>轉彎半徑</dd></div><div><dt>V</dt><dd>加速電壓</dd></div><div><dt>v</dt><dd>速度</dd></div><div><dt>m</dt><dd>離子質量</dd></div><div><dt>z</dt><dd>電荷數，板書省略基本電荷 e</dd></div><div><dt>m/z</dt><dd>質荷比</dd></div></dl></aside>
 <ul>
   <li><b>為什麼可以掃描不同 m/z？</b>管子半徑 <span class="eq">r</span> 是固定的；改變磁場強度 <span class="eq">H</span>（課本亦常寫 <span class="eq">B</span><span class="sup">補充</span>）或加速電壓 <span class="eq">V</span>，就能讓不同 m/z 的離子依序彎進 EMT 偵測器。</li>
   <li><b>板書紅字 A vs B：</b>當「離心力 = 向心力」（A = B）時離子沿中心軌道抵達 EMT；若離子太輕、向心力過大（彎太急，路徑 A）就會撞到內壁出局。<span class="sup">補充</span></li>
@@ -2099,6 +2171,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 • interference：chemical → ①, ②（AAS）；spectral → ③（AES）
 • cost（成本）：<b>④ &gt; ③ &gt; ② &gt; ①</b>
 • speed（速度）：<b>④ = ③ &gt; ① &gt; ②</b></div>
+<aside class="plain" id="hint-2101"><strong>先看最後量的是什麼</strong><p>吸收法看燈光少了多少，發射法看樣品自己發出哪些光，質譜則看收到哪些離子。石墨爐要逐次加熱，所以表中速度較慢。</p><dl><div><dt>①</dt><dd>火焰 AAS，原子吸收</dd></div><div><dt>②</dt><dd>石墨爐 AAS，原子吸收</dd></div><div><dt>③</dt><dd>ICP-AES，電漿原子發射</dd></div><div><dt>④</dt><dd>ICP-MS，電漿質譜</dd></div><div><dt>＞</dt><dd>左邊比右邊貴或快，依該列而定</dd></div></dl></aside>
 
 <div class="key"><span class="lab">考試關鍵句</span>
 <p>Mass resolution is R = m / Δm. The three core vacuum components of a mass spectrometer are the ionization source, mass analyzer, and ion transducer (discrete or continuous dynode EMT).</p>
@@ -2164,7 +2237,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 
 <p>本章對應參考書（<i>Introduction to Biomaterials</i>, Agrawal 等著）<b>Chapter 12: Drug delivery systems</b>（p.321–340）。資料夾中的 <b>110-1 與 111-1 期末考卷共有 4 題直接出自本章</b>，以下把觀念整理與這 4 題歷屆考古題詳解整合在一起。</p>
 
-<h3>12-1　治療指數與四種藥物釋放曲線（Figure 12.1）</h3>
+<h3>12-1　治療窗與四種藥物釋放曲線（Figure 12.1）</h3>
 <div class="fig">
   <svg viewBox="0 0 645 295" role="img" aria-label="課本圖 12.1 四種血漿藥物濃度對時間曲線：單劑量、定期多劑量、控制釋放、持續釋放，標示毒性濃度與最低有效濃度">
     <!-- (a) Single dose -->
@@ -2192,7 +2265,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
       <path class="s-red dash" d="M36 46H268"/><text x="272" y="49" class="r sm">Toxic</text>
       <path class="s-ok dash" d="M36 86H268"/><text x="272" y="89" style="fill:var(--teach)" class="sm">Min. eff.</text>
       <path class="s-ok" d="M36 116C48 76 62 66 84 66H258"/>
-      <text x="166" y="60" text-anchor="middle" style="fill:var(--teach)" class="sm">平穩維持在治療指數內</text>
+      <text x="166" y="60" text-anchor="middle" style="fill:var(--teach)" class="sm">平穩維持在治療窗內</text>
       <text x="156" y="132" text-anchor="middle" class="sm m">Time（zero-order release）</text>
     </g>
     <!-- (d) Sustained release -->
@@ -2205,30 +2278,31 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
       <text x="156" y="132" text-anchor="middle" class="sm m">Time（延長有效時間後緩降）</text>
     </g>
   </svg>
-  <p class="cap">血漿藥物濃度必須高於最低有效濃度（minimum effective level）、低於毒性濃度（toxic level），這兩條線之間就叫治療指數（therapeutic index）。</p>
+  <p class="cap">血漿藥物濃度必須高於最低有效濃度（minimum effective level）、低於毒性濃度（toxic level），這兩條線之間就叫治療窗（therapeutic window）。</p>
 </div>
+<aside class="plain" id="hint-2209"><strong>看兩條線，再看曲線待在中間多久</strong><p>下線是開始有效的濃度，上線是毒性門檻。線太低、太高都不理想。比較圖形時先看超線沒有，再看維持多久。兩線之間叫治療窗。課堂若用 therapeutic index 指這一帶，注意藥理學的治療指數通常指劑量的比值。</p><dl><div><dt>橫軸 t</dt><dd>時間</dd></div><div><dt>縱軸 C</dt><dd>血漿藥物濃度</dd></div><div><dt>min. eff.</dt><dd>最低有效濃度</dd></div><div><dt>toxic</dt><dd>毒性門檻</dd></div><div><dt>零級釋放</dt><dd>每段相同時間放出相同藥量</dd></div></dl></aside>
 
 <article class="q" id="pq-cd">
   <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (7) · 111-1 期末 (7)<span class="lv">★ 記結論</span></div>
   <p class="qen">What are controlled drug delivery systems? Why is it so important?<span class="src">兩份期末考都考（課本 Ch12 Problem 1 原題）</span></p>
 
   <div class="ans"><span class="lab">考卷寫法</span>
-    <p><b>答：① 定義：長時間把血中藥物濃度平穩維持在「治療指數」內（零級恆定釋放）　② 重要性：克服單劑量與定期多劑量給藥的缺點</b></p>
-    <p>① <b>What：</b>Drug level in blood plasma is maintained within the <b>therapeutic index</b> (above minimum effective level and below toxic level) for a long period of time, delivering drugs at a <b>constant rate (zero-order release</b>, where absorption rate = elimination rate).</p>
+    <p><b>答：① 定義：長時間把血中藥物濃度平穩維持在「治療窗」內（零級恆定釋放）　② 重要性：克服單劑量與定期多劑量給藥的缺點</b></p>
+    <p>① <b>What：</b>Drug level in blood plasma is maintained within the <b>therapeutic window</b> (above minimum effective level and below toxic level) for a long period of time, delivering drugs at a <b>constant rate (zero-order release</b>, where absorption rate = elimination rate).</p>
     <p>② <b>Why important：</b>解決傳統單劑量給藥（有效時間過短，加大劑量又會進毒性區）與定期多劑量給藥（血漿濃度峰谷震盪大 high peak-to-valley ratio、病患服藥順從性差 poor patient compliance）的問題。</p>
-    <p class="eng"><b>English:</b> ① Controlled drug delivery systems maintain the drug concentration in blood plasma within the therapeutic index (between the minimum effective level and the toxic level) for an extended period by delivering drugs at a constant rate (zero-order release). ② They are important because conventional single-dose delivery has a short therapeutic window (or risks toxicity at high doses), while regular multiple dosing causes large peak-to-valley fluctuations and poor patient compliance.</p>
+    <p class="eng"><b>English:</b> ① Controlled drug delivery systems maintain the drug concentration in blood plasma within the therapeutic window (between the minimum effective level and the toxic level) for an extended period by delivering drugs at a constant rate (zero-order release). ② They are important because conventional single-dose delivery has a short therapeutic window (or risks toxicity at high doses), while regular multiple dosing causes large peak-to-valley fluctuations and poor patient compliance.</p>
   </div>
 
   <div class="short"><span class="lab">簡答版</span>
-    <p class="zhm"><b>控制藥物傳輸系統（controlled drug delivery systems）能以恆定速率（零級釋放）釋藥，使血漿中的藥物濃度長時間維持在治療指數（therapeutic index）內。</b>它之所以重要，是因為傳統單劑量給藥容易掉出有效濃度或過量中毒，而定期多次給藥會造成血中濃度劇烈震盪且病患容易忘記服藥（順從性差）。</p>
-    <p class="ens">English: Controlled drug delivery systems deliver drugs at a constant (zero-order) rate to keep plasma concentration within the therapeutic index for a long time, avoiding the toxicity, peak-to-valley fluctuations, and poor patient compliance of conventional dosing.</p>
+    <p class="zhm"><b>控制藥物傳輸系統（controlled drug delivery systems）能以恆定速率（零級釋放）釋藥，使血漿中的藥物濃度長時間維持在治療窗（therapeutic window）內。</b>它之所以重要，是因為傳統單劑量給藥容易掉出有效濃度或過量中毒，而定期多次給藥會造成血中濃度劇烈震盪且病患容易忘記服藥（順從性差）。</p>
+    <p class="ens">English: Controlled drug delivery systems deliver drugs at a constant (zero-order) rate to keep plasma concentration within the therapeutic window for a long time, avoiding the toxicity, peak-to-valley fluctuations, and poor patient compliance of conventional dosing.</p>
   </div>
 
   <div class="basics"><h3>從零開始</h3>
-    <p class="step"><b>第 0 步：名詞。</b><b>最低有效濃度（minimum effective level）</b>＝藥效開始出現的底線；<b>毒性濃度（toxic level）</b>＝超過就會中毒的紅線；兩線之間的安全有效帶叫做<b>治療指數（therapeutic index）</b>。</p>
+    <p class="step"><b>第 0 步：名詞。</b><b>最低有效濃度（minimum effective level）</b>＝藥效開始出現的底線；<b>毒性濃度（toxic level）</b>＝超過就會中毒的紅線；兩線之間的安全有效帶叫做<b>治療窗（therapeutic window）</b>。</p>
     <p class="step"><b>第 1 步：生活比喻。</b>就像開冷氣維持 24–26 °C：① 單次大劑量像開最強吹 10 分鐘就關機，一下太冷（中毒）一下又熱回去（沒效）。② 定期多劑量像每隔四小時手動開關一次，忽冷忽熱又容易忘記。③ 控制釋放像變頻冷氣，恆溫維持在舒適區間。</p>
     <p class="step"><b>第 2 步：零級釋放（zero-order release）。</b>當藥物「釋放吸收速率 = 身體代謝排除速率」，血中濃度就會畫出一條穩定的水平線。</p>
-    <div class="mapback"><b>對回考卷寫法：</b>① 背課本黑框一句話（maintained within therapeutic index for a long period of time + constant rate），② 寫出它解決了單劑量／多劑量的哪三個毛病（toxicity、peak-to-valley、compliance）。<br><b>English:</b> Maintained within the therapeutic index at a constant rate (zero-order release) to avoid toxicity, fluctuations, and poor compliance.</div>
+    <div class="mapback"><b>對回考卷寫法：</b>① 背課本黑框一句話（maintained within therapeutic window for a long period of time + constant rate），② 寫出它解決了單劑量／多劑量的哪三個毛病（toxicity、peak-to-valley、compliance）。<br><b>English:</b> Maintained within the therapeutic window at a constant rate (zero-order release) to avoid toxicity, fluctuations, and poor compliance.</div>
   </div>
 
   <p class="advlab">進階解說（看懂上面再讀）</p>
@@ -2236,7 +2310,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
     <h4>滿分學長姐怎麼寫？</h4>
     <p>110-1 與 111-1 拿滿分（10/10）的答案卷核心都只寫了兩個關鍵句：① maintained within the therapeutic index for a long period of time；② to keep the drug delivered at a constant rate（並克服單劑量／多劑量問題）。只要這兩句寫對，就能穩拿滿分。</p>
   </div>
-  <div class="key"><span class="lab">考試關鍵句</span><p>Controlled drug delivery maintains the drug level in blood plasma within the therapeutic index for a long period at a constant (zero-order) rate, overcoming the fluctuations, toxicity risks, and poor patient compliance of conventional dosing.</p></div>
+  <div class="key"><span class="lab">考試關鍵句</span><p>Controlled drug delivery maintains the drug level in blood plasma within the therapeutic window for a long period at a constant (zero-order) rate, overcoming the fluctuations, toxicity risks, and poor patient compliance of conventional dosing.</p></div>
   <p class="note">出處：Agrawal Ch12 p.321–322；110-1 期末 第 7 題、111-1 期末 第 7 題。</p>
 </article>
 
@@ -2248,9 +2322,9 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
     <p><b>答：對應上方 Figure 12.1 的四條曲線 (a)–(d)</b></p>
     <p>① <b>(a) Conventionally administered single dose（常規單劑量給藥）：</b>血中濃度快速衝高（常超過 toxic level）後呈指數下降，有效時間短。</p>
     <p>② <b>(b) Conventionally administered multiple doses at regular intervals（定期多劑量給藥）：</b>每次服藥都形成鋸齒波，峰谷震盪大（high peak-to-valley ratio），病患順從性差。</p>
-    <p>③ <b>(c) Controlled release（控制釋放）：</b>零級恆定釋放，血中濃度長時間平穩維持在治療指數內。</p>
-    <p>④ <b>(d) Sustained release（持續／緩釋釋放）：</b>延緩釋藥以拉長停留在治療指數內的時間，但濃度仍會隨時間緩慢下降。</p>
-    <p class="eng"><b>English:</b> (a) Conventional single dose: rapid rise (risking toxicity) followed by exponential decay. (b) Conventional multiple doses at regular intervals: fluctuating plasma levels with high peak-to-valley ratios. (c) Controlled release: constant (zero-order) drug level maintained within the therapeutic index. (d) Sustained release: prolonged release that stays in the therapeutic window longer before declining gradually.</p>
+    <p>③ <b>(c) Controlled release（控制釋放）：</b>零級恆定釋放，血中濃度長時間平穩維持在治療窗內。</p>
+    <p>④ <b>(d) Sustained release（持續／緩釋釋放）：</b>延緩釋藥以拉長停留在治療窗內的時間，但濃度仍會隨時間緩慢下降。</p>
+    <p class="eng"><b>English:</b> (a) Conventional single dose: rapid rise (risking toxicity) followed by exponential decay. (b) Conventional multiple doses at regular intervals: fluctuating plasma levels with high peak-to-valley ratios. (c) Controlled release: constant (zero-order) drug level maintained within the therapeutic window. (d) Sustained release: prolonged release that stays in the therapeutic window longer before declining gradually.</p>
   </div>
 
   <div class="short"><span class="lab">簡答版</span>
@@ -2263,11 +2337,12 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
     <p class="step"><b>第 1 步：(c) 與 (d) 怎麼分？</b>Controlled release 是「完全恆定（平的）」；Sustained release 只保證「拉長藥效（寬的）」，最後還是會慢慢掉下來。</p>
     <div class="mapback"><b>對回考卷寫法：</b>先寫出四張圖的英文名稱，各補一句曲線特徵即可。<br><b>English:</b> (a) single dose, (b) multiple doses at regular intervals, (c) controlled release, (d) sustained release.</div>
   </div>
-  <div class="key"><span class="lab">考試關鍵句</span><p>Figure 12.1 compares (a) conventional single dose, (b) regular multiple doses, (c) controlled release (constant level within the therapeutic index), and (d) sustained release (prolonged therapeutic duration with gradual decline).</p></div>
+  <div class="key"><span class="lab">考試關鍵句</span><p>Figure 12.1 compares (a) conventional single dose, (b) regular multiple doses, (c) controlled release (constant level within the therapeutic window), and (d) sustained release (prolonged therapeutic duration with gradual decline).</p></div>
   <p class="note">出處：Agrawal Ch12 Figure 12.1（p.322）；111-1 期末 第 10 題。</p>
 </article>
 
 <h3>12-2　五大控制釋放系統總覽</h3>
+<aside class="plain" id="hint-2270"><strong>擴散先看兩邊差多少，再看路有多難走</strong><p>想像藥穿過一片膜。兩邊濃度差加倍，通量加倍。膜厚加倍，通量減半。負號表示藥往濃度降低的方向走。多孔膜還要看有多少孔、路多繞。</p><dl><div><dt>J</dt><dd>每單位面積每單位時間通過的藥量</dd></div><div><dt>D</dt><dd>擴散係數</dd></div><div><dt>c、C</dt><dd>濃度</dd></div><div><dt>x</dt><dd>沿膜厚方向的位置</dd></div><div><dt>dc/dx</dt><dd>濃度隨位置變化的斜率</dd></div><div><dt>K</dt><dd>藥在膜與溶液間的分配係數</dd></div><div><dt>ΔC</dt><dd>兩側濃度差</dd></div><div><dt>l</dt><dd>膜厚，小寫 L</dd></div><div><dt>ε</dt><dd>孔隙率</dd></div><div><dt>τ</dt><dd>曲折度</dd></div></dl></aside>
 <p>課本把控制藥物傳輸系統分成五大類（p.322–337）：</p>
 <div class="tbl"><table>
   <tr><th>五大類別 Category</th><th>子分類與釋藥機制</th><th>關鍵公式／重點名詞</th></tr>
@@ -2286,8 +2361,10 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <tr><td><b>4. Responsive (Smart)</b><span class="zh">刺激響應型（§12.4）</span></td><td>依外部刺激改變親疏水、膨潤或塌縮釋藥：<b>6 種刺激</b>＝Temperature、pH、Solvents、Ultrasound、Electric field、Magnetic field。</td><td>溫度：<b>PNIPAM（LCST 32 °C）</b><br>pH：poly(acrylic acid)（–COOH）、chitosan（–NH₂）</td></tr>
   <tr><td><b>5. Particulate systems</b><span class="zh">微粒系統（§12.5）</span></td><td>三大類：<b>Polymeric microparticles</b>（microcapsules / microspheres）、<b>Polymeric micelles</b>、<b>Liposomes</b>。</td><td><b>CMC</b>、<b>EPR effect</b>、<b>stealth liposomes (PEG)</b></td></tr>
 </table></div>
+<aside class="plain" id="hint-2288"><strong>滲透泵每小時推出多少藥？</strong><p>每小時推出 2 mL，每 mL 有 3 mg 藥，就每小時送出 6 mg。膨潤型則看吸水後高分子鏈能否更自由地移動。</p><dl><div><dt>M</dt><dd>累計釋藥質量</dd></div><div><dt>V</dt><dd>液體體積</dd></div><div><dt>t</dt><dd>時間</dd></div><div><dt>dM/dt</dt><dd>單位時間釋出的藥量</dd></div><div><dt>dV/dt</dt><dd>體積流率</dd></div><div><dt>C</dt><dd>藥液濃度</dd></div><div><dt>T<sub>g</sub></dt><dd>玻璃轉移溫度，g 指 glass</dd></div></dl></aside>
 
 <h3>12-3　溫度響應型高分子：PNIPAM（§12.4.1）</h3>
+<aside class="plain" id="hint-2290"><strong>升溫後，高分子比較抓水還是躲水？</strong><p>以本題水溶液為例，低溫時鏈舒展、抓住水，升到轉變溫度以上時鏈縮起來、排出部分水。考題問原理時把溫度、親水性、形狀連起來寫。</p><dl><div><dt>PNIPAM</dt><dd>聚 N-異丙基丙烯醯胺</dd></div><div><dt>LCST</dt><dd>下臨界溶解溫度，本題約 32 °C</dd></div><div><dt>°C</dt><dd>攝氏度</dd></div><div><dt>–COOH、–NH₂</dt><dd>羧基、胺基，短線表示接到高分子鏈上</dd></div></dl></aside>
 <div class="fig">
   <svg viewBox="0 0 600 155" role="img" aria-label="PNIPAM 溫度響應機制：低於 LCST 32°C 時呈親水膨潤線團可載藥，高於 32°C 時疏水作用主導脫水塌縮成密實球狀釋出藥物">
     <defs><marker id="ar12" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker></defs>
@@ -2342,6 +2419,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 </article>
 
 <h3>12-4　微粒系統 Particulate Systems（§12.5）</h3>
+<aside class="plain" id="hint-2344"><strong>看剖面，藥藏在哪裡？</strong><p>微膠囊把藥包在殼內，微球把藥分散在整顆球。微胞的疏水中心適合裝親脂藥，微脂體還有水腔可以裝親水藥。</p><dl><div><dt>CMC</dt><dd>開始形成微胞的臨界濃度</dd></div><div><dt>PEG</dt><dd>聚乙二醇</dd></div><div><dt>EPR</dt><dd>通透性增強與滯留效應</dd></div><div><dt>nm</dt><dd>奈米</dd></div><div><dt>μm</dt><dd>微米，等於一千奈米</dd></div></dl></aside>
 <div class="fig">
   <svg viewBox="0 0 640 185" role="img" aria-label="三大微粒藥物載體結構：微膠囊與微球、高分子微胞（疏水核親水殼）、微脂體（水相核與磷脂雙層膜）">
     <!-- 1. Microparticles -->
@@ -2406,7 +2484,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 </article>
 
 <div class="key"><span class="lab">本章總複習關鍵句</span>
-<p>Controlled drug delivery keeps blood plasma drug levels within the therapeutic index via five strategies: diffusion-controlled, water-penetration-controlled, chemically controlled, stimuli-responsive (e.g., PNIPAM, LCST = 32 °C), and particulate systems (microparticles, micelles, liposomes).</p></div>
+<p>Controlled drug delivery keeps blood plasma drug levels within the therapeutic window via five strategies: diffusion-controlled, water-penetration-controlled, chemically controlled, stimuli-responsive (e.g., PNIPAM, LCST = 32 °C), and particulate systems (microparticles, micelles, liposomes).</p></div>
 
 <!-- ============ 13 ============ -->
 <h2 id="s13">13　組織工程（參考書 Ch13＋考古題）<small>Tissue engineering · Agrawal Ch.13</small></h2>
@@ -2414,6 +2492,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 <p>本章對應參考書（<i>Introduction to Biomaterials</i>, Agrawal 等著）<b>Chapter 13: Tissue engineering</b>（p.341–374）。組織工程（常與 regenerative medicine 再生醫學互換，但<b>不等於 cloning 複製生物體</b>）用活細胞搭配生物材料支架（scaffold）來再生受損組織或器官。<b>110-1 與 111-1 期末考第 6 題都直接考本章的三大挑戰。</b></p>
 
 <h3>13-1　組織工程三大策略與細胞來源（§13.1–13.2）</h3>
+<aside class="plain" id="hint-2416"><strong>組織工程先問，放進去的是什麼？</strong><p>只放支架要靠身體自己的細胞移進來。只送細胞要想辦法讓它們留在需要的位置。先把細胞種上支架，則要讓深處的細胞也拿得到氧氣和養分。</p><dl><div><dt>ECM</dt><dd>細胞外基質，細胞周圍的支撐網</dd></div><div><dt>ESC</dt><dd>胚胎幹細胞</dd></div><div><dt>iPSC</dt><dd>誘導多能幹細胞</dd></div><div><dt>scaffold</dt><dd>讓細胞附著和生長的支架</dd></div></dl></aside>
 <div class="fig">
   <svg viewBox="0 0 640 140" role="img" aria-label="組織工程三大策略：單獨使用支架、單獨注入細胞、以及最常用的細胞結合支架與生長因子">
     <rect x="14" y="20" width="190" height="104" rx="10" class="atom"/>
@@ -2462,6 +2541,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <li><b>結構評估三指標（§13.7）：</b><b>porosity（孔隙率）</b>、<b>permeability（滲透率）</b>、<b>pore size（孔徑）</b>。</li>
   <li><b>孔隙率 ≠ 滲透率：</b>孔隙率量「空腔體積比例」（測法：水銀壓入法測不到封閉孔、重力法 <span class="eq">p = 1 − d/d<sub>p</sub></span> 分不出連通或封閉、Micro-CT 看 3D）；滲透率量「流體流過的容易度」（Darcy 定律 <span class="eq">k = QL/(hAt)</span>）。高孔隙若表皮封死或曲折度（tortuosity）太高，滲透率一樣很低！</li>
 </ul>
+<aside class="plain" id="hint-2464"><strong>孔多，水一定流得過去嗎？</strong><p>假設整塊支架密度是實心材料的 0.3 倍，空隙就占 1−0.3＝70%。但若孔彼此不通，水仍過不去。讀流動公式時先確認 Q 給的是總體積還是每秒流量，若已是流量就別再除一次時間。</p><dl><div><dt>p</dt><dd>孔隙率</dd></div><div><dt>d</dt><dd>含孔支架的整體密度</dd></div><div><dt>d<sub>p</sub></dt><dd>實心材料密度</dd></div><div><dt>k</dt><dd>此式的導流係數</dd></div><div><dt>Q</dt><dd>時間 t 內流過的總體積</dd></div><div><dt>L</dt><dd>樣品厚度</dd></div><div><dt>h</dt><dd>兩端水頭差，按水頭形式</dd></div><div><dt>A</dt><dd>過水截面積</dd></div><div><dt>t</dt><dd>收集時間</dd></div></dl></aside>
 
 <h3>13-3　生物反應器與細胞／組織評估（§13.8–13.9）</h3>
 <div class="tbl"><table>
@@ -2483,6 +2563,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 </ul>
 
 <h3>13-4　組織工程的三大挑戰（§13.10）</h3>
+<aside class="plain" id="hint-2485"><strong>把厚組織想成一棟只有外牆有窗的樓</strong><p>外層細胞先拿到氧氣，越往中心越難送達。長出血管可以縮短運送距離。生長因子也要配合修復階段，決定何時給、給多久。</p><dl><div><dt>ECM</dt><dd>細胞外基質</dd></div><div><dt>GAG</dt><dd>糖胺聚醣</dd></div><div><dt>H&E</dt><dd>蘇木精與伊紅染色</dd></div><div><dt>DNA</dt><dd>去氧核糖核酸</dd></div><div><dt>dsDNA</dt><dd>雙股 DNA</dd></div></dl></aside>
 
 <article class="q" id="pq-te-chal">
   <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (6) · 111-1 期末 (6)<span class="lv">★ 記結論</span></div>
@@ -2537,7 +2618,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   const d=0.1013,lam=0.1790,th=document.getElementById('th'),thv=document.getElementById('thv'),out=document.getElementById('out');
   function upd(){const t=+th.value,path=2*d*Math.sin(t*Math.PI/180),n=path/lam,hit=Math.abs(n-Math.round(n))<0.012&&Math.round(n)>=1;
     thv.textContent=t.toFixed(1)+'°';
-    out.textContent='2d sinθ = '+path.toFixed(4)+' nm = '+n.toFixed(3)+' λ　'+(hit?'→ 整數個波長，建設性干涉（精確值 θ = '+(Math.asin(lam/2/d)*180/Math.PI).toFixed(2)+'°，2θ = '+(Math.asin(lam/2/d)*360/Math.PI).toFixed(1)+'°）':'→ 不是整數，抵消');
+    out.textContent='2d sinθ = '+path.toFixed(4)+' nm = '+n.toFixed(3)+' λ　'+(hit?'→ 接近整數個波長，建設性干涉（精確值 θ = '+(Math.asin(lam/2/d)*180/Math.PI).toFixed(2)+'°，2θ = '+(Math.asin(lam/2/d)*360/Math.PI).toFixed(1)+'°）':'→ 未達整數倍，沒有完全同相');
     out.classList.toggle('hit',hit);}
   th.addEventListener('input',upd);upd();
 })();
@@ -2566,6 +2647,31 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   }
   get('exit').onclick=()=>reader.close();
   reader.onclose=()=>content.replaceChildren();
+  const aids={
+    'ex-cal':[545,463],'pq-std-add':['standard-demo',652,672,545],'ex-bcc':[889],
+    'sim-s7':[984,1029,1124,1131],'sim-s8-flame':[1205,1331],'sim-s8-atom':[1333,1452],
+    'sim-s9':[1526,1564],'ex-ams-mass':[1715,1758],'sim-s10':[1680,1893],
+    'ex-res':[1858],'sim-s11-tof-mag':[2036,2083],'sim-s11-sum':[2101],
+    'pq-cd':[2209],'pq-fig1':[2209],'pq-pnipam':[2290],'pq-part':[2344],'pq-te-chal':[2416,2464,2485]
+  };
+  function hints(card){
+    return aids[card.id].map(key=>{
+      const note=get(typeof key==='number'?'hint-'+key:key).cloneNode(true);
+      note.removeAttribute('id');
+      return note;
+    });
+  }
+  cards.forEach(card=>{
+    const help=document.createElement('button');
+    help.className='help-key';
+    help.textContent='白話解題與符號';
+    help.onclick=()=>{
+      content.replaceChildren(...hints(card));
+      show('本題附註',false);
+      get('prev').hidden=get('next').hidden=true;
+    };
+    card.querySelector('.qtag').append(help);
+  });
   let index=0;
   function question(i){
     index=(i+cards.length)%cards.length;
@@ -2582,7 +2688,13 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
       answer.hidden=!answer.hidden;
       reveal.textContent=answer.hidden?'看答案與解析':'收起答案';
     };
-    content.replaceChildren(card.querySelector('.qtag').cloneNode(true),card.querySelector('.qen').cloneNode(true),reveal,answer);
+    const tag=card.querySelector('.qtag').cloneNode(true);
+    tag.querySelector('.help-key').remove();
+    const extra=document.createElement('details');
+    extra.innerHTML='<summary>白話解題與符號</summary>';
+    extra.append(...hints(card));
+    answer.prepend(extra);
+    content.replaceChildren(tag,card.querySelector('.qen').cloneNode(true),reveal,answer);
     show('自測 '+(index+1)+' / '+cards.length,false);
   }
   get('quiz').textContent='自測 '+cards.length+' 題';
@@ -2679,7 +2791,9 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   const cntEl=document.getElementById('gn-cnt');
   const fileIn=document.getElementById('gn-file');
   const wrap=document.querySelector('.wrap');
-  const anchors=Array.from(wrap.children);
+  // Append new notes to preserve all legacy stroke indices.
+  const original=Array.from(wrap.children).filter(el=>!el.matches('.plain'));
+  const anchors=original.concat(Array.from(wrap.querySelectorAll(':scope > .plain')));
 
   const isTouchCapable=window.matchMedia('(pointer: coarse)').matches;
   const state={
@@ -2759,7 +2873,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
     let best=0,bestDist=1e9;
     for(let i=0;i<anchors.length;i++){
       const r=anchors[i].getBoundingClientRect();
-      if(clientY>=r.top-4&&clientY<=r.bottom+4)return i;
+      if(clientY>=r.top&&clientY<=r.bottom)return i;
       const d=Math.min(Math.abs(clientY-r.top),Math.abs(clientY-r.bottom));
       if(d<bestDist){bestDist=d;best=i;}
     }
@@ -2940,8 +3054,15 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
     }
   },{passive:false,capture:true});
 
+  // Some pens expose a hardware button through Pointer Events.
+  // Safari does not guarantee Apple Pencil double-tap or squeeze events.
   function onDown(e){
     if(activePid!==null||!shouldDrawEvent(e))return;
+    if(e.pointerType==='pen'&&(e.button===2||e.button===5)){
+      e.preventDefault();
+      bar.querySelector('[data-tool="era"]').click();
+      return;
+    }
     if(state.hidden){state.hidden=false;syncUI();}
     e.preventDefault();
     activePid=e.pointerId;
@@ -2999,6 +3120,11 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
     }
   }
 
+  wrap.addEventListener('click',e=>{
+    if(e.pointerType==='pen'&&state.tool!=='scroll'){
+      e.preventDefault();e.stopPropagation();
+    }
+  },true);
   window.addEventListener('pointerdown',onDown,{passive:false});
   window.addEventListener('pointermove',onMove,{passive:false});
   window.addEventListener('pointerup',onUp);
@@ -3010,7 +3136,36 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   new ResizeObserver(scheduleRender).observe(wrap);
   window.addEventListener('resize',resizeCanvas);
 
+  // Fixed elements normally follow the layout viewport, not the zoomed region.
+  function positionBar(){
+    const view=window.visualViewport;
+    if(!view)return;
+    const {offsetLeft:x,offsetTop:y,width,height,scale}=view;
+    if(!width||!height||!scale)return;
+    const mini=bar.classList.contains('min');
+    const anchor=mini?x+width-12/scale:x+width/2;
+    const top=y+height;
+    Object.assign(bar.style,{
+      right:'auto',bottom:'auto',left:anchor+'px',
+      top:'calc('+top+'px - max('+12/scale+'px, env(safe-area-inset-bottom, 0px)))',
+      maxWidth:Math.max(0,width*scale-20)+'px',maxHeight:height*scale*0.45+'px',
+      transform:'translate('+(mini?'-100%':'-50%')+',-100%) scale('+1/scale+')'
+    });
+  }
+  window.visualViewport?.addEventListener('scroll',positionBar);
+  window.addEventListener('touchend',()=>requestAnimationFrame(positionBar),{passive:true});
+  window.visualViewport?.addEventListener('resize',positionBar);
+  window.addEventListener('resize',positionBar);
+  window.addEventListener('pageshow',positionBar);
+  new MutationObserver(positionBar).observe(bar,{attributes:true,attributeFilter:['class']});
+  let lastPen='pen';
   function syncUI(){
+    positionBar();
+    if(state.tool==='pen'||state.tool==='hi')lastPen=state.tool;
+    const eraser=bar.querySelector('[data-tool="era"]');
+    eraser.setAttribute('aria-pressed',String(state.tool==='era'));
+    eraser.title='點一下擦除，再點一下回到上一支筆';
+    eraser.textContent=state.tool==='era'?'橡皮 ✓ ↩':'橡皮擦';
     bar.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===state.tool));
     bar.querySelectorAll('[data-col]').forEach(b=>b.classList.toggle('on',b.dataset.col===state.color));
     bar.querySelectorAll('[data-sz]').forEach(b=>b.classList.toggle('on',+b.dataset.sz===state.size));
@@ -3043,12 +3198,12 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   bar.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.tool){
-      state.tool=b.dataset.tool;
+      state.tool=b.dataset.tool==='era'&&state.tool==='era'?lastPen:b.dataset.tool;
       if(state.tool==='hi'){state.color=state.hiColor;}
       else if(state.tool==='pen'){state.color=state.penColor;}
       syncUI();
       if(state.tool==='scroll')toast('捲動瀏覽模式');
-      else if(state.tool==='era')toast('筆畫橡皮擦：劃過即可擦除');
+      else if(state.tool==='era')toast('橡皮擦已開啟，再點一次回到上一支筆');
       else if(isTouchCapable&&state.pencilOnly)toast('Apple Pencil 直接寫，手指正常捲動');
       return;
     }
@@ -3124,6 +3279,12 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   });
 
   document.addEventListener('keydown',e=>{
+    if(e.key.toLowerCase()==='e'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&
+      !bar.classList.contains('min')&&!document.querySelector('dialog[open]')&&
+      !e.target.closest('input,select,textarea,[contenteditable]')){
+      bar.querySelector('[data-tool="era"]').click();
+      return;
+    }
     if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){
       if(state.undoStack.length){e.preventDefault();bar.querySelector('[data-act="undo"]').click();}
     }else if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='y'||(e.shiftKey&&e.key.toLowerCase()==='z'))){
