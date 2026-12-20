@@ -205,6 +205,20 @@ html:has(#reader[open]){overflow:hidden}
 #content details{margin-top:10px}
 #gn-bar{overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 #gn-bar [data-tool="era"].on{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.miller h3{margin:0;color:var(--teach);font-size:20px}
+.miller h4{margin:22px 0 8px;color:var(--blue);font-size:17px}
+.miller .crystal-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;border:0}
+.miller .slice{border:1px solid var(--rule);border-radius:10px;padding:12px}
+.slice small,.slice .result{display:block;margin-top:4px}
+.slice small{color:var(--muted)}
+.slice .result,.blue-key,.miller a{color:var(--blue)}
+.red-key{color:var(--red)}
+.miller .derive svg{max-width:460px;margin:auto}
+.miller .calc{background:var(--blue-soft);padding:10px 14px;border-radius:10px;font-variant-numeric:tabular-nums;line-height:1.95}
+.miller ol{padding-left:22px}
+.miller summary{background:var(--teach-soft);padding:10px;cursor:pointer;border-radius:8px}
+@container(max-width:650px){.miller .crystal-pair{grid-template-columns:1fr}}
+@media(max-width:710px){.miller .crystal-pair{grid-template-columns:1fr}.miller .fig{padding:4px}}
 </style>
 </head>
 <body>
@@ -265,7 +279,7 @@ html:has(#reader[open]){overflow:hidden}
   <div class="qi-row">
     <span class="qi-lab">板書例題（4 題）</span>
     <a href="#ex-cal">§3 校正曲線數據</a>
-    <a href="#ex-bcc">§6 BCC 鐵 Bragg 繞射</a>
+    <a href="#bragg-guide">§6 BCC 鐵 Bragg 繞射</a>
     <a href="#ex-ams-mass">§10 ³⁵Cl／¹²CH₄／¹³CH₄</a>
     <a href="#ex-res">§11 解析度 R = m/Δm</a>
   </div>
@@ -969,21 +983,150 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <p>Diffracted X-rays reinforce only when the extra path 2d sinθ equals a whole number of wavelengths: nλ = 2d<sub>hkl</sub> sinθ (Bragg's law). For a cubic crystal, d<sub>hkl</sub> = a/√(h² + k² + l²).</p></div>
 
 <!-- example card -->
+<aside class="plain miller" id="bragg-guide">
+<h3>從 (100)、(200) 看懂鐵的 (220) 繞射題</h3>
+<p><b>分開念「一、零、零」。</b>括號裡有三個位置 (h k l)，依序管 x、y、z 三條軸。先把晶胞想成邊長為 a 的正方體。看下面兩個方塊，沿著紅線從左往右走。</p>
+<div class="fig crystal-pair">
+<section><svg viewBox="0 0 260 195" aria-label="(100) 的平行面，沿 x 方向每隔 一個晶胞邊長就遇到一片。">
+<path class="s-mut dash" d="M34 60H178M78 27H222M78 131H222M34 164H178"/>
+<path class="s-blue" style="fill:var(--blue);fill-opacity:.13" d="M34 164v-104l44 -33v104Z"/><path class="s-blue" style="fill:var(--blue);fill-opacity:.13" d="M178 164v-104l44 -33v104Z"/>
+<path class="s-red" d="M34 164H178m-6 -4l6 4l-6 4M40 160l-6 4l6 4"/>
+<text x="106" y="184" text-anchor="middle" class="r">d = a</text>
+<text class="b" x="130" y="17" text-anchor="middle">(100)</text>
+<path class="s-ink" d="M178 164H237l-6 -4m6 4l-6 4"/><text x="241" y="168">x</text>
+</svg></section><section><svg viewBox="0 0 260 195" aria-label="(200) 的平行面，沿 x 方向每隔 半個晶胞邊長就遇到一片。">
+<path class="s-mut dash" d="M34 60H178M78 27H222M78 131H222M34 164H178"/>
+<path class="s-blue" style="fill:var(--blue);fill-opacity:.13" d="M34 164v-104l44 -33v104Z"/><path class="s-blue" style="fill:var(--blue);fill-opacity:.13" d="M106 164v-104l44 -33v104Z"/><path class="s-blue" style="fill:var(--blue);fill-opacity:.13" d="M178 164v-104l44 -33v104Z"/>
+<path class="s-red" d="M34 164H106m-6 -4l6 4l-6 4M40 160l-6 4l6 4"/>
+<text x="70" y="184" text-anchor="middle" class="r">d = a/2</text>
+<text class="b" x="130" y="17" text-anchor="middle">(200)</text>
+<path class="s-ink" d="M178 164H237l-6 -4m6 4l-6 4"/><text x="241" y="168">x</text>
+</svg></section>
+</div>
+<p><strong>(100)</strong> 的第一個數字是 1，從原點出發，下一片在 x＝a÷1＝a。<strong>(200)</strong> 換成 2，下一片就到 x＝a÷2＝a/2。原先的一個間隔變成兩個，方向完全一樣。圖中兩端的面也畫出來了，所以兩個間隔會看到三片。</p>
+<p>後兩個 0 表示這些面平行於 y 軸和 z 軸。遇到 0 就跳過那條軸，<b>不要算 a÷0，也不要在 0 的位置點一個點。</b></p>
+<h4>① 換成俯視圖，自己把線畫出來</h4>
+<p>從正上方沿 z 軸往下看，直立的面就像一本本書的書背，只看見線。以下四圖比例相同，O 是原點。<b class="blue-key">藍線代表平行面</b>，<b class="red-key">紅點是截距，紅線才是垂直間距 d</b>。圖中畫的是計算用的等距平面，沒有把原子一顆顆畫上去。</p>
+<div class="fig crystal-pair"><section class="slice">
+<b>(100)　沿 x 軸走一整格</b>
+<svg viewBox="0 0 258 238" aria-label="(100) 俯視圖。沿 x 軸走一整格，垂直間距 0.2866 nm。">
+<path d="M50 30H210V190H50Z" fill="var(--blue-soft)"/>
+<path d="M50 30H210V190M130 30V190M50 110H210" class="s-mut dash"/>
+<path d="M50 10V190H242M46 16L50 10L54 16M236 186L242 190L236 194" class="s-ink"/>
+<g text-anchor="middle"><text x="37" y="15">y</text><text x="248" y="183">x</text>
+<text x="37" y="207">O</text><text x="130" y="211">a/2</text><text x="210" y="211">a</text>
+<text x="29" y="115">a/2</text><text x="29" y="35">a</text></g>
+<path class="s-blue" style="stroke-width:3" d="M50 30V190M210 30V190"/>
+<path class="s-red" d="M50 135H210m-10 0v-10h10M50 129V141M210 129V141"/>
+<text class="r" x="142" y="124">d</text>
+<g fill="var(--red)"><circle cx="210" cy="190" r="3.6"/></g>
+</svg>
+<div>a ÷ √(1²＋0²＋0²) ＝ a</div><b class="result">d<sub>100</sub> ＝ 0.2866 nm</b><small>h＋k＋l ＝ 1，奇數，消光</small></section>
+<section class="slice">
+<b>(200)　沿 x 軸只走半格</b>
+<svg viewBox="0 0 258 238" aria-label="(200) 俯視圖。沿 x 軸只走半格，垂直間距 0.1433 nm。">
+<path d="M50 30H210V190H50Z" fill="var(--blue-soft)"/>
+<path d="M50 30H210V190M130 30V190M50 110H210" class="s-mut dash"/>
+<path d="M50 10V190H242M46 16L50 10L54 16M236 186L242 190L236 194" class="s-ink"/>
+<g text-anchor="middle"><text x="37" y="15">y</text><text x="248" y="183">x</text>
+<text x="37" y="207">O</text><text x="130" y="211">a/2</text><text x="210" y="211">a</text>
+<text x="29" y="115">a/2</text><text x="29" y="35">a</text></g>
+<path class="s-blue" style="stroke-width:3" d="M50 30V190M210 30V190M130 30V190"/>
+<path class="s-red" d="M50 135H130m-10 0v-10h10M50 129V141M130 129V141"/>
+<text class="r" x="85" y="124">d</text>
+<g fill="var(--red)"><circle cx="130" cy="190" r="3.6"/></g>
+</svg>
+<div>a ÷ √(2²＋0²＋0²) ＝ a/2</div><b class="result">d<sub>200</sub> ＝ 0.1433 nm</b><small>h＋k＋l ＝ 2，偶數，允許</small></section>
+<section class="slice">
+<b>(110)　連起兩軸的整格刻度</b>
+<svg viewBox="0 0 258 238" aria-label="(110) 俯視圖。連起兩軸的整格刻度，垂直間距 0.2027 nm。">
+<path d="M50 30H210V190H50Z" fill="var(--blue-soft)"/>
+<path d="M50 30H210V190M130 30V190M50 110H210" class="s-mut dash"/>
+<path d="M50 10V190H242M46 16L50 10L54 16M236 186L242 190L236 194" class="s-ink"/>
+<g text-anchor="middle"><text x="37" y="15">y</text><text x="248" y="183">x</text>
+<text x="37" y="207">O</text><text x="130" y="211">a/2</text><text x="210" y="211">a</text>
+<text x="29" y="115">a/2</text><text x="29" y="35">a</text></g>
+<path class="s-blue" style="stroke-width:3" d="M42 198L58 182 M50 30L210 190 M202 22L218 38"/>
+<path class="s-red" d="M50 190L130 110m-7 7l7 7l7 -7"/>
+<text class="r" x="101" y="167">d</text>
+<g fill="var(--red)"><circle cx="210" cy="190" r="3.6"/><circle cx="50" cy="30" r="3.6"/></g>
+</svg>
+<div>a ÷ √(1²＋1²＋0²) ＝ a/√2</div><b class="result">d<sub>110</sub> ＝ 0.2027 nm</b><small>h＋k＋l ＝ 2，偶數，允許</small></section>
+<section class="slice">
+<b>(220)　連起兩軸的半格刻度</b>
+<svg viewBox="0 0 258 238" aria-label="(220) 俯視圖。連起兩軸的半格刻度，垂直間距 0.1013 nm。">
+<path d="M50 30H210V190H50Z" fill="var(--blue-soft)"/>
+<path d="M50 30H210V190M130 30V190M50 110H210" class="s-mut dash"/>
+<path d="M50 10V190H242M46 16L50 10L54 16M236 186L242 190L236 194" class="s-ink"/>
+<g text-anchor="middle"><text x="37" y="15">y</text><text x="248" y="183">x</text>
+<text x="37" y="207">O</text><text x="130" y="211">a/2</text><text x="210" y="211">a</text>
+<text x="29" y="115">a/2</text><text x="29" y="35">a</text></g>
+<path class="s-blue" style="stroke-width:3" d="M42 198L58 182 M50 110L130 190 M50 30L210 190 M130 30L210 110 M202 22L218 38"/>
+<path class="s-red" d="M50 190L90 150m-7 7l7 7l7 -7"/>
+<text class="r" x="91" y="177">d</text>
+<g fill="var(--red)"><circle cx="130" cy="190" r="3.6"/><circle cx="50" cy="110" r="3.6"/></g>
+</svg>
+<div>a ÷ √(2²＋2²＋0²) ＝ a/√8</div><b class="result">d<sub>220</sub> ＝ 0.1013 nm</b><small>h＋k＋l ＝ 4，偶數，允許</small></section></div>
+<p><strong>從 (200) 換到 (220)，哪裡變了？</strong> 第二個數字從 0 變成 2，現在 y 軸也要取 a/2。把 x 軸的半格和 y 軸的半格連起來，直線就斜了。沿 x 走到紅點雖然是 a/2，但斜面之間的最短距離更短。</p>
+<h4>② 為什麼 (220) 的間距還要除以 √2？</h4>
+<div class="fig derive">
+<svg viewBox="0 0 330 216" aria-label="把 (220) 左下角放大。兩直角邊皆為 a/2，O 到斜邊中點 M 的垂線就是 d。">
+<path d="M74 176V32L218 176Z" fill="var(--blue-soft)"/>
+<path class="s-ink" d="M74 32V176H218M74 165H85V176"/>
+<path class="s-blue" d="M61 19L231 189M54 156L94 196"/>
+<path class="s-red" d="M74 176L146 104M138 112l8 8l8 -8"/>
+<g fill="var(--ink)"><circle cx="74" cy="176" r="3"/><circle cx="146" cy="104" r="3"/></g>
+<text x="55" y="193">O</text><text x="88" y="32">B</text><text x="226" y="170">A</text><text x="156" y="99">M</text>
+<text x="36" y="107">a/2</text><text x="136" y="198">a/2</text><text class="r" x="96" y="134">d</text>
+<text class="b" x="188" y="55">AB 是斜邊</text><text class="r" x="188" y="77">OM 是垂直距離</text>
+</svg></div>
+<ol>
+<li>用畢氏定理算斜邊。AB²＝(a/2)²＋(a/2)²＝a²/2，所以 AB＝a/√2。</li>
+<li>從 O 往 AB 畫垂線，交點叫 M。兩條直角邊一樣長，垂線把大三角形分成兩個 45° 直角三角形，所以 OM＝AM＝AB 的一半。</li>
+<li>因此 d₂₂₀＝OM＝a/(2√2)＝a/√8。這就是公式裡根號 8 的由來。</li>
+</ol>
+<p><b>考場直接代公式。</b>題目說 BCC 鐵，屬立方晶。a 是晶胞邊長，h、k、l 是題目括號內的三個數。nm 是奈米。</p>
+<div class="calc">d<sub>hkl</sub> ＝ a ÷ √(h²＋k²＋l²)<br>＝ 0.2866 ÷ √(2²＋2²＋0²)<br>＝ 0.2866 ÷ √8<br>＝ 0.1013284… nm ≈ <b>0.1013 nm</b></div>
+<p><strong>為什麼不能把 (220) 約成 (110)？</strong> 兩者平行，但同一段路上 (220) 的間隔只有 (110) 的一半。題目已指定 (220) 和一階繞射，直接用 (220)，不用再把級數乘 2。</p>
+<h4>③ 能算出 d，就一定能在鐵的圖譜看到峰嗎？</h4>
+<p>不一定。體心立方鐵除了角落的原子，正中間還多一顆。以 (100) 這個方向來看，中間那層在半格處。當角落兩層的光程相差一個波長，中央那層只差半個波長，波峰遇上波谷就互相抵消。換成 (200)，這半格本身就對應一個波長，訊號便能加強。</p>
+<p><b>判斷 BCC 鐵用加法，算間距用平方和。</b>先算 h＋k＋l。奇數消光，偶數允許繞射。因此 (100) 雖有幾何間距 a，卻沒有對應的峰。(220) 的和為 4，通過這一關。接著還要確認波長能滿足布拉格定律。</p>
+<h4>④ 已經算到 d，為什麼還要把角度乘 2？</h4>
+<div class="fig derive">
+<svg viewBox="0 0 340 245" aria-label="入射光沿虛線方向直走，繞射光朝右上。兩方向各與晶面夾 θ，從虛線到繞射光的轉角是 2θ。">
+<path d="M119 125L144 78A53 53 0 0 1 144 172Z" fill="var(--teach-soft)"/>
+<path class="s-ink" d="M19 125H305"/>
+<path class="s-blue" d="M65 23L119 125L173 23M105 87L105 99L95 93M162 30L173 23L174 36"/>
+<path class="s-mut dash" d="M119 125L173 227"/>
+<path class="s-red" d="M144 78A53 53 0 0 1 144 172M94 125A25 25 0 0 1 107 103"/>
+<text class="b" x="9" y="26">入射光</text><text class="b" x="183" y="26">繞射光</text>
+<text class="m" x="182" y="226">原本直走的方向</text>
+<text class="r" x="81" y="108">θ</text><text x="144" y="112">θ</text><text x="144" y="148">θ</text>
+<text class="r" x="184" y="100">2θ ＝ 124.1°</text><text x="270" y="116">晶面</text>
+</svg></div>
+<p>先看藍色入射光與水平晶面之間的小角 θ。若光沒轉彎，它會沿灰色虛線繼續往右下。儀器從這條虛線量到右上的繞射光，先走一個 θ 到水平，再走一個 θ 到繞射光，所以讀到 2θ。</p>
+<p>下層光在進入和離開時各多走 d sinθ，合起來是 2d sinθ。要讓波峰對波峰，多走的路要等於整數個波長。題目給的 n＝1，代表剛好差一個波長 λ＝0.1790 nm。</p>
+<div class="calc">nλ ＝ 2d sinθ<br>兩邊同除以 2d，留下 sinθ<br>sinθ ＝ (1 × 0.1790) ÷ (2 × 0.1013284…)<br>＝ 0.88326667…<br>θ ＝ sin⁻¹(0.88326667…) ＝ 62.03897…°<br>2θ ＝ 124.07793…° ≈ <b>124.1°</b></div>
+<p><b>計算機按法</b>　先切 DEG（角度）。按 0.2866 ÷ √(8) ＝，接著按 0.1790 ÷ (2 × Ans) ＝，再按 SHIFT → sin → Ans → ＝，最後乘 2。Ans 代表上一個結果，sin⁻¹ 是反查角度。若先把 θ 寫成 62.0° 再乘 2，就會丟掉最後一位。</p>
+<details><summary>換你算　如果同一題改成 (200)，還要除以 √8 嗎？</summary>
+<p>改成 h＝2、k＝0、l＝0。指數和 2 是偶數。平方和為 4，所以 d₂₀₀＝0.2866÷√4＝0.1433 nm。代回 sinθ＝0.1790÷(2×0.1433)＝0.62456…，θ≈38.6502°，所以 2θ≈77.3°。間距比 (220) 大，相同波長下繞射角就比較小。</p></details>
+<p class="zh">延伸閱讀　<a href="https://dictionary.iucr.org/Reflection_conditions">國際晶體學聯合會的繞射條件表</a>中，body centred 一列的 2n 表示偶數。</p>
+</aside>
 <article class="q" id="ex-bcc">
-  <div class="qtag">例題（板書 18）<span class="lv">★★ 懂一個觀念</span></div>
+  <div class="qtag">例題（板書 18）<span class="lv">★★ 晶面間距與繞射角</span></div>
   <p class="qen">Q: For BCC iron, compute (a) the interplanar spacing, (b) the diffraction angle for the (220) set of planes. (lattice spacing for iron = 0.2866 nm, wavelength for X-ray = 0.1790 nm, n = 1)<span class="src">老師在題目旁標註：(a) d<sub>hkl</sub> = ?　(b) 2θ ?</span></p>
 
   <div class="ans"><span class="lab">考卷寫法</span>
     <p><b>答：(a) d₂₂₀ = 0.1013 nm　(b) 2θ = 124.1°</b></p>
     <p>① cubic → d = a/√(h²+k²+l²) = 0.2866/√(2²+2²+0²) = 0.2866/√8 = <b>0.1013 nm</b></p>
-    <p>② Bragg：nλ = 2d sinθ → sinθ = (1)(0.1790)/(2×0.1013) = 0.883</p>
-    <p>③ θ = 62.0° → 繞射角 2θ = <b>124.1°</b>（儀器量的是入射光與繞射光的夾角 2θ）</p>
-    <p class="eng"><b>English：</b>① For a cubic crystal, d = a/√(h²+k²+l²) = 0.2866/√8 = 0.1013 nm. ② Bragg's law: sinθ = nλ/2d = 0.1790/(2 × 0.1013) = 0.883. ③ θ = 62.0°, so the diffraction angle 2θ = 124.1°.</p>
+    <p>② Bragg：nλ = 2d sinθ → sinθ = (1)(0.1790)/(2×0.1013284…) ≈ 0.88327</p>
+    <p>③ θ ≈ 62.039° → 繞射角 2θ = <b>124.1°</b>（儀器量的是入射光與繞射光的夾角 2θ）</p>
+    <p class="eng"><b>English：</b>① For a cubic crystal, d = a/√(h²+k²+l²) = 0.2866/√8 = 0.1013 nm. ② Bragg's law: sinθ = nλ/2d = 0.1790/(2 × 0.1013284…) ≈ 0.88327. ③ θ ≈ 62.039°, so the diffraction angle 2θ = 124.1°.</p>
   </div>
 
   <div class="short"><span class="lab">簡答版</span>
-    <p class="zhm"><b>答案：d₂₂₀ = 0.1013 nm，繞射角 2θ = 124.1°。</b>鐵是立方晶，面間距用 <span class="eq">d = a/√(h²+k²+l²)</span>，(220) 的 h²+k²+l² = 8，所以 d = 0.2866/√8 = 0.1013 nm。再代入 Bragg 定律 <span class="eq">nλ = 2d sinθ</span>，n = 1 時 sinθ = 0.883，θ = 62.0°。題目問的繞射角是 2θ，所以答 124.1°。</p>
-    <p class="ens">English：d₂₂₀ = a/√8 = 0.1013 nm. From nλ = 2d sinθ, sinθ = 0.883 and θ = 62.0°, so 2θ = 124.1°.</p>
+    <p class="zhm"><b>答案：d₂₂₀ = 0.1013 nm，繞射角 2θ = 124.1°。</b>鐵是立方晶，面間距用 <span class="eq">d = a/√(h²+k²+l²)</span>，(220) 的 h²+k²+l² = 8，所以 d = 0.2866/√8 = 0.1013 nm。再代入 Bragg 定律 <span class="eq">nλ = 2d sinθ</span>，n = 1 時 sinθ ≈ 0.88327，θ ≈ 62.039°。題目問的繞射角是 2θ，所以答 124.1°。</p>
+    <p class="ens">English：d₂₂₀ = a/√8 = 0.1013 nm. From nλ = 2d sinθ, sinθ ≈ 0.88327 and θ ≈ 62.039°, so 2θ = 124.1°.</p>
   </div>
 
   <div class="basics"><h3>從零開始</h3>
@@ -991,15 +1134,15 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
     <ul>
       <li><b>BCC（體心立方，body-centered cubic）</b>：立方體 8 個角各一顆原子，正中央再一顆。室溫的鐵就是 BCC。</li>
       <li><b>晶格常數 a</b>（板書寫 lattice spacing）：這個立方體一邊的長度，鐵是 0.2866 nm。</li>
-      <li><b>(220) 晶面</b>：用米勒指數（Miller indices）h k l 命名的一整組互相平行的原子面。數字越大，這組面排得越密。</li>
+      <li><b>(220) 晶面</b>：米勒指數（Miller indices）依序為 h＝2、k＝2、l＝0。x、y 各在半格處取點，連成線後沿 z 軸向上延伸。</li>
       <li><b>面間距 d<sub>hkl</sub>（interplanar spacing）</b>：同一組平行晶面裡，相鄰兩片之間的距離。</li>
       <li><b>θ 與 2θ</b>：θ 是 X 光和晶面的夾角；2θ 是入射光和繞射出去的光之間的夾角，繞射儀的橫軸就是 2θ。</li>
       <li><b>n</b>：繞射級數，路徑差是幾個波長。題目給 n = 1。</li>
     </ul>
     <p class="step"><b>第 1 步：生活比喻。</b>合唱團站兩排階梯，前排和後排唱同一首歌。後排的聲音傳到你耳朵時，要多走一小段路。① 階梯每層的高度就是 d。② 後排多走的路是 2d sinθ。③ 你站的角度決定多走多少；只有在「多走的路剛好是一整拍」的角度，兩排才同步、最大聲。這個角度就是繞射角。</p>
-    <p class="step"><b>第 2 步：① 先算 d。</b>立方晶裡，(100) 面的間距就是 a。指數變大，同一個立方體裡切出更多片平行面，面就擠得更近：(110) 是 a/√2，(220) 再擠一倍是 a/√8。公式寫成 d = a/√(h²+k²+l²)，代數字：0.2866 ÷ 2.828 = <b>0.1013 nm</b>。</p>
-    <p class="step"><b>第 3 步：② 為什麼是 2d sinθ。</b>看上面的推導圖：光 2 打到下層原子 Q，比光 1 多走 SQ 和 QT 兩段。三角形 PSQ 的斜邊是 d，SQ 是 θ 的對邊，所以 SQ = d sinθ；QT 也一樣。多走的總長 2d sinθ 等於 nλ 時，兩道光同相，訊號加強。代數字：sinθ = (1)(0.1790) ÷ (2 × 0.1013) = 0.883。</p>
-    <p class="step"><b>第 4 步：③ 換成角度。</b>θ = sin⁻¹(0.883) = 62.0°（計算機要在 DEG 模式）。老師在題目旁寫「2θ?」，繞射圖譜的橫軸也是 2θ，所以答案寫 <b>2θ = 124.1°</b>。</p>
+    <p class="step"><b>第 2 步：① 先算 d。</b><a href="#bragg-guide">看四組晶面圖</a>。從 (100) 到 (200)，間距從 a 變成 a/2。同樣地，(110) 到 (220) 的間距從 a/√2 減半為 a/√8。公式寫成 d = a/√(h²+k²+l²)，代數字：0.2866 ÷ √8 ≈ <b>0.1013 nm</b>。</p>
+    <p class="step"><b>第 3 步：② 為什麼是 2d sinθ。</b>看上面的推導圖：光 2 打到下層原子 Q，比光 1 多走 SQ 和 QT 兩段。三角形 PSQ 的斜邊是 d，SQ 是 θ 的對邊，所以 SQ = d sinθ；QT 也一樣。多走的總長 2d sinθ 等於 nλ 時，兩道光同相，訊號加強。代數字：sinθ = (1)(0.1790) ÷ (2 × 0.1013284…) ≈ 0.88327。</p>
+    <p class="step"><b>第 4 步：③ 換成角度。</b>θ = sin⁻¹(0.88326667…) ≈ 62.039°（計算機要在 DEG 模式）。老師在題目旁寫「2θ?」，繞射圖譜的橫軸也是 2θ，所以答案寫 <b>2θ = 124.1°</b>。</p>
     <div class="mapback"><b>對回考卷寫法：</b>考卷的 ① = 第 2 步的 d 公式，② = 第 3 步的 Bragg 定律，③ = 第 4 步把 θ 乘 2。<br><b>English：</b>Using d = a/√(h²+k²+l²) and Bragg's law nλ = 2d sinθ, d₂₂₀ = 0.1013 nm and the diffraction angle 2θ = 124.1°.</div>
   </div>
 
@@ -1023,7 +1166,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 
 </div>
 
-  <div class="key"><span class="lab">考試關鍵句</span><p>d<sub>220</sub> = a/√8 = 0.1013 nm; by Bragg's law sinθ = nλ/2d = 0.883, so θ = 62.0° and 2θ = 124.1°.</p></div>
+  <div class="key"><span class="lab">考試關鍵句</span><p>d<sub>220</sub> = a/√8 = 0.1013 nm; by Bragg's law sinθ = nλ/2d ≈ 0.88327, so θ ≈ 62.039° and 2θ = 124.1°.</p></div>
   <p class="note">出處：板書 17（Bragg 推導）、板書 18（例題）；講義 Chapter 4 The Structure of Crystalline Solids 第 47–49 張「X-Ray Diffraction」。</p>
 </article>
 
@@ -2615,7 +2758,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   for(const y of [100,190])for(let x=80;x<=440;x+=60)s+='<circle class="atom" cx="'+x+'" cy="'+y+'" r="9"/>';
   g.innerHTML=s;
   // Bragg slider
-  const d=0.1013,lam=0.1790,th=document.getElementById('th'),thv=document.getElementById('thv'),out=document.getElementById('out');
+  const d=0.2866/Math.sqrt(8),lam=0.1790,th=document.getElementById('th'),thv=document.getElementById('thv'),out=document.getElementById('out');
   function upd(){const t=+th.value,path=2*d*Math.sin(t*Math.PI/180),n=path/lam,hit=Math.abs(n-Math.round(n))<0.012&&Math.round(n)>=1;
     thv.textContent=t.toFixed(1)+'°';
     out.textContent='2d sinθ = '+path.toFixed(4)+' nm = '+n.toFixed(3)+' λ　'+(hit?'→ 接近整數個波長，建設性干涉（精確值 θ = '+(Math.asin(lam/2/d)*180/Math.PI).toFixed(2)+'°，2θ = '+(Math.asin(lam/2/d)*360/Math.PI).toFixed(1)+'°）':'→ 未達整數倍，沒有完全同相');
@@ -2648,7 +2791,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   get('exit').onclick=()=>reader.close();
   reader.onclose=()=>content.replaceChildren();
   const aids={
-    'ex-cal':[545,463],'pq-std-add':['standard-demo',652,672,545],'ex-bcc':[889],
+    'ex-cal':[545,463],'pq-std-add':['standard-demo',652,672,545],'ex-bcc':['bragg-guide',889],
     'sim-s7':[984,1029,1124,1131],'sim-s8-flame':[1205,1331],'sim-s8-atom':[1333,1452],
     'sim-s9':[1526,1564],'ex-ams-mass':[1715,1758],'sim-s10':[1680,1893],
     'ex-res':[1858],'sim-s11-tof-mag':[2036,2083],'sim-s11-sum':[2101],
@@ -2658,6 +2801,12 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
     return aids[card.id].map(key=>{
       const note=get(typeof key==='number'?'hint-'+key:key).cloneNode(true);
       note.removeAttribute('id');
+      note.querySelectorAll('svg').forEach(svg=>{
+        svg.removeAttribute('tabindex');
+        svg.setAttribute('role','img');
+        svg.setAttribute('aria-label',svg.getAttribute('aria-label').replace(/^放大查看 /,''));
+        svg.style.cursor='auto';
+      });
       return note;
     });
   }
@@ -2688,11 +2837,21 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
       answer.hidden=!answer.hidden;
       reveal.textContent=answer.hidden?'看答案與解析':'收起答案';
     };
+    if(card.id==='ex-bcc'){
+      // The interactive slider belongs to the main article only.
+      const link=document.createElement('a');
+      link.href='#th';
+      link.textContent='回原題操作角度滑桿';
+      link.onclick=()=>reader.close();
+      answer.querySelector('.why').replaceChildren(link);
+    }
+    answer.querySelectorAll('a[href^="#"]').forEach(link=>link.onclick=()=>reader.close());
     const tag=card.querySelector('.qtag').cloneNode(true);
     tag.querySelector('.help-key').remove();
     const extra=document.createElement('details');
     extra.innerHTML='<summary>白話解題與符號</summary>';
     extra.append(...hints(card));
+    extra.open=card.id==="ex-bcc";
     answer.prepend(extra);
     content.replaceChildren(tag,card.querySelector('.qen').cloneNode(true),reveal,answer);
     show('自測 '+(index+1)+' / '+cards.length,false);
@@ -2793,7 +2952,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   const wrap=document.querySelector('.wrap');
   // Append new notes to preserve all legacy stroke indices.
   const original=Array.from(wrap.children).filter(el=>!el.matches('.plain'));
-  const anchors=original.concat(Array.from(wrap.querySelectorAll(':scope > .plain')));
+  const anchors=original.concat(Array.from(wrap.querySelectorAll(':scope > .plain:not(.miller)')),document.getElementById('bragg-guide'));
 
   const isTouchCapable=window.matchMedia('(pointer: coarse)').matches;
   const state={
