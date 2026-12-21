@@ -249,6 +249,35 @@ html:has(#reader[open]){overflow:hidden}
 .light-demo summary{color:var(--blue);cursor:pointer;font-weight:600}
 @media(max-width:500px){.flame-tour{padding:10px}.flow-switch button{font-size:13px;flex:1 0 auto;padding:9px 4px}}
 @media print{.burner g{opacity:1!important}.flow-switch,.flow-stop{display:none}}
+.instrument h4{margin:0;color:var(--blue);font-size:17px}
+.instrument summary{color:var(--teach);cursor:pointer;font-weight:600}
+.instrument details{background:var(--teach-soft);padding:9px 12px;border-radius:8px}
+.instrument .fig{margin:0;padding:6px}
+.instrument .fig svg{max-width:510px;margin:auto}
+.instrument .cap{text-align:center}
+.instrument .flow-switch button{font-size:13px;padding:8px}
+.route-caption{display:grid;background:var(--blue-soft);border-radius:7px;margin:10px 0}
+.route-caption p{grid-area:1/1;padding:10px;margin:0}
+.route-caption p[hidden]{display:block!important;visibility:hidden}
+.route-map .case,.route-map .shell,.route-map .pool{stroke:var(--muted);fill:var(--paper);stroke-width:1.3}
+.route-map .shell{fill:var(--rule)}
+.route-map .pool{fill:var(--blue-soft);stroke:var(--blue)}
+.route-map .wall{fill:none;stroke:var(--muted);stroke-width:6}
+.route-map .blue{color:var(--blue);fill:currentColor}
+.route-map .amber{color:var(--amber);fill:currentColor}
+.route-map .red{color:var(--red);fill:currentColor}
+.route-map .green{color:var(--teach);fill:currentColor}
+.route-map .travel{stroke:currentColor;stroke-width:3.3;fill:none;stroke-linecap:round;stroke-dasharray:4 9;animation:guide-flow 1.25s linear infinite}
+.route-map .phase{opacity:.23}
+.route-map[data-part="0"] .phase,.route-map[data-part="1"] .p1,.route-map[data-part="2"] .p2,.route-map[data-part="3"] .p3,.route-map[data-part="4"] .p4{opacity:1}
+.route-map .runner{animation:race-slow 5s linear infinite}
+.route-map .fast{animation-name:race-fast}
+.instrument.offpage .travel,.instrument.offpage .runner,.route-map.still .runner,.route-map.still .travel{animation-play-state:paused}
+@keyframes guide-flow{to{stroke-dashoffset:-39}}
+@keyframes race-slow{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(231px)}}
+@keyframes race-fast{0%,10%{transform:translateX(0)}50%,100%{transform:translateX(231px)}}
+@media(max-width:560px){.instrument{padding:10px}.instrument .flow-switch button{flex:auto;padding:7px 4px}}
+@media print{.route-map .phase{opacity:1}.instrument .flow-switch,.instrument .cap{display:none}}
 </style>
 </head>
 <body>
@@ -326,6 +355,7 @@ html:has(#reader[open]){overflow:hidden}
     <span class="qi-lab">板書模擬題（7 題）</span>
     <a class="sq" href="#sim-s7">§7 光電・原子vs分子・放光</a>
     <a href="#flame">§8 火焰霧化器動圖</a>
+    <a href="#furnace">石墨爐</a><a href="#hydride">氫化物與冷蒸氣</a><a href="#lamps">兩種燈</a><a href="#single">單光束</a><a href="#double">雙光束</a><a href="#icp">ICP-MS</a><a href="#ion-source">離子源</a><a href="#resolution">解析度</a><a href="#multiplier">電子倍增管</a><a href="#aes">元素分析比較</a><a href="#race">TOF</a><a href="#sector">磁扇</a><a href="#reactor">生物反應器</a>
     <a class="sq" href="#sim-s8-flame">§8 火焰三區＆Mg/Ag/Cr</a>
     <a class="sq" href="#sim-s8-atom">§8 四種霧化技術比較</a>
     <a class="sq" href="#sim-s9">§9 單／雙光束＆Chopper</a>
@@ -2929,6 +2959,172 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
     out.classList.toggle('hit',hit);}
   th.addEventListener('input',upd);upd();
 })();
+(function(){
+const T=(x,y,t,c='')=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" class="'+c+'">'+t+'</text>',
+P=(d,c='s-mut')=>'<path class="'+c+'" d="'+d+'"/>',
+R=(x,y,w,h,c='case')=>'<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5"/>',
+C=(x,y,r=4,c='blue')=>'<circle class="'+c+'" cx="'+x+'" cy="'+y+'" r="'+r+'"/>',
+F=(d,c='blue')=>'<path class="travel '+c+'" d="'+d+'"/>',
+G=(i,s)=>'<g class="phase p'+i+'">'+s+'</g>',
+dots=(pts,c='blue',r=4)=>pts.map(([x,y])=>C(x,y,r,c)).join(''),
+lamp=(y)=>R(6,y-15,44,30)+T(28,y+5,'燈'),
+box=(x,y,w,s)=>R(x,y-16,w,32)+T(x+w/2,y+5,s),
+tube=(x,y,w)=>R(x,y-21,w,42,'shell')+R(x+3,y-12,w-6,24),
+gas=(x,y)=>dots([[x,y],[x+18,y-6],[x+36,y+5],[x+51,y-4],[x+66,y+5]]);
+const lessons=[];
+function add(section,id,title,intro,svg,steps,tip,test,answer){lessons.push({section,id,title,intro,svg,steps,tip,test,answer})}
+
+add('8-3','furnace','石墨爐｜一滴水進去，為什麼只看到一個尖峰？',
+'火焰法一直吸新樣品。石墨爐把一小滴留在管內，分幾次改變溫度。看同一根管子裡，這滴水先後變成什麼。',
+tube(78,117,200)+P('M160 105V77H192V105','s-ink')+T(253,86,'石墨管')+lamp(117)+box(287,117,66,'測光')+
+G(1,P('M163 14H187L179 49H171Z','s-blue')+C(175,61,6)+F('M175 65V119')+T(245,30,'滴入樣品','b')+C(175,123,6))+
+G(2,F('M164 119Q109 109 60 110','amber')+F('M189 119Q240 109 284 110','amber')+dots([[165,125],[174,124],[185,125]],'amber')+T(78,24,'水分蒸發、雜質排出')+F('M54 157H301','green')+T(70,149,'外層氬氣','sm'))+
+G(3,gas(142,116)+F('M50 117H287','green')+T(77,65,'自由原子短暫出現','b')+P('M84 165V226H291')+P('M85 224H149Q165 223 175 173Q184 224 205 224H288','s-red')+T(105,184,'吸光度','sm')+T(252,217,'時間 →','sm')+T(210,180,'峰高 H','r')),
+[['滴入','看上方的加樣孔。水滴直接落在石墨管裡，不用經過火焰法的噴嘴與擋板，少了大滴排掉的損失。'],['乾燥與灰化','先把水蒸掉，再加熱移除部分干擾成分。內氣流把蒸氣帶出，外氣流隔開氧氣，保護高溫管壁。'],['原子化與讀值','快速加熱後，待測元素短暫變成氣態自由原子。吸光度衝高，原子散去後又降回來。曲線的橫軸是時間，每次進樣只產生一個短峰。']],
+'先畫橫管和上方小孔，再畫穿管的光。Ar 是氬氣，H 是峰高。依課堂圖，用已知濃度的峰高做校正，再查未知樣品。','為什麼用量少、靈敏度高，分析卻慢？','樣品直接留在管內，量測時原子也能停留較久。但每一滴都要經歷乾燥、灰化、原子化與冷卻，才輪到下一滴。');
+const vessel=P('M58 70V110L14 201Q10 214 24 214H124Q138 214 134 202L90 110V70Z','s-ink')+P('M37 157H111L133 206H16Z','pool')+P('M74 76V45H206V91','s-ink')+tube(148,113,120)+box(99,113,44,'燈')+box(278,113,76,'測光');
+for(const cold of [false,true]){
+add('8-4',cold?'mercury':'hydride',cold?'冷蒸氣法｜為什麼量汞不用再點火？':'氫化物法｜為什麼先讓樣品變成氣體？',
+cold?'沿著同一條管線再走一次。這次瓶裡出來的已經是元素汞蒸氣，可以直接吸收特定波長的光。':'水裡有很多其他成分。先把待測元素變成容易逸出的氣態化合物，讓氣體離開液體，再送去測量。',
+vessel+G(1,dots([[51,177],[69,166],[99,181],[84,196]])+T(74,235,cold?'溶液中的汞':'含待測物的溶液','b')+T(245,212,cold?'Hg²⁺ 變為 Hg⁰':'生成揮發性氫化物','b'))+
+G(2,F('M70 177V46H206V102')+T(135,29,'載氣帶著蒸氣走','b')+T(265,67,cold?'汞蒸氣':'氫化物'))+
+G(3,gas(175,112)+F('M143 113H278','green')+T(237,164,cold?'室溫吸收管':'加熱分解成自由原子','r')+(cold?'':P('M166 144q-6 -6 0 -10M205 144q-6 -6 0 -10M244 144q-6 -6 0 -10','s-red'))),
+cold?[['溶液中','看瓶子裡的藍點。Hg 是汞，Hg²⁺ 是帶兩個正電荷的汞離子，仍留在溶液裡。'],['變成蒸氣','還原後得到 Hg⁰。右上角 0 代表電中性。元素汞在室溫下就有足夠的蒸氣，載氣把它帶入吸收管。'],['直接測光','燈光橫穿含汞蒸氣的管子。冷蒸氣的「冷」指量測時不用火焰加熱，並不需要冷凍。']]:
+[['瓶內反應','藍點代表樣品中的待測元素。以課本的砷為例，先形成能離開溶液的揮發性氫化物。'],['氣液分離','載氣把氫化物沿上方管線帶走，許多不揮發的成分留在瓶內。此時離開瓶子的仍是化合物。'],['加熱與測光','吸收管受熱，把氫化物分解成自由原子。燈光穿過這些原子，右側量還剩多少光。']],
+'畫左下反應瓶、上方導管、右側吸收管，最後補上橫穿管子的光。'+(cold?'冷蒸氣法在管下寫「室溫」。':'氫化物法在管下標「加熱」。'),
+'兩種方法都有氣體，怎麼從圖上分辨？','先看吸收管要不要加熱。氫化物進管還要分解，元素汞蒸氣到管內已經可以吸光。');
+}
+
+add('9-1','lamps','兩種燈｜樣品在吸光，燈裡的原子卻在發光',
+'沿用量鎂的例子。樣品裡的鎂只吸收特定波長。讓燈裡的鎂原子先發出對應的光，就能拿來測樣品。兩種燈的差別是怎麼讓原子發光。',
+T(180,20,'中空陰極燈 HCL')+R(18,36,252,60)+P('M99 46H44V85H99','wall')+P('M181 42V59M181 74V90','wall')+
+G(1,F('M163 58H55','amber')+T(144,51,'Ar⁺','sm')+T(69,117,'金屬陰極')+C(65,64,5,'amber'))+
+G(2,dots([[85,69],[105,57],[120,79]])+F('M98 67H344','green')+T(313,51,'特徵光'))+
+T(180,144,'無極放電燈 EDL')+R(28,161,217,48)+G(3,P('M56 155v60m17 -60v60m17 -60v60m17 -60v60m17 -60v60','s-red')+gas(145,184)+F('M176 185H344','green')+T(99,235,'射頻線圈 RF','r')+T(309,170,'特徵光')),
+[['HCL 撞擊','看上圖左邊開口朝右的金屬杯。帶正電的氣體離子撞向負極，把少量金屬原子從表面撞出來，叫濺射。'],['HCL 發光','這些金屬原子碰撞受激，回到較低能階時發出特徵光。上圖綠線才是送到樣品的光。'],['EDL 比較','改看下圖。密封管外的射頻或微波提供激發所需的能量，管內沒有像上方那樣的一對放電電極。']],
+'HCL 以中空金屬陰極提供元素，EDL 靠外部電磁場激發。Ar⁺ 是帶正電的氬離子，RF 是射頻。','為什麼不隨便用一盞白燈？','原子吸收的波長範圍很窄。元素專用燈能把光集中在剛好會被吸收的窄線上。');
+add('9-2','single','單光束｜先量空白，再換樣品',
+'想知道樣品擋掉多少光，要先知道原本有多少光。單光束用同一條路，分兩次量。跟著綠線走到右邊，再往下看電訊號。',
+lamp(82)+tube(85,82,102)+box(224,82,64,'單光器')+box(225,181,62,'PMT')+box(87,181,87,'讀數')+T(136,48,'原子化區')+T(312,141,'快門')+P('M241 134H254M259 134H271','s-ink')+
+G(1,F('M50 78H223','green')+T(116,24,'空白 I₀ ＝ 100','b'))+
+G(2,gas(104,82)+F('M50 88H222','green')+T(132,124,'樣品 I ＝ 40','b'))+
+G(3,F('M256 98V164','green')+F('M224 181H174','amber')+T(180,225,'光 → 電訊號 → 吸光度')),
+[['先量空白','放入不含待測元素的空白。把偵測器收到的光記成 I₀，假設有 100 格。空白包含溶劑等背景。'],['再量樣品','保持光路不變，換成樣品。自由原子吸收一部分光，現在只剩 I＝40 格。I 是剩下的光，60 格才是這次少掉的量。'],['讀出數字','兩次量測都經過單光器選波長，快門控制通光，光電倍增管 PMT 將光變成電訊號。吸光度 A＝log₁₀(100÷40) ≈ 0.398。']],
+'一條光路從燈走到 PMT。I₀ 的 0 指空白基準，T＝I/I₀ 是透過率，A＝−log₁₀T。','如果換樣品時燈也變暗了呢？','儀器會把燈變暗造成的光量下降也算進去，吸光度可能偏高。下一台雙光束就多留一條路來追蹤燈的變化。');
+add('9-3','double','雙光束｜怎麼知道是樣品吸光，還是燈變暗？',
+'同一盞燈分時走兩條路。按上路、下路看看，只有一條路會遇到待測原子。圖把幾面反射鏡簡化成轉角。',
+lamp(116)+C(85,116,16,'case')+P('M75 127L95 105','s-ink')+T(34,157,'切光器')+T(172,21,'上路 · 參考光')+T(171,213,'下路 · 樣品光')+tube(115,175,112)+gas(137,175)+P('M50 116H85V45H254V175H85V116M254 116H307')+P('M243 127L265 105','s-ink')+T(281,91,'合光')+box(308,116,46,'選光')+box(302,191,54,'PMT')+
+G(1,F('M50 116H85V45H254V116H307','blue')+T(165,67,'I₀ ＝ 100','b'))+
+G(2,F('M50 116H85V175H254V116H307','green')+T(170,142,'I ＝ 40'))+
+G(3,F('M331 133V174','green')+F('M77 130L59 232H239','amber')+F('M327 208V232H315','amber')+box(239,228,76,'同步比較')),
+[['上路','切光器把這一刻的燈光導向參考路，繞過樣品。它反映燈現在有多亮。簡化假設校正後讀到 100 格。'],['下路','下一刻改走樣品路。光穿過原子後剩 40 格。兩路最後都經過同一套選光和偵測裝置。'],['一起比較','切光器把節奏傳給同步放大器，讓儀器分得出哪一筆是參考、哪一筆是樣品。比值 40÷100＝0.4。若燈暗一半，20÷50 還是 0.4。']],
+'畫圖時把切光器 chopper 放在分岔點，合光後接單光器和 PMT。橘色虛線代表同步訊號，沒有第三束光。','參考路能消掉火焰本身的所有干擾嗎？','不能。參考路繞過火焰，能追蹤共同的燈源變動，樣品路獨有的背景吸收仍要另外校正。');
+
+add('10-2','ion-source','質譜的入口｜水樣和固體表面，怎麼變成離子？',
+'前面的原子吸收法量剩下的光。質譜要把帶電粒子送進分析器。先分清兩個入口，下圖上下兩排是不同儀器的做法。',
+T(180,21,'上排 · ICP 電漿離子源')+P('M20 57H97M20 76H97')+P('M95 67Q132 20 203 67Q132 114 95 67Z','pool')+T(46,99,'細霧')+T(142,110,'電漿')+T(178,144,'下排 · SIMS 固體表面')+R(31,209,162,17,'shell')+T(291,132,'送往分析器')+
+G(1,F('M18 67H125')+dots([[66,55],[79,74],[94,66]])+F('M147 67H327','amber')+T(250,52,'金屬離子 ⁺','r'))+
+G(2,F('M40 158L108 207','blue')+F('M108 207Q151 152 216 173H330','amber')+T(44,200,'入射離子','sm')+T(242,199,'二次離子 ⁺','r')),
+[['液體 → ICP','水樣先噴成細霧。進入高溫電漿後，溶劑離開、化合物拆開，部分原子失去電子，變成正離子。'],['固體 → SIMS','入射離子撞上固體表面，撞出來的粒子中有一部分帶電。這些從表面出來的離子叫二次離子，才是拿去分析的對象。']],
+'ICP 是感應耦合電漿，SIMS 是二次離子質譜。藍線是輸入，橘線是送去分析的離子。','為什麼只把液體變成霧還不夠？','霧滴裡仍有許多物質。分析器需要帶電的粒子，才能用電場或磁場改變它們的運動。');
+add('10-4','icp','ICP-MS｜跟著一顆鎂離子走到偵測器',
+'樣品是含鎂水。先看上排從左往右，再沿右側往下，最後看下排從右往左。為了讓手機看得清楚，圖把直線的儀器折成兩排，轉角只代表接續。',
+T(64,21,'① 電漿火炬')+P('M9 51H103M9 89H103')+P('M29 42V98M43 42V98M57 42V98','s-red')+T(48,118,'RF 線圈','r')+T(166,21,'② 錐孔')+P('M137 64L166 39M137 76L166 101M175 64L204 39M175 76L204 101','s-ink')+T(273,21,'離子透鏡')+P('M235 45V62M235 78V94M256 45V62M256 78V94M277 45V62M277 78V94','wall')+
+T(192,148,'③ 四極柱（側視）')+R(119,162,151,12,'shell')+R(119,194,151,12,'shell')+box(9,184,85,'偵測器')+T(54,221,'④ 計數')+
+G(1,F('M10 70H69')+P('M68 70Q83 28 132 70Q83 112 68 70Z','pool')+T(90,75,'Mg⁺','b'))+
+G(2,F('M112 70H315V184H273','amber')+T(253,114,'進入真空'))+
+G(3,F('M273 184Q250 194 229 184T185 184T140 184H94','green')+P('M272 184L235 165','s-red')+T(194,227,'合適的 m/z 通過'))+
+G(4,F('M52 167V148H12','amber')),
+[['產生離子','Ar 是氬氣。RF 是射頻，線圈提供維持電漿的能量。看藍色水霧進入電漿，鎂原子失去一個電子就成了 Mg⁺。'],['送進真空','取樣錐、截取錐的小孔讓部分離子進入逐步降壓的區域。離子透鏡用電場整理飛散的離子，讓更多離子進入下一段。'],['挑出 m/z','四根金屬棒圍著中央通道，側面只畫兩根。電場讓特定質荷比的離子能穩定穿過。看綠線到左邊，紅線代表偏離通道的離子。'],['數出訊號','偵測器把到達的離子變成電訊號。改變四極柱的電壓，依序記錄各個 m/z 的訊號，就能畫出質譜圖。']],
+'考試從左至右畫成直線即可。火炬產生離子，錐孔接真空，透鏡聚焦，四極柱篩選，電子倍增管偵測。','哪一段負責分開鎂的不同同位素？','四極柱。假設都帶一個正電荷，鎂 24 和鎂 26 的 m/z 約為 24 和 26，可在不同設定下通過。');
+add('11-1','resolution','解析度｜明明有兩種離子，為什麼只看到一座峰？',
+'兩群離子的位置很接近。先看上排較寬的峰，再看下排較窄的峰。左右兩條灰色直線一直在同一位置。',
+P('M44 19V100H330M44 137V218H330','s-ink')+P('M156 12V218M214 12V218','s-mut dash')+T(156,238,'100.0')+T(214,238,'100.1')+T(307,237,'m/z')+
+G(1,P('M45 98H70C115 98 123 28 185 28S255 98 300 98H326','s-red')+T(90,24,'峰重疊','r'))+
+G(2,P('M45 216H120C148 216 140 145 156 145S168 214 185 214S198 145 214 145S222 216 255 216H326','s-blue')+T(88,151,'能分開','b'))+
+G(3,P('M156 119H214M156 113V125M214 113V125','s-ok')+T(262,124,'Δm ＝ 0.1')),
+[['峰太寬','每個峰都有寬度，兩個靠近的峰可能疊成一個鼓包。縱軸是訊號強度，橫軸是質荷比。'],['峰變窄','分析器能分得更細時，同一對峰之間出現低谷，這才看得出是兩群離子。'],['算 R','相距 100.1−100.0＝0.1。用題目的近似定義，R＝m/Δm＝100÷0.1＝1000。']],
+'R 是解析能力，m 取其中一個峰的位置，Δm 是要分辨的間距。兩排的峰寬是示意，位置相同。','改成 100.00 和 100.01，需要多少解析能力？','間距只有 0.01，所以 R＝100÷0.01＝10000。間距變成十分之一，解析能力需求提高十倍。');
+add('11-2','multiplier','電子倍增管｜一顆離子怎麼變成可讀的電流？',
+'上一台儀器挑出合適的離子後，還要把微弱的訊號放大。先找藍色入射離子。從第一次撞擊之後，往下傳的是電子。',
+T(180,19,'分立式 · 一片片電極')+P('M58 96H97M133 42H174M210 96H251M304 38V99','wall')+T(75,119,'陰極')+T(154,71,'倍增極','sm')+T(307,119,'收集端')+
+G(1,F('M10 39L77 92')+T(31,89,'離子 ⁺','b'))+
+G(2,F('M77 92L150 45L230 92L299 54','amber')+F('M77 92L163 45L243 92L299 70','amber')+F('M150 45L217 92L299 84','amber')+T(256,35,'電子 e⁻','r'))+
+T(180,151,'連續式 · 同一段內壁反覆撞擊')+P('M30 166Q94 169 105 186H319M30 232Q94 229 105 215H319','wall')+
+G(3,F('M12 183L85 217')+F('M85 217L129 189L166 212L198 189L235 212L270 189L314 211','amber')+F('M166 212L207 189L248 212L288 189L320 201','amber')),
+[['第一次撞擊','離子撞到轉換表面，打出電子。藍色離子到這裡就完成任務，後面是電子在跑。'],['分立式','橘色電子撞下一片電極，再打出更多電子。比方每次多成兩倍，1 → 2 → 4 → 8。這串數字只是說明倍增，實際倍數會變。'],['連續式','改看下圖。彎管的內壁本身就能放出次級電子，不必一片片排電極。來回撞擊後，末端收集到放大的訊號。']],
+'EMT 是電子倍增管。看圖辨認 dynode（倍增極）是分開的金屬片，還是連成一條的管壁。','PMT 跟 EMT 都會放大，差在哪裡？','先看入口。前面 AAS 的光電倍增管 PMT 接收光子，這裡質譜的電子倍增管接收入射離子。兩者後段都能把電子訊號放大。');
+
+add('11-3','race','TOF｜同時出發，看誰先抵達',
+'把漂移管想成同一條跑道。橫向兩條線只是把兩群離子錯開畫，方便比較。兩群經過相同電壓、走一樣長的路。',
+R(20,45,318,108)+P('M79 45V153','s-red dash')+P('M316 50V148','wall')+T(48,32,'加速')+T(191,32,'漂移距離 L')+T(315,32,'終點')+
+G(1,F('M28 83H78M28 132H78','amber')+T(51,107,'V','r')+T(179,184,'同時出發，起算時間 t ＝ 0'))+
+G(2,T(153,70,'m/z ＝ 25','b')+P('M80 83H314','s-mut dash')+'<circle class="blue runner fast" cx="80" cy="83" r="6"/>'+T(265,70,'1 份時間','b'))+
+G(3,T(153,118,'m/z ＝ 100','r')+P('M80 132H314','s-mut dash')+'<circle class="red runner" cx="80" cy="132" r="7"/>'+T(265,118,'2 份時間','r'))+
+T(178,223,'相同 L、V 下，t ∝ √(m/z)'),
+[['起跑','加速電壓 V 給離子動能。線性 TOF 沿管軸出發；正交 TOF 把連續離子束從側面送入，再用脈衝橫向推出一批。下面兩種速度都從加速區出口比較。'],['小 m/z','藍點的質荷比是 25。跑過同一段 L，如果它花了 1 份時間，另一群此時只走一半。按「看全部」可同時看兩點。'],['大 m/z','紅點的質荷比是 100。100÷25＝4，開根號得到 2，所以紅點要用 2 份時間。兩點會一起重跑。']],
+'時間 t＝距離 L ÷ 速度 v。固定 L 和 V，飛行時間隨質荷比的平方根增加。大寫 V 是電壓，小寫 v 是速度。','同樣質量的離子，帶兩個正電會比帶一個正電更快嗎？','會。電荷數 z 加倍，m/z 減半，飛行時間變成原本的 1/√2，約 71%。');
+add('11-4','sector','磁扇｜同一批離子轉彎，誰能穿過出口？',
+'TOF 比到達時間，磁扇看轉彎半徑。把圖當作從上方看，所有離子由左往右進入磁場。下面三條弧線的起點和起始方向都相同。',
+R(96,14,238,173)+T(171,36,'磁場區 B')+P('M10 175H96','s-ink')+T(46,160,'入射 ⁺')+P('M96 146V166M96 184V209','wall')+
+P('M180 66H196M216 66H233','wall')+R(195,44,24,12,'shell')+T(275,54,'偵測器')+
+G(1,F('M12 175H96A65 65 0 0 0 161 110','blue')+T(132,99,'彎太急','b'))+
+G(2,F('M12 175H96A110 110 0 0 0 206 65V56','green')+P('M96 65H180M96 65V145','s-mut dash')+T(132,57,'半徑 r')+T(220,89,'通過'))+
+G(3,F('M12 175H96A185 185 0 0 0 261 74','red')+T(285,131,'彎太少','r'))+T(180,226,'固定電壓和磁場，r ∝ √(m/z)'),
+[['小 m/z','藍線很快就往上彎，半徑太小，還沒到出口的位置就偏離了。'],['剛好通過','綠線沿著正確半徑走，穿過上方兩個灰色擋片中間的縫。只有進入偵測器的離子會被記錄。'],['大 m/z','紅線的半徑更大，超過出口位置。要讓它也穿過同一個縫，可以在加速電壓不變時增加磁場。']],
+'磁場提供向心力。r 是彎曲半徑，B 是磁通密度，板書以 H 表示這一項。出口固定，掃描磁場就能逐一選出不同 m/z。','同樣的離子、相同加速電壓，磁場加倍會怎樣？','半徑 r 與磁場大小成反比，所以半徑變一半，彎得更急。');
+add('11-5','aes','四種分析法｜最後究竟量到什麼？',
+'把同一杯含鎂水想成三份，分別送去不同儀器。先找光從哪裡來，再看最後進入偵測器的東西。',
+G(1,lamp(49)+tube(102,49,106)+gas(124,48)+F('M50 49H286','green')+box(286,49,67,'測光')+T(161,20,'AAS · 量穿過後的光'))+
+G(2,P('M52 128Q112 66 177 128Q112 174 52 128Z','pool')+F('M114 126H288','green')+F('M114 126L184 99','green')+box(286,128,67,'測光')+T(158,93,'ICP-AES · 量電漿發出的光'))+
+G(3,P('M52 206Q112 154 177 206Q112 252 52 206Z','pool')+F('M114 206H287','amber')+box(286,206,67,'數離子')+T(157,178,'ICP-MS · 量離子')+T(205,231,'按 m/z 分離','sm')),
+[['火焰／石墨爐','兩種都是 AAS。外面的燈照進原子化區，吸收越多，右邊收到的光越少。差別在於用火焰還是石墨爐來製造自由原子。'],['ICP-AES','電漿把原子或離子激發到較高能階。它們回到較低能階時自己發光。分光後，從特徵波長判斷元素，再由發光強度校正濃度。'],['ICP-MS','也用電漿，但這次把離子送進質量分析器，依 m/z 分開，最後讀離子訊號。']],
+'AAS 看吸收，AES 看發射，MS 看質荷比。ICP 只告訴你用了哪一種電漿，還要看後面的字母才能知道量什麼。','看到電漿就一定是質譜嗎？','不一定。後面接分光系統量發射光是 ICP-AES，接質量分析器分離離子才是 ICP-MS。');
+
+add('13-3','reactor','四種生物反應器｜從外形認出液體走哪條路',
+'上排看什麼東西在轉，下排看液體通過中空管還是支架。圖中的小方格表示多孔支架，藍線表示液體移動方向。',
+G(1,T(88,19,'SF 攪拌瓶')+R(28,28,118,74)+P('M88 29V47M58 90H116','wall')+R(76,46,24,19,'shell')+F('M42 67Q40 37 64 43M131 50Q144 89 85 77'))+
+G(2,T(265,19,'RWV 旋轉壁')+C(266,67,39,'case')+R(249,56,24,19,'shell')+F('M266 31A36 36 0 1 1 265 31'))+
+G(3,T(88,141,'HF 中空纖維')+R(24,151,127,70)+tube(32,186,111)+F('M12 186H161')+P('M64 173V156M109 197V215','s-ok dash'))+
+G(4,T(267,141,'DP 直接灌流')+R(203,151,127,70)+R(240,153,52,66,'shell')+P('M253 154V218M266 154V218M279 154V218','s-mut')+F('M190 171H340M190 186H340M190 201H340')),
+[['SF','看左上。容器底部的攪拌元件轉動，帶起周圍液體。上方懸掛的是支架。'],['RWV','看右上。圓筒外壁本身在轉動，液體跟著轉。辨認重點是整個圓筒，而非底部的攪拌元件。'],['HF','看左下。藍線沿纖維內部的空腔前進，兩側隔著多孔管壁。綠色虛線代表物質跨壁交換。'],['DP','看右下。液體穿過支架本身的孔隙。辨認時找藍線有沒有直接穿越中央那塊支架。']],
+'SF 和 RWV 比較轉動部件，HF 和 DP 比較流動路徑。','圖上畫了一束細細的空心管，是哪種？','HF。看到中空管先找管壁，看到 DP 則找整塊多孔支架。');
+function init(root){
+ const svg=root.querySelector('.route-map'), buttons=root.querySelectorAll('[data-part]');
+ function choose(k){
+   svg.dataset.part=k;
+
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part===k)));
+   root.querySelectorAll('[data-body]').forEach(p=>p.hidden=p.dataset.body!==k);
+ }
+ buttons.forEach(b=>b.onclick=()=>choose(b.dataset.part));
+ const pause=root.querySelector('.freeze');
+ function pauseAt(on){
+   svg.classList.toggle('still',on);
+   pause.setAttribute('aria-pressed',String(on));
+   pause.textContent=on?'播放流動':'暫停流動';
+ }
+ pauseAt(svg.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches);
+ pause.onclick=()=>pauseAt(!svg.classList.contains('still'));
+}
+// Off-screen diagrams do not need to repaint during long reading sessions.
+const observer=window.IntersectionObserver?new IntersectionObserver(entries=>{
+ for(const item of entries)item.target.classList.toggle('offpage',!item.isIntersecting);
+},{rootMargin:'250px'}):null;
+const heads=[...document.querySelectorAll('.wrap>h3')];
+for(const [i,l] of lessons.entries()){
+ const node=document.createElement('aside');
+ node.className='plain instrument';
+ node.id=l.id;
+ const steps=l.steps.concat([['看全部',l.steps.map((part,i)=>(i+1)+' '+part[0]).join('　／　')+'。可以暫停畫面，先找出各段分別在哪裡。']]);
+ node.innerHTML='<h4>'+l.title+'</h4><p>'+l.intro+'</p><div class="flow-switch" role="group" aria-label="分步讀圖">'+steps.map(([t],j)=>'<button data-part="'+(j===steps.length-1?0:j+1)+'" aria-pressed="'+(j===0)+'">'+(j===steps.length-1?'':(j+1)+' ')+t+'</button>').join('')+'</div><div class="route-caption" aria-live="polite">'+steps.map(([,body],j)=>'<p data-body="'+(j===steps.length-1?0:j+1)+'" '+(j?'hidden':'')+'>'+body+'</p>').join('')+'</div><div class="fig"><svg class="route-map" data-part="1" viewBox="0 0 360 246" role="img" aria-label="'+l.title+'">'+l.svg+'</svg><p class="cap">點圖放大 · 路徑示意 <button class="flow-stop freeze">暫停流動</button></p></div><p class="guide-tip"><strong>讀圖重點　</strong>'+l.tip+'</p><details><summary>'+l.test+'</summary><p>'+l.answer+'</p></details>';
+ const head=heads.find(el=>el.textContent.trim().startsWith(l.section+'　'));
+ const last=lessons[i-1];
+ const after=last&&last.section===l.section?document.getElementById(last.id):head;
+ if(after){after.after(node);init(node);observer?.observe(node)}
+}
+window.initInstrumentGuide=init;
+})();
 // Keep study controls outside .wrap so saved handwriting anchor indices stay stable.
 (function(){
   const get=id=>document.getElementById(id);
@@ -2956,10 +3152,10 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   reader.onclose=()=>content.replaceChildren();
   const aids={
     'ex-cal':[545,463],'pq-std-add':['standard-demo',652,672,545],'ex-bcc':['bragg-guide',889],
-    'sim-s7':[984,1029,1124,1131],'sim-s8-flame':['flame-tour',1205,1331],'sim-s8-atom':['flame-tour',1333,1452],
-    'sim-s9':[1526,1564],'ex-ams-mass':[1715,1758],'sim-s10':[1680,1893],
-    'ex-res':[1858],'sim-s11-tof-mag':[2036,2083],'sim-s11-sum':[2101],
-    'pq-cd':[2209],'pq-fig1':[2209],'pq-pnipam':[2290],'pq-part':[2344],'pq-te-chal':[2416,2464,2485]
+    'sim-s7':[984,1029,1124,1131],'sim-s8-flame':['flame-tour',1205,1331],'sim-s8-atom':['flame-tour','furnace','hydride','mercury',1333,1452],
+    'sim-s9':['lamps','single','double',1526,1564],'ex-ams-mass':[1715,1758],'sim-s10':['ion-source','icp',1680,1893],
+    'ex-res':['resolution',1858],'sim-s11-tof-mag':['race','sector',2036,2083],'sim-s11-sum':['aes',2101],
+    'pq-cd':[2209],'pq-fig1':[2209],'pq-pnipam':[2290],'pq-part':[2344],'pq-te-chal':[2416,2464,'reactor',2485]
   };
   function initFlow(root){
     const svg=root.querySelector('.burner');
@@ -2986,6 +3182,11 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
       const note=get(typeof key==='number'?'hint-'+key:key).cloneNode(true);
       note.removeAttribute('id');
       if(note.matches('.flame-tour'))initFlow(note);
+      if(note.matches('.instrument')){
+        note.classList.remove('offpage');
+        window.initInstrumentGuide(note);
+        note.querySelector('.cap').firstChild.textContent='路徑示意 ';
+      }
       note.querySelectorAll('svg').forEach(svg=>{
         svg.removeAttribute('tabindex');
         svg.setAttribute('role','img');
@@ -3137,7 +3338,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   const wrap=document.querySelector('.wrap');
   // Append new notes to preserve all legacy stroke indices.
   const original=Array.from(wrap.children).filter(el=>!el.matches('.plain'));
-  const anchors=original.concat(Array.from(wrap.querySelectorAll(':scope > .plain:not(.miller,.flame-tour)')),document.getElementById('bragg-guide'),document.getElementById('flame-tour'));
+  const anchors=original.concat(Array.from(wrap.querySelectorAll(':scope > .plain:not(.miller,.flame-tour,.instrument)')),document.getElementById('bragg-guide'),document.getElementById('flame-tour'),...wrap.querySelectorAll(':scope > .instrument'));
 
   const isTouchCapable=window.matchMedia('(pointer: coarse)').matches;
   const state={
