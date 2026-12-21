@@ -355,7 +355,7 @@ html:has(#reader[open]){overflow:hidden}
     <span class="qi-lab">板書模擬題（7 題）</span>
     <a class="sq" href="#sim-s7">§7 光電・原子vs分子・放光</a>
     <a href="#flame">§8 火焰霧化器動圖</a>
-    <a href="#furnace">石墨爐</a><a href="#hydride">氫化物與冷蒸氣</a><a href="#lamps">兩種燈</a><a href="#single">單光束</a><a href="#double">雙光束</a><a href="#icp">ICP-MS</a><a href="#ion-source">離子源</a><a href="#resolution">解析度</a><a href="#multiplier">電子倍增管</a><a href="#aes">元素分析比較</a><a href="#race">TOF</a><a href="#sector">磁扇</a><a href="#reactor">生物反應器</a>
+    <a href="#furnace">石墨爐</a><a href="#hydride">氫化物與冷蒸氣</a><a href="#lamps">兩種燈</a><a href="#single">單光束</a><a href="#pmt">PMT 光電倍增管</a><a href="#double">雙光束</a><a href="#icp">ICP-MS</a><a href="#ion-source">離子源</a><a href="#resolution">解析度</a><a href="#multiplier">電子倍增管 EMT</a><a href="#aes">元素分析比較</a><a href="#race">TOF</a><a href="#sector">磁扇</a><a href="#reactor">生物反應器</a>
     <a class="sq" href="#sim-s8-flame">§8 火焰三區＆Mg/Ag/Cr</a>
     <a class="sq" href="#sim-s8-atom">§8 四種霧化技術比較</a>
     <a class="sq" href="#sim-s9">§9 單／雙光束＆Chopper</a>
@@ -3011,6 +3011,23 @@ G(2,gas(104,82)+F('M50 88H222','green')+T(132,124,'樣品 I ＝ 40','b'))+
 G(3,F('M256 98V164','green')+F('M224 181H174','amber')+T(180,225,'光 → 電訊號 → 吸光度')),
 [['先量空白','放入不含待測元素的空白。把偵測器收到的光記成 I₀，假設有 100 格。空白包含溶劑等背景。'],['再量樣品','保持光路不變，換成樣品。自由原子吸收一部分光，現在只剩 I＝40 格。I 是剩下的光，60 格才是這次少掉的量。'],['讀出數字','兩次量測都經過單光器選波長，快門控制通光，光電倍增管 PMT 將光變成電訊號。吸光度 A＝log₁₀(100÷40) ≈ 0.398。']],
 '一條光路從燈走到 PMT。I₀ 的 0 指空白基準，T＝I/I₀ 是透過率，A＝−log₁₀T。','如果換樣品時燈也變暗了呢？','儀器會把燈變暗造成的光量下降也算進去，吸光度可能偏高。下一台雙光束就多留一條路來追蹤燈的變化。');
+add('9-2','pmt','補充｜把單光束圖裡的 PMT 放大看',
+'單光器挑出要看的波長，光穿過快門後才進入光電倍增管（photomultiplier tube，PMT）。假如光弱到很難量，怎麼把它變成儀器讀得到的訊號？跟著一個成功打出電子的光子走一遍。',
+R(54,32,258,147)+T(179,19,'PMT 真空管剖面')+
+P('M69 76V133M109 55H142M175 151H214M233 55H270M297 82V161','wall')+
+T(70,199,'光陰極')+T(125,47,'D₁')+T(195,171,'D₂')+T(252,47,'D₃')+T(298,199,'陽極')+
+P('M70 138V183M297 165V183')+
+G(1,T(30,84,'光子')+F('M6 104H65','green')+C(68,104,4,'green')+T(35,129,'hν','sm'))+
+G(2,F('M72 104L120 58','blue')+T(111,120,'1 個 e⁻','b'))+
+G(3,F('M120 58L185 147M120 58L202 147','amber')+
+F('M185 147L237 58M185 147L246 58M202 147L255 58M202 147L264 58','amber')+
+Array.from({length:8},(_,i)=>F('M'+(237+9*Math.floor(i/2))+' 58L294 '+(87+9*i),'amber')).join('')+
+T(180,229,'每級假設放出 2 倍電子　1 → 2 → 4 → 8'))+
+G(4,F('M300 122H350','blue')+T(333,104,'電流','b')),
+[['光進來','綠線是樣品吸收後剩下的光。它到左邊的光陰極（photocathode）就停了。圖中後面的斜線都代表電子。'],['打出電子','回想 §7 光電效應。光子能量 hν 足夠時，有機會從光陰極打出一個光電子 e⁻。電場把它加速，送往第一片倍增極 D₁。'],['逐級倍增','D 是 dynode（倍增極），下標是第幾片。假設每個電子撞上去都打出兩個次級電子，第一片送出 2 個，第二片 4 個，第三片 8 個。能量由外加電壓提供，實際倍數不固定。'],['收集讀值','右側陽極（anode）收集電子，形成電訊號。相同增益、線性範圍內，進來的光越強，平均輸出電流越大。後面的電路才用空白和樣品的讀值算吸光度。']],
+'最容易混淆的是入口。這裡 PMT 收到光子，§11 質譜的 EMT 收到離子。兩者都能靠次級電子倍增放大訊號。<br><a href="#multiplier">對照 §11 的 EMT 電子倍增管</a><br><b>英文簡答</b>　The photocathode converts incident light into photoelectrons. Dynodes multiply the electrons, and the anode collects them as an electrical signal.',
+'沿用上題，空白 100 格、樣品 40 格。哪一次 PMT 的平均電流比較大？',
+'空白比較大。若已扣背景、增益相同且在線性範圍，樣品的平均訊號約是空白的 40%。樣品吸光越多，抵達 PMT 的光越少，讀到的電流就越小。');
 add('9-3','double','雙光束｜怎麼知道是樣品吸光，還是燈變暗？',
 '同一盞燈分時走兩條路。按上路、下路看看，只有一條路會遇到待測原子。圖把幾面反射鏡簡化成轉角。',
 lamp(116)+C(85,116,16,'case')+P('M75 127L95 105','s-ink')+T(34,157,'切光器')+T(172,21,'上路 · 參考光')+T(171,213,'下路 · 樣品光')+tube(115,175,112)+gas(137,175)+P('M50 116H85V45H254V175H85V116M254 116H307')+P('M243 127L265 105','s-ink')+T(281,91,'合光')+box(308,116,46,'選光')+box(302,191,54,'PMT')+
@@ -3053,7 +3070,7 @@ G(2,F('M77 92L150 45L230 92L299 54','amber')+F('M77 92L163 45L243 92L299 70','am
 T(180,151,'連續式 · 同一段內壁反覆撞擊')+P('M30 166Q94 169 105 186H319M30 232Q94 229 105 215H319','wall')+
 G(3,F('M12 183L85 217')+F('M85 217L129 189L166 212L198 189L235 212L270 189L314 211','amber')+F('M166 212L207 189L248 212L288 189L320 201','amber')),
 [['第一次撞擊','離子撞到轉換表面，打出電子。藍色離子到這裡就完成任務，後面是電子在跑。'],['分立式','橘色電子撞下一片電極，再打出更多電子。比方每次多成兩倍，1 → 2 → 4 → 8。這串數字只是說明倍增，實際倍數會變。'],['連續式','改看下圖。彎管的內壁本身就能放出次級電子，不必一片片排電極。來回撞擊後，末端收集到放大的訊號。']],
-'EMT 是電子倍增管。看圖辨認 dynode（倍增極）是分開的金屬片，還是連成一條的管壁。','PMT 跟 EMT 都會放大，差在哪裡？','先看入口。前面 AAS 的光電倍增管 PMT 接收光子，這裡質譜的電子倍增管接收入射離子。兩者後段都能把電子訊號放大。');
+'EMT 是電子倍增管。看圖辨認 dynode（倍增極）是分開的金屬片，還是連成一條的管壁。<br><a href="#pmt">對照 §9 的 PMT 光電倍增管</a>','PMT 跟 EMT 都會放大，差在哪裡？','先看入口。前面 AAS 的光電倍增管 PMT 接收光子，這裡質譜的電子倍增管接收入射離子。兩者後段都能把電子訊號放大。');
 
 add('11-3','race','TOF｜同時出發，看誰先抵達',
 '把漂移管想成同一條跑道。橫向兩條線只是把兩群離子錯開畫，方便比較。兩群經過相同電壓、走一樣長的路。',
@@ -3153,7 +3170,7 @@ window.initInstrumentGuide=init;
   const aids={
     'ex-cal':[545,463],'pq-std-add':['standard-demo',652,672,545],'ex-bcc':['bragg-guide',889],
     'sim-s7':[984,1029,1124,1131],'sim-s8-flame':['flame-tour',1205,1331],'sim-s8-atom':['flame-tour','furnace','hydride','mercury',1333,1452],
-    'sim-s9':['lamps','single','double',1526,1564],'ex-ams-mass':[1715,1758],'sim-s10':['ion-source','icp',1680,1893],
+    'sim-s9':['lamps','single','pmt','double',1526,1564],'ex-ams-mass':[1715,1758],'sim-s10':['ion-source','icp',1680,1893],
     'ex-res':['resolution',1858],'sim-s11-tof-mag':['race','sector',2036,2083],'sim-s11-sum':['aes',2101],
     'pq-cd':[2209],'pq-fig1':[2209],'pq-pnipam':[2290],'pq-part':[2344],'pq-te-chal':[2416,2464,'reactor',2485]
   };
@@ -3185,6 +3202,7 @@ window.initInstrumentGuide=init;
       if(note.matches('.instrument')){
         note.classList.remove('offpage');
         window.initInstrumentGuide(note);
+        note.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>reader.close());
         note.querySelector('.cap').firstChild.textContent='路徑示意 ';
       }
       note.querySelectorAll('svg').forEach(svg=>{
@@ -3338,7 +3356,7 @@ window.initInstrumentGuide=init;
   const wrap=document.querySelector('.wrap');
   // Append new notes to preserve all legacy stroke indices.
   const original=Array.from(wrap.children).filter(el=>!el.matches('.plain'));
-  const anchors=original.concat(Array.from(wrap.querySelectorAll(':scope > .plain:not(.miller,.flame-tour,.instrument)')),document.getElementById('bragg-guide'),document.getElementById('flame-tour'),...wrap.querySelectorAll(':scope > .instrument'));
+  const anchors=original.concat(Array.from(wrap.querySelectorAll(':scope > .plain:not(.miller,.flame-tour,.instrument)')),document.getElementById('bragg-guide'),document.getElementById('flame-tour'),...wrap.querySelectorAll(':scope > .instrument:not(#pmt)'),document.getElementById('pmt'));
 
   const isTouchCapable=window.matchMedia('(pointer: coarse)').matches;
   const state={
