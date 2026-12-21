@@ -219,6 +219,36 @@ html:has(#reader[open]){overflow:hidden}
 .miller summary{background:var(--teach-soft);padding:10px;cursor:pointer;border-radius:8px}
 @container(max-width:650px){.miller .crystal-pair{grid-template-columns:1fr}}
 @media(max-width:710px){.miller .crystal-pair{grid-template-columns:1fr}.miller .fig{padding:4px}}
+.flame-tour h3{color:var(--teach);margin-top:0}
+.flame-tour h4{font-size:17px;line-height:1.5;color:var(--blue);margin:20px 0 6px}
+.flow-switch{display:flex;flex-wrap:wrap;gap:5px}
+.flow-switch button,.flow-stop{font:600 14px var(--body);padding:8px 9px;border-radius:8px;background:var(--paper);border:1px solid var(--rule);color:var(--ink);cursor:pointer}
+.flow-switch [aria-pressed=true]{color:var(--sheet);background:var(--blue)}
+.flow-switch [data-route=beam][aria-pressed=true]{background:var(--teach)}
+.flow-switch [data-route=drain][aria-pressed=true]{background:var(--red)}
+.flow-note{display:grid;margin:10px 0;border-radius:8px;background:var(--blue-soft)}
+.flow-note p{grid-area:1/1;padding:9px 12px;margin:0}
+.flow-note p[hidden]{display:block!important;visibility:hidden}
+.flame-tour .fig{padding:6px;margin:10px auto}
+.flame-tour .rig svg{max-height:none;max-width:465px;margin:auto}
+.flame-tour .micro svg{max-width:460px;margin:auto}
+.burner text{font-size:14px}
+.burner .mist,.burner .feed{fill:var(--blue);color:var(--blue)}
+.burner .drain{fill:var(--red);color:var(--red)}
+.burner .stream{stroke:currentColor;fill:none;stroke-dasharray:2 9;stroke-linecap:round;animation:carry 1.2s linear infinite}
+.burner .beam .stream{stroke:var(--sheet);stroke-dasharray:4 18}
+.burner .drain .stream{animation-duration:2.1s}
+.burner[data-view=mist] :is(.drain,.beam),.burner[data-view=drain] :is(.mist,.beam),.burner[data-view=beam] :is(.feed,.mist,.drain){opacity:.16}
+.burner.paused .stream{animation-play-state:paused}
+@keyframes carry{to{stroke-dashoffset:-44}}
+@media(prefers-reduced-motion:reduce){.burner:not(.play) .stream{animation:none}}
+.light-demo{padding:14px;background:var(--paper);border-radius:10px}
+.light-demo div{margin:8px 0 12px}
+.light-demo span{float:right}
+.light-demo i{display:block;height:9px;border-radius:6px;background:var(--teach)}
+.light-demo summary{color:var(--blue);cursor:pointer;font-weight:600}
+@media(max-width:500px){.flame-tour{padding:10px}.flow-switch button{font-size:13px;flex:1 0 auto;padding:9px 4px}}
+@media print{.burner g{opacity:1!important}.flow-switch,.flow-stop{display:none}}
 </style>
 </head>
 <body>
@@ -295,6 +325,7 @@ html:has(#reader[open]){overflow:hidden}
   <div class="qi-row">
     <span class="qi-lab">板書模擬題（7 題）</span>
     <a class="sq" href="#sim-s7">§7 光電・原子vs分子・放光</a>
+    <a href="#flame">§8 火焰霧化器動圖</a>
     <a class="sq" href="#sim-s8-flame">§8 火焰三區＆Mg/Ag/Cr</a>
     <a class="sq" href="#sim-s8-atom">§8 四種霧化技術比較</a>
     <a class="sq" href="#sim-s9">§9 單／雙光束＆Chopper</a>
@@ -1549,57 +1580,120 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   </li>
 </ul>
 
-<h3>8-2　(d)–(g) 火焰霧化器構造與效能</h3>
+<h3 id="flame">8-2　(d)–(g) 火焰霧化器構造與效能</h3>
+<aside id="flame-tour" class="plain flame-tour">
+<h3>一杯水裡有多少鎂？跟著一滴水走一遍</h3>
+<p>看左下角的燒杯。裡面的鎂溶在水裡，肉眼看不出有多少。這台儀器靠<b>鎂原子會吸收特定波長的光</b>來量，所以要先把水裡的鎂變成空中一顆顆分開的鎂原子，再照光看少了多少。</p>
+<p><strong>先看藍點從哪裡來，再按「廢液」和「燈光」切換路線。</strong></p>
+<div class="flow-switch" role="group" aria-label="選擇要追蹤的路徑">
+<button data-route="mist" aria-pressed="true">① 樣品</button><button data-route="drain" aria-pressed="false">② 廢液</button><button data-route="beam" aria-pressed="false">③ 燈光</button><button data-route="all" aria-pressed="false">看全部</button>
+</div>
+<div class="flow-note" aria-live="polite">
+<p data-info="mist">從左下往上看。水沿細管被吸上來，到噴嘴分成霧滴。小滴跟著氣流轉彎，穿過狹縫進入火焰。</p>
+<p data-info="drain" hidden>從噴嘴往右看。大滴來不及跟著氣流轉彎，撞上擋板，沿著底部流到廢液瓶。這些鎂沒有進入火焰。</p>
+<p data-info="beam" hidden>只看上方。左邊的燈照出一束光，穿過火焰裡的鎂原子。右邊的儀器挑出要量的波長，再量還剩多少光。</p>
+<p data-info="all" hidden>把兩件事接起來看。樣品從下往上，燈光從左往右。兩條路在火焰中相遇，流進廢液瓶的部分不會被量到。</p>
+</div>
+<div class="fig rig">
+<svg class="burner" data-view="mist" viewBox="0 0 360 409" aria-label="火焰原子吸收儀剖面。左下吸取樣品，霧化室分開大小液滴，細霧上升到燃燒頭，大滴向下排出。上方燈光橫穿火焰。">
+<g stroke="var(--muted)" stroke-width="1.5" fill="var(--paper)">
+<path d="M107 222Q107 202 127 202H187V147H212V202H290Q316 202 316 227V273Q316 293 293 297L210 314V338H194V314L129 298Q107 294 107 274Z"/>
+<path d="M119 125H270V147H119Z" fill="#8799ad"/>
+<rect x="126" y="120" width="137" height="6" rx="3" fill="#354760"/>
+<path d="M194 326H210V340L231 359V389H173V359L194 340Z"/>
+<path d="M17 307V380Q17 386 23 386H80Q86 386 86 380V307L92 301H13Z"/>
+<path d="M20 341H83V381H20Z" stroke="none" fill="#68bee9" opacity=".5"/>
+<path d="M46 368V247Q46 239 54 239H111" stroke-width="9" fill="none"/>
+<path d="M46 368V247Q46 239 54 239H111" stroke="var(--sheet)" stroke-width="6" fill="none"/>
+<path d="M84 209H120L140 233V245L120 256H84Z"/>
+<path d="M112 239L132 239M100 211V187H53" fill="none" stroke-width="5"/>
+<path d="M340 184H281V202" fill="none" stroke-width="6"/>
+<path d="M185 219V269" stroke-width="7" stroke-linecap="round"/>
+</g>
+<path fill="#fcae42" opacity=".34" d="M128 120Q114 88 143 46Q143 68 159 76Q153 52 188 19Q181 45 209 62Q227 52 230 34Q265 81 261 120Z"/>
+<path fill="#369cd9" opacity=".45" d="M129 119Q143 96 150 80Q166 96 173 106Q179 78 193 61Q207 82 217 103Q233 94 240 75Q255 95 258 119Z"/>
+<g fill="var(--blue)"><circle cx="145" cy="93" r="2.8"/><circle cx="164" cy="84" r="2.8"/><circle cx="175" cy="68" r="2.8"/><circle cx="189" cy="81" r="2.8"/><circle cx="198" cy="55" r="2.8"/><circle cx="212" cy="93" r="2.8"/><circle cx="225" cy="76" r="2.8"/><circle cx="240" cy="91" r="2.8"/><circle cx="156" cy="103" r="2.8"/><circle cx="208" cy="105" r="2.8"/></g>
+<path class="s-mut" d="M159 19L189 73M268 136H276M189 264L221 276"/>
+<text x="72" y="16" class="b">自由鎂原子</text>
+<text x="279" y="142">燃燒頭</text><text x="224" y="283">擋板</text>
+<path class="s-ink" d="M100 211V223l-4 -7m4 7l4 -7M281 202V218l-4 -7m4 7l4 -7"/>
+<text x="20" y="177">助燃氣</text><text x="280" y="172">燃料</text>
+<text x="51" y="277">噴嘴</text><path class="s-mut" d="M87 269L127 251"/>
+<text x="220" y="248">霧化室</text>
+<text x="12" y="403" class="b">含鎂水樣</text><text x="242" y="383">廢液瓶</text>
+<g class="feed">
+<path class="stream" d="M46 368V247Q46 239 54 239H140" stroke-width="3"/>
+<path d="M40 292L46 280L52 292Z" fill="var(--blue)"/>
+<circle cx="147" cy="231" r="2"/><circle cx="155" cy="239" r="2.4"/><circle cx="148" cy="249" r="3.2"/>
+</g>
+<g class="mist">
+<path class="stream" d="M143 239Q161 207 186 211Q200 211 200 196V108" stroke-width="4"/>
+<path d="M194 168L200 156L206 168Z" fill="var(--blue)"/>
+<text x="131" y="186" class="b">細霧</text>
+</g>
+<g class="drain">
+<path class="stream" d="M146 240L180 245V268Q173 292 202 306V363" stroke-width="5"/>
+<circle cx="164" cy="243" r="5"/><path d="M196 324L202 335L208 324Z"/>
+<path d="M176 365Q189 358 201 365T228 365V386H176Z" opacity=".55"/>
+<text x="111" y="320" class="r">大液滴</text>
+</g>
+<g class="beam">
+<rect x="8" y="60" width="53" height="38" rx="9" fill="var(--teach-soft)" stroke="var(--teach)"/>
+<rect x="60" y="69" width="9" height="20" rx="3" fill="var(--teach)"/>
+<text x="35" y="84" text-anchor="middle">燈</text>
+<rect x="285" y="55" width="69" height="48" rx="6" fill="var(--teach-soft)" stroke="var(--teach)"/>
+<text x="320" y="75" text-anchor="middle">選波長</text><text x="320" y="94" text-anchor="middle">量光強</text>
+<path d="M69 79H192" stroke="var(--teach)" stroke-width="6"/>
+<path d="M192 79H283" stroke="var(--teach)" stroke-width="2.5"/>
+<path d="M115 79L104 72V86ZM284 79L274 74V84Z" fill="var(--teach)"/>
+<path d="M70 79H277" stroke="var(--sheet)" stroke-width="1.6" class="stream"/>
+<text x="77" y="62">I₀</text><text x="264" y="63">I</text>
+</g></svg>
+<p class="cap">剖面示意，點圖可放大。線條粗細用來比較入射光與透射光的強弱。<button class="flow-stop" aria-pressed="false">暫停流動</button></p>
+</div>
+<h4>① 先分清楚「噴成霧」和「變成原子」</h4>
+<p>想像你按一下香水噴頭。瓶子裡的液體變成一團霧，每個小滴裡仍有很多分子。圖中的<b>噴嘴（nebulizer）</b>就做這件事。高速氣流經過細管口，讓液體被吸上來，接著把液體打散成小滴。這時鎂還在水滴裡。</p>
+<p><b>圖上另兩根灰管在送什麼？</b> 以空氣和乙炔為例。左邊的壓縮空氣在噴嘴幫忙把液體吹散，也供應燃燒需要的氧。右邊的乙炔是燃料。氣體和細霧在霧化室混合，從上方的長縫出去，火焰就在縫口上方。</p>
+<div class="fig micro">
+<svg viewBox="0 0 332 159" aria-label="水滴加熱後水分蒸發，留下固體微粒，微粒變成氣態物種，接著解離成自由原子。">
+<path fill="#89ceff" stroke="#3376b7" d="M40 14Q-9 78 40 80Q89 78 40 14"/>
+<path class="s-mut" d="M71 57H90L84 52M90 57L84 62M145 57H164L158 52M164 57L158 62M229 57H248L242 52M248 57L242 62"/>
+<path d="M103 36q8 -6 0 -12t0 -12M116 36q8 -6 0 -12t0 -12M129 36q8 -6 0 -12t0 -12" class="s-mut"/>
+<circle cx="30" cy="55" r="5" fill="var(--blue)"/><circle cx="36" cy="49" r="4" fill="var(--amber)"/><circle cx="48" cy="46" r="5" fill="var(--blue)"/><circle cx="54" cy="40" r="4" fill="var(--amber)"/><circle cx="44" cy="68" r="5" fill="var(--blue)"/><circle cx="50" cy="62" r="4" fill="var(--amber)"/><circle cx="110" cy="52" r="5" fill="var(--blue)"/><circle cx="116" cy="46" r="4" fill="var(--amber)"/><circle cx="121" cy="52" r="5" fill="var(--blue)"/><circle cx="127" cy="46" r="4" fill="var(--amber)"/><circle cx="110" cy="64" r="5" fill="var(--blue)"/><circle cx="116" cy="58" r="4" fill="var(--amber)"/><circle cx="121" cy="64" r="5" fill="var(--blue)"/><circle cx="127" cy="58" r="4" fill="var(--amber)"/><circle cx="185" cy="37" r="5" fill="var(--blue)"/><circle cx="191" cy="31" r="4" fill="var(--amber)"/><circle cx="208" cy="60" r="5" fill="var(--blue)"/><circle cx="214" cy="54" r="4" fill="var(--amber)"/><circle cx="181" cy="76" r="5" fill="var(--blue)"/><circle cx="187" cy="70" r="4" fill="var(--amber)"/><circle cx="269" cy="33" r="5" fill="var(--blue)"/><circle cx="310" cy="46" r="5" fill="var(--blue)"/><circle cx="278" cy="78" r="5" fill="var(--blue)"/>
+<g text-anchor="middle"><text x="40" y="105">小水滴</text><text x="116" y="105">乾微粒</text><text x="196" y="105">氣態分子</text><text x="287" y="105" class="b">自由原子</text>
+<text x="40" y="127" class="m">噴成霧</text><text x="116" y="127" class="m">水蒸發</text><text x="196" y="127" class="m">氣化</text><text x="287" y="127" class="m">解離</text></g>
+</svg><p class="cap">放大看一滴細霧的變化。藍點代表要測的鎂，橘點代表其他成分，圖只示意粒子狀態。量鎂時，目標是最右邊能吸收燈光的氣態基態鎂原子。</p></div>
+<p>把小滴送進<b>火焰</b>，水分才會蒸發，留下的微粒受熱氣化，部分氣態化合物再拆開，產生自由原子。這才叫<b>原子化（atomization）</b>。再看 §8-1 的鎂曲線。燈照得太低，有些微粒還來不及變成自由原子。照得太高，部分鎂又和氧結合。中間能吸光的自由鎂原子最多，所以藍線先升後降。</p>
+<h4>② 為什麼把大滴丟掉？這樣不浪費嗎？</h4>
+<p>確實會浪費。大滴不容易跟著氣流急轉彎，會撞上霧化室（spray chamber）裡的擋板（baffle），聚成水流排掉。若讓它們全進火焰，光是把水蒸乾就需要更多熱，火焰溫度和讀數也容易波動。</p>
+<p><b>所以「穩」和「省」可以有不同答案。</b>儀器每次都送入差不多的細霧，重測的數字就比較接近，精密度好。但吸進去的樣品有很大部分流到廢液瓶，樣品利用率低。</p>
+<h4>③ 火焰已經會亮了，為什麼旁邊還要一盞燈？</h4>
+<p>這題量的是<b>吸收</b>。火焰負責把鎂變成自由原子。左邊的鎂空心陰極燈（HCL）提供鎂原子能吸收的特定波長。右邊的單光器挑出這條光，偵測器再量它有多強。</p>
+<div class="light-demo"><b>假設同一盞燈原本有 100 格光</b>
+<div>空白對照　<span>100 格</span><i></i></div>
+<div>水樣甲　<span>80 格</span><i style="width:80%"></i></div>
+<div>水樣乙　<span>40 格</span><i style="width:40%"></i></div>
+<details><summary>哪杯的鎂比較多？點開核對</summary><p>其他條件相同、扣除背景且在校正範圍內，乙的鎂比較多。乙只剩 40 格，表示少了 60 格，甲只少了 20 格。不能直接說乙是甲的三倍，因為還要把剩下的光換成吸光度，再用校正曲線求濃度。</p></details></div>
+<p><b>I₀</b> 是用來比較的初始光強，<b>I</b> 是穿過樣品後剩下的光強。吸光度 <b>A＝log₁₀(I₀/I)</b>。以上面的乙為例，A＝log₁₀(100/40) ≈ 0.398。<b>剩下的光越少，吸光度反而越大。</b></p>
+<p><strong>回到機器上方看燃燒頭。</strong> 剛才從正面看，現在想像把圖從側面轉成俯視圖，從上方看燃燒頭的細縫。為什麼燈要沿著長邊照？</p>
+</aside>
 <div class="fig">
-  <svg viewBox="0 0 640 215" role="img" aria-label="火焰霧化器構造：燃料、樣品與助燃劑進入霧化室，大液滴撞擊擋板排出，細霧上升至燃燒頭火焰，HCL 光穿過光徑 b 後進入單光器">
-    <defs>
-      <marker id="ar8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker>
-      <marker id="ar8r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker>
-    </defs>
-    <!-- 3 inlets -->
-    <text x="12" y="64" class="b sm">fuel 燃料</text>
-    <path class="s-ink" d="M74 62L122 96" marker-end="url(#ar8)"/>
-    <text x="12" y="108" class="b sm">sample 樣品</text>
-    <path class="s-ink" d="M84 104H122" marker-end="url(#ar8)"/>
-    <text x="12" y="152" class="b sm">oxidant 助燃劑</text>
-    <path class="s-ink" d="M96 146L122 114" marker-end="url(#ar8)"/>
-    <!-- Spray chamber -->
-    <ellipse cx="215" cy="105" rx="90" ry="44" class="s-ink" style="fill:var(--sheet)"/>
-    <!-- Baffles inside chamber -->
-    <path class="s-ink" d="M180 65V98M212 149V114M244 65V98"/>
-    <!-- Droplets (red dots) -->
-    <circle cx="152" cy="100" r="2.2" fill="var(--red)"/><circle cx="166" cy="116" r="2.2" fill="var(--red)"/><circle cx="195" cy="92" r="2.2" fill="var(--red)"/>
-    <circle cx="228" cy="106" r="2.2" fill="var(--red)"/><circle cx="264" cy="104" r="2.2" fill="var(--red)"/>
-    <text x="215" y="176" text-anchor="middle" class="r sm">big particles 大液滴撞板流掉（廢液）</text>
-    <path class="s-red" d="M196 148V162M232 148V162"/>
-    <!-- Burner head -->
-    <rect x="330" y="76" width="128" height="62" rx="4" class="s-ink" style="fill:var(--paper)"/>
-    <path class="s-ink" d="M305 105H330"/>
-    <text x="394" y="156" text-anchor="middle" class="r sm">Burner head 燃燒頭</text>
-    <!-- Flames (3 loops) -->
-    <path class="s-blue" d="M352 76C346 36 376 36 372 76M382 76C376 34 410 34 404 76M414 76C408 36 442 36 436 76"/>
-    <!-- Optical path b -->
-    <path class="s-red" d="M348 22H440M348 16V28M440 16V28"/>
-    <text x="394" y="15" text-anchor="middle" class="r">b（light path 光徑）</text>
-    <!-- HCL light arrow -->
-    <text x="275" y="54" class="b">HCL</text>
-    <path class="s-blue" d="M308 50H344" marker-end="url(#ar8)"/>
-    <path class="s-blue" d="M444 50H488" marker-end="url(#ar8)"/>
-    <!-- Monochromator box -->
-    <rect x="492" y="30" width="136" height="44" rx="8" class="atom" style="stroke:var(--red)"/>
-    <text x="560" y="50" text-anchor="middle" class="r sm">monochromator</text>
-    <text x="560" y="65" text-anchor="middle" class="sm m">單光器</text>
-    <!-- Beer's law -->
-    <rect x="492" y="96" width="136" height="58" rx="8" class="s-mut" style="fill:var(--blue-soft)"/>
-    <text x="560" y="120" text-anchor="middle" class="b mono">A = ε b c</text>
-    <text x="560" y="142" text-anchor="middle" class="sm m">拉長燃燒頭 ⇒ b↑ ⇒ A↑</text>
-  </svg>
-  <p class="cap">樣品與氣體在霧化室混合，大液滴（大部分樣品）撞擋板流掉；只有細霧上到長條狀燃燒頭，讓 HCL 光走過長光徑 b 再進單光器。</p>
+<svg viewBox="0 0 355 190" style="max-width:520px;margin:auto" role="img" aria-label="俯視燃燒頭，沿著長邊照，光在火焰中走的距離 b 比沿短邊照長。">
+<g fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"><rect x="64" y="39" width="230" height="26" rx="12"/><rect x="64" y="123" width="230" height="26" rx="12"/></g>
+<g fill="var(--muted)"><rect x="12" y="40" width="28" height="24" rx="4"/><rect x="165" y="88" width="28" height="20" rx="4"/></g>
+<path class="s-ok" d="M40 52H333L325 47M333 52L325 57M179 108V177L174 169M179 177L184 169"/>
+<path class="s-red" d="M64 28H294M64 23V33M294 23V33M209 123V149M204 123H214M204 149H214"/>
+<text x="180" y="17" text-anchor="middle" class="r">沿長邊照，光程 b 長</text>
+<text x="225" y="141" class="r">b 短</text>
+<text x="12" y="85">燈</text><text x="202" y="103">燈轉到側邊</text>
+<text x="12" y="179" class="m">橘色是火焰截面</text>
+</svg>
+<p class="cap">上圖是實際採用的方向，下圖是拿來比較的假設方向。綠色是光束，紅線 b 只量光在火焰中走的那段，跟火焰的高度無關。</p><p><b>考試要畫圖時</b>，先畫下方燒杯和吸管，接到中間的霧化室。室內畫一片擋板，下方接廢液瓶，上方接燃燒頭與火焰。補上助燃氣和燃料入口，最後從左畫一條水平光束穿過火焰，右端接單光器與偵測器。</p>
 </div>
 <ul>
   <li><b>為什麼燃燒頭做成細長狹縫？</b>依 Beer 定律 <span class="eq">A = εbc</span>，拉長火焰寬度可增加光徑 <span class="eq">b</span>（light path），讓吸光度變大。<span class="sup">補充</span></li>
   <li><b>(e) performance（表現）：</b><b>reproducible behavior</b>（再現性佳，精密度高，這是火焰法最大優點）。</li>
-  <li><b>(f) sample efficiency（樣品效率）：</b><b>poor</b>（差；約 90% 以上的大液滴在霧化室直接流進廢液桶<span class="sup">補充</span>）。</li>
+  <li><b>(f) sample efficiency（樣品效率）：</b><b>poor</b>（差；常有九成以上的吸入樣品以廢液排出，比例依儀器而異<span class="sup">補充</span>）。</li>
   <li><b>(g) sensitivity（靈敏度）：</b><b>poor（10⁻⁴ s）</b>（原子飛過火焰只停留約 10⁻⁴ 秒，吸光時間極短）。</li>
 </ul>
 <aside class="plain" id="hint-1331"><strong>火焰為什麼做得又長又窄？</strong><p>讓光沿長邊穿過，途中遇到更多能吸光的原子。在公式適用範圍內，濃度一樣、光程加倍，吸光度也加倍。</p><dl><div><dt>A</dt><dd>吸光度</dd></div><div><dt>ε</dt><dd>該波長的莫耳吸光係數</dd></div><div><dt>b</dt><dd>光穿過樣品的距離</dd></div><div><dt>c</dt><dd>吸光物種濃度</dd></div><div><dt>10⁻⁴ s</dt><dd>萬分之一秒</dd></div></dl></aside>
@@ -2862,15 +2956,36 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   reader.onclose=()=>content.replaceChildren();
   const aids={
     'ex-cal':[545,463],'pq-std-add':['standard-demo',652,672,545],'ex-bcc':['bragg-guide',889],
-    'sim-s7':[984,1029,1124,1131],'sim-s8-flame':[1205,1331],'sim-s8-atom':[1333,1452],
+    'sim-s7':[984,1029,1124,1131],'sim-s8-flame':['flame-tour',1205,1331],'sim-s8-atom':['flame-tour',1333,1452],
     'sim-s9':[1526,1564],'ex-ams-mass':[1715,1758],'sim-s10':[1680,1893],
     'ex-res':[1858],'sim-s11-tof-mag':[2036,2083],'sim-s11-sum':[2101],
     'pq-cd':[2209],'pq-fig1':[2209],'pq-pnipam':[2290],'pq-part':[2344],'pq-te-chal':[2416,2464,2485]
   };
+  function initFlow(root){
+    const svg=root.querySelector('.burner');
+    const stop=root.querySelector('.flow-stop');
+    function pause(value){
+      svg.classList.toggle('paused',value);
+      svg.classList.toggle('play',!value);
+      stop.setAttribute('aria-pressed',String(value));
+      stop.textContent=value?'播放流動':'暫停流動';
+    }
+    pause(svg.classList.contains('paused')||matchMedia('(prefers-reduced-motion: reduce)').matches);
+    stop.onclick=()=>pause(!svg.classList.contains('paused'));
+    const buttons=root.querySelectorAll('[data-route]');
+    for(const btn of buttons)btn.onclick=()=>{
+      svg.dataset.view=btn.dataset.route;
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      root.querySelectorAll('[data-info]').forEach(p=>p.hidden=p.dataset.info!==svg.dataset.view);
+    };
+  }
+  initFlow(get('flame-tour'));
+
   function hints(card){
     return aids[card.id].map(key=>{
       const note=get(typeof key==='number'?'hint-'+key:key).cloneNode(true);
       note.removeAttribute('id');
+      if(note.matches('.flame-tour'))initFlow(note);
       note.querySelectorAll('svg').forEach(svg=>{
         svg.removeAttribute('tabindex');
         svg.setAttribute('role','img');
@@ -3022,7 +3137,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   const wrap=document.querySelector('.wrap');
   // Append new notes to preserve all legacy stroke indices.
   const original=Array.from(wrap.children).filter(el=>!el.matches('.plain'));
-  const anchors=original.concat(Array.from(wrap.querySelectorAll(':scope > .plain:not(.miller)')),document.getElementById('bragg-guide'));
+  const anchors=original.concat(Array.from(wrap.querySelectorAll(':scope > .plain:not(.miller,.flame-tour)')),document.getElementById('bragg-guide'),document.getElementById('flame-tour'));
 
   const isTouchCapable=window.matchMedia('(pointer: coarse)').matches;
   const state={
